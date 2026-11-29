@@ -1171,6 +1171,24 @@
       ]
     },
     {
+      "id": "fullscreen-background",
+      "name": "Full-screen background",
+      "version": "1.0.0",
+      "kind": "snippet",
+      "author": "Shirowwww",
+      "description": "Apple's full-screen player on a plain background instead of its moving artwork: pure black for OLED screens, dark grey, a dark colour of the song's artwork, or a colour of your own.",
+      "kitApi": "1.0",
+      "tags": [
+        "fullscreen",
+        "oled"
+      ],
+      "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fullscreen-background-1.0.0.jpg",
+      "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fullscreen-background-1.0.0.zip",
+      "sha256": "ff8a55b4f89db3877c11509da3a842b509cc07b2ec19137770d826d5ef56872f",
+      "permissions": [],
+      "minAmpify": "1.6.2"
+    },
+    {
       "id": "glass",
       "name": "Glass",
       "version": "1.2.2",
