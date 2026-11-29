@@ -1,0 +1,35 @@
+/* Full-screen background: Apple's full-screen player on a background of one's own instead of its moving artwork.
+   Black turns the pixels of an OLED screen off; Song colour takes a dark colour of the artwork and follows each song;
+   Custom takes the colour typed in the settings. The artwork, lyrics and buttons stay as they are. */
+
+/* Apple paints the moving artwork in its own layer over the grey root grid of the page: fade the one, paint the other. */
+.fullscreen-background {
+    opacity: 0;
+}
+
+@setting background = Black {
+    .fullscreen-player > Grid {
+        background: #000000;
+    }
+}
+
+@setting background = "Dark grey" {
+    .fullscreen-player > Grid {
+        background: #1C1C1E;
+    }
+}
+
+@setting background = "Song colour" {
+    .fullscreen-player > Grid {
+        background: var(--art-3, #1C1C1E);
+        transition: background 400ms;
+    }
+}
+
+/* A colour that does not read stays black: the first value holds when the second is refused. */
+@setting background = Custom {
+    .fullscreen-player > Grid {
+        background: #000000;
+        background: var(--setting-colour, #000000);
+    }
+}

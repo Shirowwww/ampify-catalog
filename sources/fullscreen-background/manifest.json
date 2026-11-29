@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../schemas/manifest.schema.json",
+  "id": "fullscreen-background",
+  "name": "Full-screen background",
+  "version": "1.0.0",
+  "kind": "snippet",
+  "author": "Shirowwww",
+  "description": "Apple's full-screen player on a plain background instead of its moving artwork: pure black for OLED screens, dark grey, a dark colour of the song's artwork, or a colour of your own.",
+  "translations": {"fr": {"name": "Fond du plein écran", "description": "Le lecteur plein écran d'Apple sur un fond uni au lieu de sa pochette animée : noir pur pour les écrans OLED, gris foncé, une couleur sombre de la pochette du morceau, ou une couleur à vous.", "settings": {"background": "Fond", "colour": "Couleur personnalisée"}, "options": {"Black": "Noir", "Dark grey": "Gris foncé", "Song colour": "Couleur du morceau", "Custom": "Personnalisé"}}, "de": {"name": "Vollbild-Hintergrund", "description": "Apples Vollbild-Player auf einem einfarbigen Hintergrund statt des bewegten Covers: reines Schwarz für OLED-Bildschirme, Dunkelgrau, eine dunkle Farbe aus dem Cover des Titels oder eine eigene Farbe.", "settings": {"background": "Hintergrund", "colour": "Eigene Farbe"}, "options": {"Black": "Schwarz", "Dark grey": "Dunkelgrau", "Song colour": "Farbe des Titels", "Custom": "Eigene"}}, "es": {"name": "Fondo de pantalla completa", "description": "El reproductor a pantalla completa de Apple sobre un fondo liso en lugar de su portada animada: negro puro para pantallas OLED, gris oscuro, un color oscuro de la portada de la canción o un color propio.", "settings": {"background": "Fondo", "colour": "Color personalizado"}, "options": {"Black": "Negro", "Dark grey": "Gris oscuro", "Song colour": "Color de la canción", "Custom": "Personalizado"}}, "pt": {"name": "Fundo da tela cheia", "description": "O player em tela cheia da Apple sobre um fundo liso em vez da capa animada: preto puro para telas OLED, cinza-escuro, uma cor escura da capa da música ou uma cor sua.", "settings": {"background": "Fundo", "colour": "Cor personalizada"}, "options": {"Black": "Preto", "Dark grey": "Cinza-escuro", "Song colour": "Cor da música", "Custom": "Personalizada"}}, "ru": {"name": "Фон полноэкранного плеера", "description": "Полноэкранный плеер Apple на однотонном фоне вместо движущейся обложки: чистый чёрный для OLED-экранов, тёмно-серый, тёмный цвет обложки трека или свой цвет.", "settings": {"background": "Фон", "colour": "Свой цвет"}, "options": {"Black": "Чёрный", "Dark grey": "Тёмно-серый", "Song colour": "Цвет трека", "Custom": "Свой"}}, "ja": {"name": "フルスクリーンの背景", "description": "Apple のフルスクリーンプレーヤーの背景を、動くアートワークの代わりに単色にします。OLED 画面向けの純粋な黒、ダークグレー、曲のアートワークの暗い色、または好きな色を選べます。", "settings": {"background": "背景", "colour": "カスタムカラー"}, "options": {"Black": "黒", "Dark grey": "ダークグレー", "Song colour": "曲の色", "Custom": "カスタム"}}, "zh": {"name": "全屏背景", "description": "让 Apple 的全屏播放器使用纯色背景，而不是动态封面：适合 OLED 屏幕的纯黑、深灰、歌曲封面的深色，或自定义颜色。", "settings": {"background": "背景", "colour": "自定义颜色"}, "options": {"Black": "黑色", "Dark grey": "深灰", "Song colour": "歌曲颜色", "Custom": "自定义"}}, "it": {"name": "Sfondo a schermo intero", "description": "Il lettore a schermo intero di Apple su uno sfondo uniforme invece della copertina animata: nero puro per gli schermi OLED, grigio scuro, un colore scuro della copertina del brano o un colore a scelta.", "settings": {"background": "Sfondo", "colour": "Colore personalizzato"}, "options": {"Black": "Nero", "Dark grey": "Grigio scuro", "Song colour": "Colore del brano", "Custom": "Personalizzato"}}, "ko": {"name": "전체 화면 배경", "description": "Apple 전체 화면 플레이어의 배경을 움직이는 커버 대신 단색으로 바꿉니다. OLED 화면을 위한 완전한 검정, 진한 회색, 곡 커버의 어두운 색, 또는 원하는 색을 고를 수 있습니다.", "settings": {"background": "배경", "colour": "사용자 지정 색"}, "options": {"Black": "검정", "Dark grey": "진한 회색", "Song colour": "곡 색상", "Custom": "사용자 지정"}}},
+  "kitApi": "1.0",
+  "minAmpify": "1.6.2",
+  "preview": "preview.jpg",
+  "tags": [
+    "fullscreen",
+    "oled"
+  ],
+  "settings": [
+    {"key": "background", "label": "Background", "type": "choice", "options": ["Black", "Dark grey", "Song colour", "Custom"], "default": "Black", "description": "Black turns the pixels of an OLED screen off."},
+    {"key": "colour", "label": "Custom colour", "type": "text", "default": "#000000", "description": "With Custom: a colour such as #101820."}
+  ]
+}
