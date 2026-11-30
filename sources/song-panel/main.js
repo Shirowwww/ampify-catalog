@@ -81,6 +81,16 @@ const TEXT = "#FFFFFF";
 const SOFT = "#BFFFFFFF";         // secondary text, white at 75 %
 const FAINT = "#80FFFFFF";
 const CARD = "#40000000";         // a dark card over the tinted column
+const THEME_CARD = "#1A808080";   // with the theme's background, a grey veil sets the cards apart on light and dark
+// "Background: the theme's" leaves the text to the theme too, the lighter lines by opacity: white text vanished on a
+// light theme (Paper light). A change in the settings restarts the extension, so this is read again.
+const THEMED = Ampify.config.get("colour") === "Theme";
+const INK_OPACITY = { [SOFT]: 0.75, [FAINT]: 0.5 };
+
+function ink(color) {
+  if (!THEMED) return { color };
+  return INK_OPACITY[color] ? { opacity: INK_OPACITY[color] } : {};
+}
 const GRADIENT_TOP = 0.85;        // the song's colour at the top of the panel, darkened this much
 const GRADIENT_BOTTOM = 0.4;      // and at its foot
 const LEAST_BRIGHT = 0x90;        // the panel's colour is raised to this brightest channel at least (dark covers)
@@ -209,33 +219,33 @@ function useQueue(trackId) {
 }
 
 function Card({ title, children, background }) {
-  return h("stack", { background: background || CARD, cornerRadius: 12, padding: 16, gap: 10 },
-    h("text", { text: title, size: 15, weight: 700, color: TEXT }),
+  return h("stack", { background: background || (THEMED ? THEME_CARD : CARD), cornerRadius: 12, padding: 16, gap: 10 },
+    h("text", { text: title, size: 15, weight: 700, ...ink(TEXT) }),
     ...[].concat(children));
 }
 
 function Fact({ label, value }) {
   return h("stack", { gap: 2 },
-    h("text", { text: value, size: 15, weight: 600, color: TEXT, wrap: true }),
-    h("text", { text: label, size: 12, color: FAINT }));
+    h("text", { text: value, size: 15, weight: 600, ...ink(TEXT), wrap: true }),
+    h("text", { text: label, size: 12, ...ink(FAINT) }));
 }
 
 function Header({ track, song }) {
   const details = [track.album, song && song.year ? String(song.year) : "", song && song.genre].filter(Boolean);
   return h("stack", { gap: 4 },
-    h("text", { text: track.title, size: 22, weight: 800, color: TEXT, maxLines: 2 }),
-    h("text", { text: track.artist, size: 15, weight: 600, color: SOFT, wrap: false }),
-    details.length ? h("text", { text: details.join(" · "), size: 13, color: FAINT, wrap: false }) : null);
+    h("text", { text: track.title, size: 22, weight: 800, ...ink(TEXT), maxLines: 2 }),
+    h("text", { text: track.artist, size: 15, weight: 600, ...ink(SOFT), wrap: false }),
+    details.length ? h("text", { text: details.join(" · "), size: 13, ...ink(FAINT), wrap: false }) : null);
 }
 
 function ArtistCard({ track, artistSongs }) {
   const plays = artistSongs.reduce((sum, x) => sum + (x.playCount || 0), 0);
   const top = artistSongs.slice().sort((a, b) => (b.playCount || 0) - (a.playCount || 0))[0];
   return h(Card, { title: t("artist") },
-    h("text", { text: track.artist, size: 20, weight: 800, color: TEXT, wrap: true }),
+    h("text", { text: track.artist, size: 20, weight: 800, ...ink(TEXT), wrap: true }),
     artistSongs.length ? h("text", { text: t("inLibrary", { count: artistSongs.length }) + " · " +
-                                           t("plays", { count: plays }), size: 13, color: SOFT }) : null,
-    top && top.playCount ? h("text", { text: t("top", { title: top.title }), size: 13, color: FAINT, wrap: false }) : null);
+                                           t("plays", { count: plays }), size: 13, ...ink(SOFT) }) : null,
+    top && top.playCount ? h("text", { text: t("top", { title: top.title }), size: 13, ...ink(FAINT), wrap: false }) : null);
 }
 
 function CreditsCard({ track, song }) {
@@ -329,16 +339,15 @@ function SoundCard({ analysis, durationMs }) {
 
 function QueueCard({ items }) {
   const rows = items.length === 0
-    ? [h("text", { key: "none", text: t("empty"), size: 13, color: FAINT })]
+    ? [h("text", { key: "none", text: t("empty"), size: 13, ...ink(FAINT) })]
     : items.map((item, i) => h("stack", { key: "q" + i + item.id, gap: 1 },
-        h("text", { text: item.title, size: 14, weight: 600, color: TEXT, wrap: false }),
-        h("text", { text: item.artist, size: 12, color: FAINT, wrap: false })));
+        h("text", { text: item.title, size: 14, weight: 600, ...ink(TEXT), wrap: false }),
+        h("text", { text: item.artist, size: 12, ...ink(FAINT), wrap: false })));
   return h(Card, { title: t("next") }, rows);
 }
 
 // The sections the settings keep (a change in the settings restarts the extension, so it reads them again).
 const shows = (key) => Ampify.config.get(key) !== false;
-const THEME_CARD = "#1FFFFFFF";  // with the theme's background, a light veil sets the cards apart
 
 function SongPanel() {
   const player = Ampify.hooks.usePlayer();
@@ -348,7 +357,7 @@ function SongPanel() {
   const queue = useQueue(trackKey);
   const colors = useCoverColors(trackKey);
   const analysis = useAnalysis(track && track.catalogId);
-  if (!track) return h("text", { text: t("nothing"), size: 14, color: SOFT });
+  if (!track) return h("text", { text: t("nothing"), size: 14, ...ink(SOFT) });
   // The song's colour over the whole card (Ampify gives a panel's root background to its card), from bright at the
   // top to deep at the bottom.
   const songColor = panelColor(colors ? colors.DARK_VIBRANT : track.artworkColor,
@@ -356,7 +365,7 @@ function SongPanel() {
   const base = "linear-gradient(" + tint(readableShade(songColor, GRADIENT_TOP), 1) + ", " +
                tint(readableShade(songColor, GRADIENT_BOTTOM), 1) + ")";
   // "Background: the theme's" leaves the column to the theme (its glass or its page colour), the cards on a veil.
-  const themeBackground = Ampify.config.get("colour") === "Theme";
+  const themeBackground = THEMED;
   const lyricsTint = themeBackground ? THEME_CARD : tint(colors ? colors.VIBRANT_NON_ALARMING : track.artworkColor, 0.5);
   return h("stack", { background: themeBackground ? undefined : base, cornerRadius: 12, padding: 12, gap: 12 },
     h("image", { src: "artwork", fit: "cover", cornerRadius: 8, width: SIDE - 24, height: SIDE - 24,
@@ -364,9 +373,9 @@ function SongPanel() {
     h(Header, { track, song }),
     shows("sound") && analysis ? h(SoundCard, { analysis, durationMs: player && player.durationMs }) : null,
     shows("lyrics") ? h("stack", { background: lyricsTint, cornerRadius: 12, padding: 16, gap: 8, height: LYRICS_HEIGHT },
-      h("text", { text: t("lyrics"), size: 15, weight: 700, color: TEXT }),
+      h("text", { text: t("lyrics"), size: 15, weight: 700, ...ink(TEXT) }),
       // A line clicked: the song goes there.
-      h("lyrics", { grow: true, size: 22, color: TEXT, placeholder: t("noLyrics"),
+      h("lyrics", { grow: true, size: 22, ...ink(TEXT), placeholder: t("noLyrics"),
                     onChange: (event) => Ampify.player.seek(Number(event.value)) })) : null,
     shows("artist") ? h(ArtistCard, { track, artistSongs }) : null,
     shows("credits") ? h(CreditsCard, { track, song }) : null,

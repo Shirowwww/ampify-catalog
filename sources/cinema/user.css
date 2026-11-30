@@ -126,8 +126,8 @@
         --sidebar-top: var(--gap);
         --song-width: 330;
         --song-width-medium: 330;
-        --song-width-centred: 300;
-        --song-width-centred-medium: 300;
+        --song-width-centred: 340;
+        --song-width-centred-medium: 340;
         --song-width-folded: 330;
         --song-width-narrow: 330;
         --song-width-small: 210;
@@ -172,6 +172,18 @@
     @setting capsule {
         .playbar {
             margin: var(--capsule-top, 0) var(--capsule-end, 0) var(--capsule-bottom, var(--gap)) var(--capsule-start-narrow, 0);
+        }
+    }
+}
+
+/* Centred, the longer capsule keeps within the pages' column, a gap from each side: at 1200 on a narrower column it
+   ran over the sidebar's icons. Stretched under its max-width, it stays centred on the column. */
+@setting bar-position = Centred {
+    @setting capsule {
+        .playbar {
+            horizontal-alignment: stretch;
+            width: auto;
+            margin: 0 var(--gap) var(--gap) var(--gap);
         }
     }
 }

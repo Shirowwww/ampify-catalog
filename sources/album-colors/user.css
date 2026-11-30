@@ -80,6 +80,14 @@
         border-color: #33var(--art-2-hex, FFFFFF);
         corner-radius: var(--lcd-radius, 8px);
     }
+
+    /* A light scheme writes dark text in the display: the dark glow above greyed it out (Paper light's artist line
+       nearly vanished). A light tint of the same colours keeps it readable. */
+    @media (prefers-color-scheme: light) {
+        .lcd {
+            background: linear-gradient(to right, #40var(--art-2-hex, 5A5A64) 0%, #21var(--art-1-hex, 5A5A64) 40%, #0Dvar(--art-3-hex, 5A5A64) 100%);
+        }
+    }
 }
 
 @setting glow = Bar {
@@ -185,6 +193,14 @@
     @setting glow != Bar {
         .playbar {
             background: transparent;
+        }
+
+        /* A light scheme's bar is glass too, as its pages: bare, the moving artwork greyed it under its dark text
+           (Paper light's artist line nearly vanished). */
+        @media (prefers-color-scheme: light) {
+            .playbar {
+                backdrop: var(--glass-light, var(--glass, acrylic(#FFF3F3F5, 0.6)));
+            }
         }
     }
 
