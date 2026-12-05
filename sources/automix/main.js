@@ -1200,8 +1200,13 @@ function keepSong(id, found) {
   }
 }
 
+// Apple's player numbers a song from the user's own files 0: it has no catalog entry, and the kernel mixes into none.
+function fromCatalog(song) {
+  return Boolean(song.id) && song.id !== "0";
+}
+
 function catalogSong(song) {
-  if (!song.id) return Promise.resolve(null);
+  if (!fromCatalog(song)) return Promise.resolve(null);
   if (!songs.has(song.id)) {
     const kept = keptSong(song.id);
     const asked = kept ? Promise.resolve(kept) : fetchSong(song.id, storefronts(song));
@@ -1305,6 +1310,11 @@ async function decide(state, key) {
   // "Repeat one" queues the same song again: it starts over in full, as asked.
   if (state.next.name === state.current.name) {
     Ampify.log("No mix: the song repeats");
+    decision = { plan: null };
+    return;
+  }
+  if (state.next.id === "0") {
+    Ampify.log("No mix into the next song: it is not from Apple Music's catalog");
     decision = { plan: null };
     return;
   }
