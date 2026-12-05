@@ -1173,11 +1173,39 @@ async function fetchSong(id, places) {
   return null;
 }
 
+// A song's catalog entry, kept on disk once read (Ampify.cache), so that the songs heard before mix without a network
+// or when Apple's catalog is slow (issue #15). Only what the plan reads is kept; a new CACHE_FORMAT drops older files.
+const CACHE_FORMAT = 1;
+const KEPT_ATTRIBUTES = ["name", "albumName", "artistName", "discNumber", "trackNumber", "genreNames", "audioTraits"];
+
+function cacheKey(id) {
+  return `song:${id}`;
+}
+
+function keptSong(id) {
+  if (typeof Ampify.cache?.get !== "function") return null;
+  const kept = Ampify.cache.get(cacheKey(id), null);
+  return kept?.format === CACHE_FORMAT && kept.song ? kept.song : null;
+}
+
+function keepSong(id, found) {
+  // Without its analysis yet (a new release), the song is asked again next time rather than kept short of it.
+  if (!found?.analysis || typeof Ampify.cache?.set !== "function") return;
+  const attributes = Object.fromEntries(KEPT_ATTRIBUTES.filter((name) => name in found.attributes)
+    .map((name) => [name, found.attributes[name]]));
+  try {
+    Ampify.cache.set(cacheKey(id), { format: CACHE_FORMAT, song: { ...found, attributes } });
+  } catch (error) {
+    Ampify.log(`A song's analysis could not be kept: ${error.message ?? error}`);
+  }
+}
+
 function catalogSong(song) {
   if (!song.id) return Promise.resolve(null);
   if (!songs.has(song.id)) {
-    const asked = fetchSong(song.id, storefronts(song));
-    asked.catch(() => songs.delete(song.id));
+    const kept = keptSong(song.id);
+    const asked = kept ? Promise.resolve(kept) : fetchSong(song.id, storefronts(song));
+    asked.then((found) => kept || keepSong(song.id, found), () => songs.delete(song.id));
     songs.set(song.id, asked);
     while (songs.size > 24) songs.delete(songs.keys().next().value);
   }

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/manifest.schema.json",
+  "id": "airplay-remote",
+  "name": "AirPlay remote",
+  "version": "0.1.0",
+  "kind": "extension",
+  "author": "Shirowwww",
+  "description": "A button of the playback bar that opens a remote for a HomePod or an Apple TV on your network: what it plays, play and pause, previous and next, and its volume. Built from pyatv's protocol, not yet tried on a device.",
+  "translations": {"fr": {"name": "Télécommande AirPlay", "description": "Un bouton de la barre de lecture qui ouvre une télécommande pour un HomePod ou une Apple TV de votre réseau : ce qu'il joue, lecture et pause, précédent et suivant, et son volume. Construite d'après le protocole de pyatv, pas encore essayée sur un appareil."}, "de": {"name": "AirPlay-Fernbedienung", "description": "Eine Taste in der Wiedergabeleiste, die eine Fernbedienung für einen HomePod oder ein Apple TV in deinem Netzwerk öffnet: was läuft, Wiedergabe und Pause, zurück und weiter, und die Lautstärke. Nach dem Protokoll von pyatv gebaut, noch nicht an einem Gerät erprobt."}, "es": {"name": "Mando AirPlay", "description": "Un botón de la barra de reproducción que abre un mando para un HomePod o un Apple TV de tu red: lo que suena, reproducir y pausar, anterior y siguiente, y su volumen. Hecho a partir del protocolo de pyatv, aún no probado en un dispositivo."}, "pt": {"name": "Controle AirPlay", "description": "Um botão da barra de reprodução que abre um controle para um HomePod ou uma Apple TV da sua rede: o que está tocando, reproduzir e pausar, anterior e próxima, e o volume. Feito a partir do protocolo do pyatv, ainda não testado em um aparelho."}, "ru": {"name": "Пульт AirPlay", "description": "Кнопка на панели воспроизведения открывает пульт для HomePod или Apple TV в вашей сети: что играет, воспроизведение и пауза, назад и вперёд, громкость. Сделан по протоколу pyatv, на устройстве ещё не проверен."}, "ja": {"name": "AirPlay リモコン", "description": "再生バーのボタンから、ネットワーク上の HomePod や Apple TV のリモコンを開きます。再生中の曲、再生と一時停止、前へと次へ、音量。pyatv のプロトコルをもとに作成し、実機ではまだ試していません。"}, "zh": {"name": "AirPlay 遥控器", "description": "播放栏上的一个按钮，打开网络中 HomePod 或 Apple TV 的遥控器：正在播放的内容、播放和暂停、上一首和下一首，以及音量。根据 pyatv 的协议编写，尚未在设备上试过。"}, "it": {"name": "Telecomando AirPlay", "description": "Un pulsante della barra di riproduzione che apre un telecomando per un HomePod o una Apple TV della tua rete: cosa riproduce, riproduci e pausa, precedente e successivo, e il volume. Costruito dal protocollo di pyatv, non ancora provato su un dispositivo."}, "ko": {"name": "AirPlay 리모컨", "description": "재생 바의 버튼으로 네트워크의 HomePod나 Apple TV용 리모컨을 엽니다. 재생 중인 곡, 재생과 일시 정지, 이전과 다음, 음량. pyatv의 프로토콜을 바탕으로 만들었으며 아직 기기에서 시험하지 않았습니다."}},
+  "kitApi": "1.0",
+  "minAmpify": "1.6.8",
+  "main": "main.js",
+  "preview": "preview.jpg",
+  "permissions": ["airplay.control", "ui.panel", "ui.playbar"]
+}
