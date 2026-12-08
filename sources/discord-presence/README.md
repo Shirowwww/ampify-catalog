@@ -23,7 +23,10 @@ cover, title and artist.
   only: Apple Music's search for it).
 - **Stay visible while paused**: keeps the status, with a pause badge.
 - **First and second button**: Apple Music, Other platforms (a song.link page with the song on Spotify, YouTube Music,
-  Deezer, Tidal and others), YouTube Music, Spotify, or none.
+  Deezer, Tidal and others), YouTube Music, Spotify, your own button, or none.
+- **Custom button: label** and **Custom button: link (https)**: the button shown when "Custom button" is chosen above,
+  as in Music Presence. Discord keeps the first 32 characters of the label; the link must start with `https://`.
+  Discord shows buttons to the people who look at your profile, not to you.
 
 ## What leaves your PC
 

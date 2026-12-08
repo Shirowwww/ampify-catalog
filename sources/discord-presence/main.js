@@ -1,5 +1,5 @@
 // Shows the current track in your Discord status (Rich Presence), as "Listening to": title, artist, album, cover,
-// a progress bar, clickable lines and up to two buttons, all chosen in the Ampify card.
+// a progress bar, clickable lines and up to two buttons (one of them your own), all chosen in the Ampify card.
 //
 // Nothing to set up: switching it on in the Ampify card also turns on Ampify's Discord service, and the status goes
 // through Ampify's Discord application, named "Apple Music" so that Discord writes "Listening to Apple Music".
@@ -114,6 +114,8 @@ const options = {
   // "song.link" is the name the "Other platforms" choice had before 0.3.
   buttons: [setting("button-1", "Apple Music"), setting("button-2", "Other platforms")].map((name) =>
     (name === "song.link" ? "Other platforms" : name)),
+  customLabel: String(setting("custom-label", "") || "").trim(),
+  customUrl: String(setting("custom-url", "") || "").trim(),
 };
 
 // --- Where a track's cover and links come from ---------------------------------------------------------------------
@@ -485,6 +487,17 @@ function searchUrl(base, track) {
   return base + encodeURIComponent((track.artist + " " + track.title).trim());
 }
 
+// The user's own button, as Music Presence has: its label and link come from the card. Discord takes a label of 1 to
+// 32 characters; an empty label, or a link that is not https or not plain ASCII (encodeURI would mangle one already
+// encoded), leaves the button out.
+const MAX_LABEL = 32;
+function customButton() {
+  const label = Array.from(options.customLabel).slice(0, MAX_LABEL).join("");
+  const url = options.customUrl;
+  if (!label || !/^https:\/\/[\x21-\x7E]+$/.test(url)) return null;
+  return { label, url };
+}
+
 // The two buttons chosen in the card. A track the catalog does not know still gets the search buttons.
 function buttonsFor(track, found) {
   const song = found && found.songId;
@@ -499,6 +512,7 @@ function buttonsFor(track, found) {
     },
     "YouTube Music": () => ({ label: t("youtube"), url: searchUrl("https://music.youtube.com/search?q=", track) }),
     "Spotify": () => ({ label: t("spotify"), url: searchUrl("https://open.spotify.com/search/", track) }),
+    "Custom button": customButton,
   };
   const seen = new Set();
   return options.buttons

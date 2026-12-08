@@ -2,7 +2,7 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "discord-presence",
   "name": "Discord presence",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "kind": "extension",
   "author": "Shirowwww",
   "description": "Your Discord status shows what you listen to: cover, artist, album, progress bar, links and buttons. Turn it on with Discord open. Covers and links come from Apple Music's catalog; a cover it lacks (your own files) goes to a free host that deletes it after a few months, which can be turned off.",
@@ -20,14 +20,17 @@
         "clickable-links": "Titre, artiste et pochette ouvrent Apple Music",
         "show-paused": "Rester visible pendant la pause",
         "button-1": "Premier bouton sous le statut",
-        "button-2": "Second bouton sous le statut"
+        "button-2": "Second bouton sous le statut",
+        "custom-label": "Bouton perso : texte",
+        "custom-url": "Bouton perso : lien (https)"
       },
       "options": {
         "Artist": "L'artiste",
         "Title": "Le titre",
         "App name": "Le nom de l'application",
         "None": "Aucun",
-        "Other platforms": "Autres plateformes (song.link)"
+        "Other platforms": "Autres plateformes (song.link)",
+        "Custom button": "Bouton perso"
       }
     },
     "de": {
@@ -43,14 +46,17 @@
         "clickable-links": "Titel, Künstler und Cover öffnen Apple Music",
         "show-paused": "Während der Pause sichtbar bleiben",
         "button-1": "Erste Schaltfläche unter dem Status",
-        "button-2": "Zweite Schaltfläche unter dem Status"
+        "button-2": "Zweite Schaltfläche unter dem Status",
+        "custom-label": "Eigene Schaltfläche: Text",
+        "custom-url": "Eigene Schaltfläche: Link (https)"
       },
       "options": {
         "Artist": "Künstler",
         "Title": "Titel",
         "App name": "App-Name",
         "None": "Keine",
-        "Other platforms": "Andere Plattformen (song.link)"
+        "Other platforms": "Andere Plattformen (song.link)",
+        "Custom button": "Eigene Schaltfläche"
       }
     },
     "es": {
@@ -66,14 +72,17 @@
         "clickable-links": "Título, artista y carátula abren Apple Music",
         "show-paused": "Seguir visible en pausa",
         "button-1": "Primer botón bajo el estado",
-        "button-2": "Segundo botón bajo el estado"
+        "button-2": "Segundo botón bajo el estado",
+        "custom-label": "Botón propio: texto",
+        "custom-url": "Botón propio: enlace (https)"
       },
       "options": {
         "Artist": "El artista",
         "Title": "El título",
         "App name": "El nombre de la app",
         "None": "Ninguno",
-        "Other platforms": "Otras plataformas (song.link)"
+        "Other platforms": "Otras plataformas (song.link)",
+        "Custom button": "Botón propio"
       }
     },
     "pt": {
@@ -89,14 +98,17 @@
         "clickable-links": "Título, artista e capa abrem o Apple Music",
         "show-paused": "Continuar visível na pausa",
         "button-1": "Primeiro botão sob o status",
-        "button-2": "Segundo botão sob o status"
+        "button-2": "Segundo botão sob o status",
+        "custom-label": "Botão próprio: texto",
+        "custom-url": "Botão próprio: link (https)"
       },
       "options": {
         "Artist": "O artista",
         "Title": "O título",
         "App name": "O nome do app",
         "None": "Nenhum",
-        "Other platforms": "Outras plataformas (song.link)"
+        "Other platforms": "Outras plataformas (song.link)",
+        "Custom button": "Botão próprio"
       }
     },
     "ru": {
@@ -112,14 +124,17 @@
         "clickable-links": "Название, исполнитель и обложка ведут в Apple Music",
         "show-paused": "Оставаться видимым на паузе",
         "button-1": "Первая кнопка под статусом",
-        "button-2": "Вторая кнопка под статусом"
+        "button-2": "Вторая кнопка под статусом",
+        "custom-label": "Своя кнопка: текст",
+        "custom-url": "Своя кнопка: ссылка (https)"
       },
       "options": {
         "Artist": "Исполнитель",
         "Title": "Название",
         "App name": "Название приложения",
         "None": "Нет",
-        "Other platforms": "Другие платформы (song.link)"
+        "Other platforms": "Другие платформы (song.link)",
+        "Custom button": "Своя кнопка"
       }
     },
     "ja": {
@@ -135,14 +150,17 @@
         "clickable-links": "タイトル・アーティスト・カバーで Apple Music を開く",
         "show-paused": "一時停止中も表示し続ける",
         "button-1": "ステータスの下の1つ目のボタン",
-        "button-2": "ステータスの下の2つ目のボタン"
+        "button-2": "ステータスの下の2つ目のボタン",
+        "custom-label": "カスタムボタン：ラベル",
+        "custom-url": "カスタムボタン：リンク (https)"
       },
       "options": {
         "Artist": "アーティスト",
         "Title": "タイトル",
         "App name": "アプリ名",
         "None": "なし",
-        "Other platforms": "ほかのサービス (song.link)"
+        "Other platforms": "ほかのサービス (song.link)",
+        "Custom button": "カスタムボタン"
       }
     },
     "zh": {
@@ -158,14 +176,17 @@
         "clickable-links": "标题、艺术家和封面打开 Apple Music",
         "show-paused": "暂停时仍然显示",
         "button-1": "状态下方的第一个按钮",
-        "button-2": "状态下方的第二个按钮"
+        "button-2": "状态下方的第二个按钮",
+        "custom-label": "自定义按钮：文字",
+        "custom-url": "自定义按钮：链接 (https)"
       },
       "options": {
         "Artist": "艺术家",
         "Title": "标题",
         "App name": "应用名称",
         "None": "无",
-        "Other platforms": "其他平台 (song.link)"
+        "Other platforms": "其他平台 (song.link)",
+        "Custom button": "自定义按钮"
       }
     },
     "it": {
@@ -181,14 +202,17 @@
         "clickable-links": "Titolo, artista e copertina aprono Apple Music",
         "show-paused": "Resta visibile in pausa",
         "button-1": "Primo pulsante sotto lo stato",
-        "button-2": "Secondo pulsante sotto lo stato"
+        "button-2": "Secondo pulsante sotto lo stato",
+        "custom-label": "Pulsante personalizzato: testo",
+        "custom-url": "Pulsante personalizzato: link (https)"
       },
       "options": {
         "Artist": "L'artista",
         "Title": "Il titolo",
         "App name": "Il nome dell'app",
         "None": "Nessuno",
-        "Other platforms": "Altre piattaforme (song.link)"
+        "Other platforms": "Altre piattaforme (song.link)",
+        "Custom button": "Pulsante personalizzato"
       }
     },
     "ko": {
@@ -204,14 +228,17 @@
         "clickable-links": "제목, 아티스트, 커버를 누르면 Apple Music 열기",
         "show-paused": "일시정지 중에도 계속 표시",
         "button-1": "상태 아래 첫 번째 버튼",
-        "button-2": "상태 아래 두 번째 버튼"
+        "button-2": "상태 아래 두 번째 버튼",
+        "custom-label": "사용자 버튼: 텍스트",
+        "custom-url": "사용자 버튼: 링크 (https)"
       },
       "options": {
         "Artist": "아티스트",
         "Title": "제목",
         "App name": "앱 이름",
         "None": "없음",
-        "Other platforms": "다른 플랫폼(song.link)"
+        "Other platforms": "다른 플랫폼(song.link)",
+        "Custom button": "사용자 버튼"
       }
     }
   },
@@ -231,7 +258,9 @@
     {"key": "show-progress", "label": "Show the time elapsed", "type": "toggle", "default": true},
     {"key": "clickable-links", "label": "Title, artist and cover open Apple Music", "type": "toggle", "default": true},
     {"key": "show-paused", "label": "Stay visible while paused", "type": "toggle", "default": false},
-    {"key": "button-1", "label": "First button under the status", "type": "choice", "options": ["None", "Apple Music", "Other platforms", "YouTube Music", "Spotify"], "default": "Apple Music"},
-    {"key": "button-2", "label": "Second button under the status", "type": "choice", "options": ["None", "Apple Music", "Other platforms", "YouTube Music", "Spotify"], "default": "Other platforms"}
+    {"key": "button-1", "label": "First button under the status", "type": "choice", "options": ["None", "Apple Music", "Other platforms", "YouTube Music", "Spotify", "Custom button"], "default": "Apple Music"},
+    {"key": "button-2", "label": "Second button under the status", "type": "choice", "options": ["None", "Apple Music", "Other platforms", "YouTube Music", "Spotify", "Custom button"], "default": "Other platforms"},
+    {"key": "custom-label", "label": "Custom button: label", "type": "text", "default": ""},
+    {"key": "custom-url", "label": "Custom button: link (https)", "type": "text", "default": ""}
   ]
 }
