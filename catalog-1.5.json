@@ -592,6 +592,25 @@
             "network:music.apple.com"
           ],
           "minAmpify": "1.5.8"
+        },
+        {
+          "id": "automix",
+          "name": "AutoMix (Beta)",
+          "version": "1.4.2",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Mixes each song into the next like a DJ: Apple's analysis of both songs picks the bar where the next one comes in, and Ampify keeps the two in step to the millisecond while their volumes cross.",
+          "kitApi": "1.0",
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/automix-1.4.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/automix-1.4.2.zip",
+          "sha256": "550b6a5b546c942075651590566c9edcf9dfba83a4df86eeb558e79e4e4d32a2",
+          "permissions": [
+            "audio.mix",
+            "storage",
+            "network:amp-api.music.apple.com",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "1.5.8"
         }
       ]
     },
@@ -1048,6 +1067,36 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/discord-presence-1.0.2.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/discord-presence-1.0.2.zip",
           "sha256": "e8bd2af5161c0a9bb93b213a5342f0a0c95d4ab9640b7796e5910bf61f67d6be",
+          "permissions": [
+            "player.read",
+            "storage",
+            "ipc.discord",
+            "network:music.apple.com",
+            "network:amp-api.music.apple.com",
+            "network:mvod.itunes.apple.com",
+            "network:itunes.apple.com",
+            "network:api.deezer.com",
+            "network:x0.at",
+            "network:uguu.se",
+            "network:litterbox.catbox.moe"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "discord-presence",
+          "name": "Discord presence",
+          "version": "1.1.0",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Your Discord status shows what you listen to: cover, artist, album, progress bar, links and buttons. Turn it on with Discord open. Covers and links come from Apple Music's catalog; a cover it lacks (your own files) goes to a free host that deletes it after a few months, which can be turned off.",
+          "kitApi": "1.0",
+          "tags": [
+            "discord",
+            "status"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/discord-presence-1.1.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/discord-presence-1.1.0.zip",
+          "sha256": "840a117547a431494337ae524f135500958d7b2c32e121f73ebec1c9f3ecc676",
           "permissions": [
             "player.read",
             "storage",
@@ -2363,6 +2412,30 @@
             "network:www.last.fm"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "scrobbler",
+          "name": "Last.fm scrobbler",
+          "version": "1.0.2",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Sends the tracks you listen to to Last.fm (scrobbling). Turn it on, allow Ampify on the Last.fm page that opens, and you are done. Plays that could not be sent wait in storage.",
+          "kitApi": "1.0",
+          "tags": [
+            "lastfm",
+            "scrobble"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.2.zip",
+          "sha256": "9c7f381757d463ce6a8ee10d0fe7256f50a8c095853feede5f0c24b1c876cd15",
+          "permissions": [
+            "player.read",
+            "storage",
+            "notifications",
+            "network:ws.audioscrobbler.com",
+            "network:www.last.fm"
+          ],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -2680,6 +2753,28 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.4.1.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.4.1.zip",
           "sha256": "fadc4f53b04c91d88e3c1b250294ab60ec1104b54bc2792f16a96737d8ff3055",
+          "permissions": [
+            "ui.panel",
+            "ui.playbar",
+            "ui.window",
+            "player.read",
+            "player.control",
+            "library.read",
+            "storage"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "song-panel",
+          "name": "Song panel",
+          "version": "1.5.0",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "A button of the playback bar that slides in a column about the song playing: a large cover, the lyrics lit word by word, its tempo, key and mood, the album with its year and genre, the artist, the credits and what comes next.",
+          "kitApi": "1.0",
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.0.zip",
+          "sha256": "1031f497184a5cf302dae64a9bbdccdb0802ffe969194b4adfa5fb2c54ab226f",
           "permissions": [
             "ui.panel",
             "ui.playbar",
