@@ -210,6 +210,8 @@ function check(now) {
   if (!current || current.done || current.durationMs <= 30000) return;
   if (listenedMs(now) < Math.min(current.durationMs / 2, 240000)) return;
   current.done = true;
+  // Last.fm refuses a play without artist or title for good (a file with no tags): kept, it would block every later send.
+  if (!current.artist || !current.title) return;
   const pending = Ampify.storage.get("pending", []);
   pending.push({
     artist: current.artist,

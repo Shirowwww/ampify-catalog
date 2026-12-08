@@ -2,7 +2,7 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "song-panel",
   "name": "Song panel",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "kind": "extension",
   "author": "Shirowwww",
   "description": "A button of the playback bar that slides in a column about the song playing: a large cover, the lyrics lit word by word, its tempo, key and mood, the album with its year and genre, the artist, the credits and what comes next.",

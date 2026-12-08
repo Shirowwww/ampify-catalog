@@ -113,6 +113,11 @@ const ROLL_BACK_BARS = 8;         // past a sung or fading last bar, a roll take
 // before the song's end) were heard as too early on 24/11; one that skipped an instrumental end was better than the
 // crossfade. A quieter outro may go whole.
 const SKIP_VOCALS = 0.25;
+// Bars counted in seconds too: eight bars of a 60 bpm ballad are half a minute, and rolls 30 to 40 s before the end
+// skipped a last chorus in full (08/12, 142 of 8 500 pairs). The roll goes back this far at most...
+const ROLL_BACK_S = 16;
+// ...and a mix ends on the phrase before the song's last bar (up to four bars earlier) only this close to it.
+const PHRASE_BACK_S = 8;
 // A soft end of a song: Apple finds hardly any beat there, and little energy or mostly acoustic instruments (a ballad,
 // an acoustic or ambient outro). Apple scores most rap 0.1 to 0.4 for its beat: low alone, it is not soft.
 const SOFT_DANCEABILITY = 0.2;
@@ -361,6 +366,14 @@ function phraseBars(song, bars) {
   return found.sort((x, y) => x - y);
 }
 
+// The bar a mix ends on, from the last one it may (`last`): the end of the phrase before it, when that is fewer than
+// four bars and PHRASE_BACK_S earlier, else `last` itself.
+function phraseLast(song, bars, last) {
+  const phraseEnd = phraseBars(song, bars).filter((index) => index <= last).at(-1);
+  if (phraseEnd === undefined || last - phraseEnd >= 4 || bars[last] - bars[phraseEnd] > PHRASE_BACK_S) return last;
+  return phraseEnd;
+}
+
 // The volumes and the lows of a mix on the beat, as [time, A, B, A's lows, B's lows], in A's time, A playing at
 // `rate`: within a beat of the mix's start the next song is up at `gain` without its bass, under the current song in
 // full; it rises a little until the drop, where over the last half beat the basses change hands and the next song is
@@ -511,8 +524,7 @@ function rollMix(a, b, spanA, spanB, options) {
   if (beatless(barsA, barsB)) return null;
   const latest = Math.min(spanA.end, a.duration - endRoom(), a.duration - LOOP_ROOM_S);
   let last = barsA.findLastIndex((time) => time <= latest);
-  const phraseEnd = phraseBars(a, barsA).filter((index) => index <= last).at(-1);
-  if (phraseEnd !== undefined && last - phraseEnd < 4) last = phraseEnd;
+  last = phraseLast(a, barsA, last);
   const at = rollBar(a, barsA, last, options.earliest);
   if (at < 1) return null;
   const { from, unit } = rolled(barsA, at);
@@ -584,7 +596,7 @@ function rolled(bars, at) {
 // again, and in full; a turn no shorter than the kernel's shortest loop.
 function rollBar(a, bars, last, earliest) {
   const skips = (k) => vocalShare(a, bars[k], bars[last]) < SKIP_VOCALS || levelOver(a, bars[k], bars[last]) < -DROP_DB;
-  const near = (k) => k >= 1 && k < last && last - k <= ROLL_BACK_BARS && skips(k);
+  const near = (k) => k >= 1 && k < last && last - k <= ROLL_BACK_BARS && bars[last] - bars[k] <= ROLL_BACK_S && skips(k);
   const latestFirst = (list) => list.filter(near).reverse();
   const tries = [last, ...latestFirst(phraseBars(a, bars)), ...latestFirst([...bars.keys()])];
   const found = tries.find((k) => {
@@ -703,8 +715,7 @@ function beatMix(a, b, spanA, spanB, options, style) {
   const latest = Math.min(spanA.end, a.duration - endRoom(rate) - tail * (1 + MAX_STRETCH));
   let last = barsA.length - 1;
   while (last > 0 && barsA[last] > latest) last--;
-  const phraseEnd = phraseBars(a, barsA).filter((bar) => bar <= last).at(-1);
-  if (phraseEnd !== undefined && last - phraseEnd < 4) last = phraseEnd;
+  last = phraseLast(a, barsA, last);
   const first = barsB.findIndex((t) => t >= spanB.start - 0.05);
   if (first < 0) return null;
   const full = fullFrom(b);
@@ -905,8 +916,7 @@ function echoSwap(a, b, spanA, spanB, options) {
   const bar = barLength(barsA, spanA.end);
   // The current song may go on half a beat past the bar.
   let last = barsA.findLastIndex((time) => time <= Math.min(spanA.end, a.duration - endRoom() - ECHO_DELAY[1] / 2));
-  const phraseEnd = phraseBars(a, barsA).filter((index) => index <= last).at(-1);
-  if (phraseEnd !== undefined && last - phraseEnd < 4) last = phraseEnd;
+  last = phraseLast(a, barsA, last);
   const first = barsB.findIndex((time) => time >= spanB.start - 0.05);
   if (last < 0 || first < 0) return null;
   const swapAt = barsA[last];
@@ -1037,8 +1047,7 @@ function barSwap(a, b, spanA, spanB, options) {
   const tail = swapTail(bar);
   const latest = Math.min(spanA.end, a.duration - endRoom()) - tail;
   let last = barsA.findLastIndex((time) => time <= latest);
-  const phraseEnd = phraseBars(a, barsA).filter((index) => index <= last).at(-1);
-  if (phraseEnd !== undefined && last - phraseEnd < 4) last = phraseEnd;
+  last = phraseLast(a, barsA, last);
   const first = barsB.findIndex((time) => time >= spanB.start - 0.05);
   if (last < 0 || first < 0) return null;
   const swapAt = barsA[last];
@@ -1224,8 +1233,14 @@ let decision = null;   // { plan, kind, bars, title, sent, tries }
 let retryAt = 0;       // no new decision before this time (Date.now()), after the catalog failed
 let failures = { key: "", count: 0 };
 
+// What the next song plays in is known once Apple's player has loaded it, often after the decision: it is made again
+// then, so that a guess of Dolby Atmos (inAtmos) does not cost a mix where the song plays in stereo.
+// Only what was once known counts: the answer goes back to unknown while Apple's player reloads the song.
+const nextAtmos = { name: "", atmos: undefined };
 function keyOf(state) {
-  return `${state.current.name}\n${state.next.name}`;
+  if (state.next.name !== nextAtmos.name) Object.assign(nextAtmos, { name: state.next.name, atmos: undefined });
+  if (typeof state.next.atmos === "boolean") nextAtmos.atmos = state.next.atmos;
+  return `${state.current.name}\n${state.next.name}\n${nextAtmos.atmos}`;
 }
 
 function minutes(time) {

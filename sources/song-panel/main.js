@@ -9,64 +9,84 @@ Ampify.i18n.define({
         label: "Song panel", lyrics: "Lyrics", noLyrics: "No lyrics for this song yet", artist: "About the artist",
         credits: "Credits", next: "Next in queue", nothing: "Nothing is playing", performer: "Performed by",
         composer: "Written by", albumArtist: "Album artist", inLibrary: "{count} songs in your library",
-        plays: "{count} plays", top: "Most played: {title}", empty: "Nothing after this song" },
+        plays: "{count} plays", top: "Most played: {title}", empty: "Nothing after this song",
+        openAlbum: "Open the album", openArtist: "Open the artist's page",
+        showInList: "Show in the list" },
   fr: { sound: "Le son", tempo: "Tempo", key: "Tonalité", mood: "Humeur", major: "majeur", minor: "mineur", happy: "Joyeux", calm: "Paisible", sad: "Mélancolique", tense: "Intense",
         energy: "Énergie", dance: "Dansant", acoustic: "Acoustique", vocals: "Chant", loudness: "Niveau sonore",
         label: "Panneau du morceau", lyrics: "Paroles", noLyrics: "Pas encore de paroles pour ce morceau",
         artist: "À propos de l'artiste", credits: "Crédits", next: "À suivre", nothing: "Rien en lecture",
         performer: "Interprété par", composer: "Écrit par", albumArtist: "Artiste de l'album",
         inLibrary: "{count} morceaux dans votre bibliothèque", plays: "{count} écoutes", top: "Le plus écouté : {title}",
-        empty: "Rien après ce morceau" },
+        empty: "Rien après ce morceau",
+        openAlbum: "Ouvrir l'album", openArtist: "Ouvrir la page de l'artiste",
+        showInList: "Montrer dans la liste" },
   de: { sound: "Der Klang", tempo: "Tempo", key: "Tonart", mood: "Stimmung", major: "Dur", minor: "Moll", happy: "Fröhlich", calm: "Ruhig", sad: "Melancholisch", tense: "Intensiv",
         energy: "Energie", dance: "Tanzbarkeit", acoustic: "Akustisch", vocals: "Gesang", loudness: "Lautheit",
         label: "Titelleiste", lyrics: "Songtext", noLyrics: "Noch kein Songtext für diesen Titel",
         artist: "Über den Künstler", credits: "Mitwirkende", next: "Als Nächstes", nothing: "Nichts wird abgespielt",
         performer: "Gespielt von", composer: "Geschrieben von", albumArtist: "Album-Künstler",
-        inLibrary: "{count} Titel in deiner Mediathek", plays: "{count}-mal gehört", top: "Am meisten gehört: {title}", empty: "Nichts nach diesem Titel" },
+        inLibrary: "{count} Titel in deiner Mediathek", plays: "{count}-mal gehört", top: "Am meisten gehört: {title}", empty: "Nichts nach diesem Titel",
+        openAlbum: "Album öffnen", openArtist: "Künstlerseite öffnen",
+        showInList: "In der Liste zeigen" },
   es: { sound: "El sonido", tempo: "Tempo", key: "Tonalidad", mood: "Ánimo", major: "mayor", minor: "menor", happy: "Alegre", calm: "Tranquilo", sad: "Melancólico", tense: "Intenso",
         energy: "Energía", dance: "Bailable", acoustic: "Acústico", vocals: "Voz", loudness: "Sonoridad",
         label: "Panel de la canción", lyrics: "Letra", noLyrics: "Aún no hay letra para esta canción",
         artist: "Sobre el artista", credits: "Créditos", next: "A continuación", nothing: "No se reproduce nada",
         performer: "Interpretada por", composer: "Escrita por", albumArtist: "Artista del álbum",
         inLibrary: "{count} canciones en tu biblioteca", plays: "{count} reproducciones", top: "La más escuchada: {title}",
-        empty: "Nada después de esta canción" },
+        empty: "Nada después de esta canción",
+        openAlbum: "Abrir el álbum", openArtist: "Abrir la página del artista",
+        showInList: "Mostrar en la lista" },
   pt: { sound: "O som", tempo: "Andamento", key: "Tom", mood: "Clima", major: "maior", minor: "menor", happy: "Alegre", calm: "Calmo", sad: "Melancólico", tense: "Intenso",
         energy: "Energia", dance: "Dançante", acoustic: "Acústico", vocals: "Voz", loudness: "Intensidade",
         label: "Painel da música", lyrics: "Letra", noLyrics: "Ainda não há letra para esta música",
         artist: "Sobre o artista", credits: "Créditos", next: "A seguir", nothing: "Nada está tocando",
         performer: "Interpretada por", composer: "Escrita por", albumArtist: "Artista do álbum",
-        inLibrary: "{count} músicas na sua biblioteca", plays: "{count} reproduções", top: "A mais ouvida: {title}", empty: "Nada depois desta música" },
+        inLibrary: "{count} músicas na sua biblioteca", plays: "{count} reproduções", top: "A mais ouvida: {title}", empty: "Nada depois desta música",
+        openAlbum: "Abrir o álbum", openArtist: "Abrir a página do artista",
+        showInList: "Mostrar na lista" },
   ru: { sound: "Звучание", tempo: "Темп", key: "Тональность", mood: "Настроение", major: "мажор", minor: "минор", happy: "Радостное", calm: "Спокойное", sad: "Грустное", tense: "Напряжённое",
         energy: "Энергия", dance: "Танцевальность", acoustic: "Акустичность", vocals: "Вокал", loudness: "Громкость",
         label: "Панель песни", lyrics: "Текст", noLyrics: "Для этой песни пока нет текста", artist: "Об исполнителе",
         credits: "Авторы", next: "Далее", nothing: "Ничего не играет", performer: "Исполняет", composer: "Автор",
         albumArtist: "Исполнитель альбома", inLibrary: "Песен в медиатеке: {count}", plays: "Прослушиваний: {count}", top: "Чаще всего: {title}",
-        empty: "После этой песни ничего нет" },
+        empty: "После этой песни ничего нет",
+        openAlbum: "Открыть альбом", openArtist: "Открыть страницу исполнителя",
+        showInList: "Показать в списке" },
   ja: { sound: "サウンド", tempo: "テンポ", key: "キー", mood: "ムード", major: "メジャー", minor: "マイナー", happy: "明るい", calm: "穏やか", sad: "切ない", tense: "激しい",
         energy: "エネルギー", dance: "ダンス度", acoustic: "アコースティック", vocals: "ボーカル", loudness: "ラウドネス",
         label: "曲パネル", lyrics: "歌詞", noLyrics: "この曲の歌詞はまだありません", artist: "アーティストについて",
         credits: "クレジット", next: "次に再生", nothing: "再生していません", performer: "演奏", composer: "作詞・作曲",
         albumArtist: "アルバムアーティスト", inLibrary: "ライブラリに {count} 曲", plays: "{count} 回再生", top: "最も再生：{title}",
-        empty: "この曲の後には何もありません" },
+        empty: "この曲の後には何もありません",
+        openAlbum: "アルバムを開く", openArtist: "アーティストのページを開く",
+        showInList: "リストで表示" },
   zh: { sound: "声音", tempo: "速度", key: "调性", mood: "情绪", major: "大调", minor: "小调", happy: "欢快", calm: "平静", sad: "忧伤", tense: "激昂",
         energy: "能量", dance: "舞曲感", acoustic: "原声度", vocals: "人声", loudness: "响度",
         label: "歌曲面板", lyrics: "歌词", noLyrics: "这首歌暂时没有歌词", artist: "关于艺人", credits: "制作人员",
         next: "接下来播放", nothing: "没有在播放", performer: "演唱", composer: "词曲", albumArtist: "专辑艺人",
-        inLibrary: "资料库中有 {count} 首歌", plays: "播放 {count} 次", top: "最常播放：{title}", empty: "这首歌之后没有内容" },
+        inLibrary: "资料库中有 {count} 首歌", plays: "播放 {count} 次", top: "最常播放：{title}", empty: "这首歌之后没有内容",
+        openAlbum: "打开专辑", openArtist: "打开艺人页面",
+        showInList: "在列表中显示" },
   it: { sound: "Il suono", tempo: "Tempo", key: "Tonalità", mood: "Umore", major: "maggiore", minor: "minore", happy: "Allegro", calm: "Calmo", sad: "Malinconico", tense: "Intenso",
         energy: "Energia", dance: "Ballabilità", acoustic: "Acustico", vocals: "Voce", loudness: "Intensità",
         label: "Pannello del brano", lyrics: "Testi", noLyrics: "Ancora nessun testo per questo brano",
         artist: "Info sull'artista", credits: "Crediti", next: "Prossimi in coda", nothing: "Non è in riproduzione nulla",
         performer: "Eseguito da", composer: "Scritto da", albumArtist: "Artista dell'album",
         inLibrary: "{count} brani nella tua libreria", plays: "{count} riproduzioni", top: "Il più ascoltato: {title}",
-        empty: "Nulla dopo questo brano" },
+        empty: "Nulla dopo questo brano",
+        openAlbum: "Apri l'album", openArtist: "Apri la pagina dell'artista",
+        showInList: "Mostra nella lista" },
   ko: { sound: "사운드", tempo: "템포", key: "조성", mood: "분위기", major: "장조", minor: "단조", happy: "밝음", calm: "차분함", sad: "슬픔", tense: "격렬함",
         energy: "에너지", dance: "댄스 지수", acoustic: "어쿠스틱", vocals: "보컬", loudness: "음량",
         label: "곡 패널", lyrics: "가사", noLyrics: "이 곡의 가사가 아직 없습니다",
         artist: "아티스트 정보", credits: "크레딧", next: "다음 곡", nothing: "재생 중인 곡이 없습니다",
         performer: "연주", composer: "작곡", albumArtist: "앨범 아티스트",
         inLibrary: "보관함에 곡 {count}개", plays: "{count}회 재생", top: "가장 많이 들은 곡: {title}",
-        empty: "이 곡 다음에는 아무것도 없습니다" },
+        empty: "이 곡 다음에는 아무것도 없습니다",
+        openAlbum: "앨범 열기", openArtist: "아티스트 페이지 열기",
+        showInList: "목록에서 보기" },
 });
 const t = (key, values) => Ampify.i18n.t(key, values);
 
@@ -230,19 +250,29 @@ function Fact({ label, value }) {
     h("text", { text: label, size: 12, ...ink(FAINT) }));
 }
 
+// The title opens the song's album in Apple Music, the artist the artist's page, as the play bar's display does
+// (an older Ampify has no Ampify.ui.goTo: they stay plain text there).
+const CAN_GO = typeof Ampify.ui.goTo === "function";
+const goTo = (target, tooltip) => (CAN_GO ? { onClick: () => Ampify.ui.goTo(target), tooltip } : {});
+
 function Header({ track, song }) {
   const details = [track.album, song && song.year ? String(song.year) : "", song && song.genre].filter(Boolean);
   return h("stack", { gap: 4 },
-    h("text", { text: track.title, size: 22, weight: 800, ...ink(TEXT), maxLines: 2 }),
-    h("text", { text: track.artist, size: 15, weight: 600, ...ink(SOFT), wrap: false }),
-    details.length ? h("text", { text: details.join(" · "), size: 13, ...ink(FAINT), wrap: false }) : null);
+    h("text", { text: track.title, size: 22, weight: 800, ...ink(TEXT), maxLines: 2, ...goTo("album", t("openAlbum")) }),
+    h("text", { text: track.artist, size: 15, weight: 600, ...ink(SOFT), wrap: false,
+                ...goTo("artist", t("openArtist")) }),
+    details.length ? h("text", { text: details.join(" · "), size: 13, ...ink(FAINT), wrap: false }) : null,
+    // Scrolls the playlist or album on screen to the song's row, for a long list.
+    CAN_GO ? h("button", { label: t("showInList"), variant: "tertiary", onClick: () => Ampify.ui.goTo("song") })
+           : null);
 }
 
 function ArtistCard({ track, artistSongs }) {
   const plays = artistSongs.reduce((sum, x) => sum + (x.playCount || 0), 0);
   const top = artistSongs.slice().sort((a, b) => (b.playCount || 0) - (a.playCount || 0))[0];
   return h(Card, { title: t("artist") },
-    h("text", { text: track.artist, size: 20, weight: 800, ...ink(TEXT), wrap: true }),
+    h("text", { text: track.artist, size: 20, weight: 800, ...ink(TEXT), wrap: true,
+                ...goTo("artist", t("openArtist")) }),
     artistSongs.length ? h("text", { text: t("inLibrary", { count: artistSongs.length }) + " · " +
                                            t("plays", { count: plays }), size: 13, ...ink(SOFT) }) : null,
     top && top.playCount ? h("text", { text: t("top", { title: top.title }), size: 13, ...ink(FAINT), wrap: false }) : null);
