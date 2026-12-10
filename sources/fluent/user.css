@@ -119,6 +119,20 @@
     }
 }
 
+/* Window material: the rail and the pages lie on the window's own material, one surface from edge to edge, as some
+   Windows players draw it; the lyrics and the bar keep their frost, which floats over the page (issue #18). */
+@setting surface = Window material {
+    :root {
+        --panel-background: transparent;
+    }
+
+    .sidebar,
+    .content,
+    .sidebar-column {
+        border-width: 0;
+    }
+}
+
 .search-header,
 .list-header {
     background: transparent;
