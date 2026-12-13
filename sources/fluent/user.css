@@ -7,7 +7,11 @@
    progress, the song playing), and quick fades in place of movement.
 
    --window-material asks the engine for the window's material (docs/themes/format.md, "The window's material"). The
-   window leaves it see-through; colours.ini holds Windows' own brushes for both schemes. */
+   window leaves it see-through; colours.ini holds Windows' own brushes for both schemes.
+
+   Rail and pages (surface) = Apple layout keeps Apple Music's own layout and look, the bar at the top, and only lays
+   the pages on the window's material, as Windows' Media Player draws them (issue #18): everything of Fluent's own
+   look below stands under surface != Apple layout. */
 
 :root {
     --font-title: "Segoe UI Variable Display";
@@ -68,7 +72,10 @@
     }
 }
 
-@import "ampify:floating-panels";
+/* The rail and the pages as raised cards a gap apart: Fluent's own layout. */
+@setting surface != Apple layout {
+    @import "ampify:floating-panels";
+}
 
 /* Apple lays the lyrics and Up Next panel over the page's right side, so the faint layer let the page read through
    the lines. It is frosted as Windows draws what floats over content, with the bar's tint: the page blurs away. */
@@ -101,279 +108,312 @@
     }
 }
 
-/* ---- The cards: rail, pages, lyrics ------------------------------------------------------------------------------- */
+/* ---- Apple layout -------------------------------------------------------------------------------------------------- */
 
-/* Raised on the Mica by their fill, edged by Windows' hairline. */
-.sidebar,
-.content,
-.lyrics-panel {
-    border-color: var(--spice-edge);
-    border-width: 1px;
-}
+/* Apple's sidebar already stands on the window's Mica; its pages, its bar and the column round them were a grey layer
+   of their own. They go see-through, so the whole window reads as one surface, and nothing else changes. */
+@setting surface = Apple layout {
+    .window,
+    .navigation,
+    .main-column,
+    .page,
+    .content,
+    .content-background,
+    .playbar-controls,
+    .now-playing,
+    .playbar-extras {
+        background: transparent;
+    }
 
-/* Folded (and with the sidebar that opens under the pointer), the rail of icons is the card. */
-@media (max-width: 1324px) {
-    .sidebar-column {
-        border-color: var(--spice-edge);
-        border-width: 1px;
+    /* Apple's frost under the bar draws its own tint, which no background reaches: a grey band over the light Mica.
+       The bar takes a glass of the Mica's base colour instead, so what scrolls under it blurs into the window. */
+    .frost {
+        visibility: collapsed;
+    }
+
+    .playbar {
+        backdrop: acrylic($SolidBackgroundFillColorBaseBrush, 0.85);
     }
 }
 
-/* Window material: the rail and the pages lie on the window's own material, one surface from edge to edge, as some
-   Windows players draw it; the lyrics and the bar keep their frost, which floats over the page (issue #18). */
-@setting surface = Window material {
-    :root {
-        --panel-background: transparent;
-    }
+/* ---- Fluent's own look ------------------------------------------------------------------------------------------- */
 
+@setting surface != Apple layout {
+
+    /* ---- The cards: rail, pages, lyrics --------------------------------------------------------------------------- */
+
+    /* Raised on the Mica by their fill, edged by Windows' hairline. */
     .sidebar,
     .content,
-    .sidebar-column {
-        border-width: 0;
-    }
-}
-
-.search-header,
-.list-header {
-    background: transparent;
-}
-
-/* The title, as Windows writes an app's name in its title bar: small and plain. */
-.app-name {
-    font-role: caption;
-}
-
-/* Windows' navigation: 4-pixel backplates; the short bar that marks the selected item takes the accent from the
-   brushes. */
-.sidebar-items NavigationViewItem {
-    corner-radius: 4;
-}
-
-.search-box {
-    corner-radius: 4;
-}
-
-/* ---- The floating bar ------------------------------------------------------------------------------------------------ */
-
-@setting bar-position != Top {
-    /* A card of its own, a gap from the window's edges: from under the rail to the right edge, as the cards above
-       it. bottom-bar starts the bar at the page column; it reaches back under the rail, to the window's edge plus a
-       gap (290 open, the folded rail's 48 at 1324 pixels and less). */
-    .playbar {
-        backdrop: acrylic($bar, 0.88);
+    .lyrics-panel {
         border-color: var(--spice-edge);
         border-width: 1px;
-        corner-radius: var(--bar-radius);
-        box-shadow: 32px;
-        height: var(--bar-height);
-        margin: 0 var(--gap) var(--gap) calc(var(--gap) - 290);
     }
 
-    .now-playing {
-        vertical-alignment: center;
-        margin: 0 0 0 12;
-    }
-
-    .playbar-toggles {
-        vertical-alignment: center;
-        margin: 0 12 0 0;
-    }
-
-    /* The song sits on the bar itself, as in a Windows player: no box of its own. */
-    .lcd {
-        background: transparent;
-        border-width: 0;
-    }
-}
-
-@media (max-width: 1324px) {
-    @setting bar-position != Top {
-        .playbar {
-            margin: 0 var(--gap) var(--gap) calc(var(--gap) - 48);
+    /* Folded (and with the sidebar that opens under the pointer), the rail of icons is the card. */
+    @media (max-width: 1324px) {
+        .sidebar-column {
+            border-color: var(--spice-edge);
+            border-width: 1px;
         }
     }
-}
 
-/* The card is tall enough for the buttons at full size and the line under them, with room between the two:
-   centre-bar's smaller buttons, for bars where the line crowds them, are not needed here. */
-@setting bar-position = Centred {
-    :root {
-        --transport-lift: 16;  /* centre-bar's 6 is for its smaller buttons: full size, they sat on the line */
+    /* Window material: the rail and the pages lie on the window's own material, one surface from edge to edge, as some
+       Windows players draw it; the lyrics and the bar keep their frost, which floats over the page (issue #18). */
+    @setting surface = Window material {
+        :root {
+            --panel-background: transparent;
+        }
+
+        .sidebar,
+        .content,
+        .sidebar-column {
+            border-width: 0;
+        }
     }
 
-    .transport {
-        transform: none;
+    .search-header,
+    .list-header {
+        background: transparent;
     }
-}
 
-/* Bottom: the buttons beside the song, centred on the bar. */
-@setting bar-position = Bottom {
-    .transport {
-        vertical-alignment: center;
+    /* The title, as Windows writes an app's name in its title bar: small and plain. */
+    .app-name {
+        font-role: caption;
     }
-}
 
-/* At the top, the display is a card on the Mica, edged like Windows' cards. */
-@setting bar-position = Top {
-    .lcd {
+    /* Windows' navigation: 4-pixel backplates; the short bar that marks the selected item takes the accent from the
+       brushes. */
+    .sidebar-items NavigationViewItem {
+        corner-radius: 4;
+    }
+
+    .search-box {
+        corner-radius: 4;
+    }
+
+    /* ---- The floating bar -------------------------------------------------------------------------------------------- */
+
+    @setting bar-position != Top {
+        /* A card of its own, a gap from the window's edges: from under the rail to the right edge, as the cards above
+           it. bottom-bar starts the bar at the page column; it reaches back under the rail, to the window's edge plus a
+           gap (290 open, the folded rail's 48 at 1324 pixels and less). */
+        .playbar {
+            backdrop: acrylic($bar, 0.88);
+            border-color: var(--spice-edge);
+            border-width: 1px;
+            corner-radius: var(--bar-radius);
+            box-shadow: 32px;
+            height: var(--bar-height);
+            margin: 0 var(--gap) var(--gap) calc(var(--gap) - 290);
+        }
+
+        .now-playing {
+            vertical-alignment: center;
+            margin: 0 0 0 12;
+        }
+
+        .playbar-toggles {
+            vertical-alignment: center;
+            margin: 0 12 0 0;
+        }
+
+        /* The song sits on the bar itself, as in a Windows player: no box of its own. */
+        .lcd {
+            background: transparent;
+            border-width: 0;
+        }
+    }
+
+    @media (max-width: 1324px) {
+        @setting bar-position != Top {
+            .playbar {
+                margin: 0 var(--gap) var(--gap) calc(var(--gap) - 48);
+            }
+        }
+    }
+
+    /* The card is tall enough for the buttons at full size and the line under them, with room between the two:
+       centre-bar's smaller buttons, for bars where the line crowds them, are not needed here. */
+    @setting bar-position = Centred {
+        :root {
+            --transport-lift: 16;  /* centre-bar's 6 is for its smaller buttons: full size, they sat on the line */
+        }
+
+        .transport {
+            transform: none;
+        }
+    }
+
+    /* Bottom: the buttons beside the song, centred on the bar. */
+    @setting bar-position = Bottom {
+        .transport {
+            vertical-alignment: center;
+        }
+    }
+
+    /* At the top, the display is a card on the Mica, edged like Windows' cards. */
+    @setting bar-position = Top {
+        .lcd {
+            background: $CardBackgroundFillColorDefaultBrush;
+            border-color: var(--spice-stroke);
+            border-width: 1px;
+            corner-radius: 4px;
+        }
+    }
+
+    .lcd-artwork-image {
+        corner-radius: 4px;
+    }
+
+    /* Windows' subtle buttons: no fill at rest, Apple's own light under the pointer, on a 4-pixel backplate. */
+    .transport AppBarButton,
+    .transport ToggleButton,
+    .transport Button,
+    .playbar-toggles ToggleButton,
+    .playbar-toggles Button {
+        corner-radius: 4;
+    }
+
+    /* Play: a disc in the accent, its icon in the text colour Windows puts on the accent. It gives a little when
+       pressed; Apple animates this button itself, so its transition takes the transform alone. */
+    .play-button > Grid#Root {
+        background: var(--accent);
+        corner-radius: 50;
+    }
+
+    .play-button TextBlock,
+    .play-button FontIcon {
+        color: $TextOnAccentFillColorPrimaryBrush;
+    }
+
+    .play-button {
+        transform-origin: center;
+        transition: transform var(--fade);
+    }
+
+    .play-button:active {
+        transform: scale(0.94);
+    }
+
+    /* Windows' slider: a 4-pixel track, rounded, filled in the accent. */
+    .volume-slider,
+    .scrubber {
+        color: var(--accent);
+    }
+
+    .scrubber {
+        track-height: 4px;
+        track-radius: 2px;
+    }
+
+    /* ---- Type -------------------------------------------------------------------------------------------------------- */
+
+    .content-frame TextBlock {
+        font-family: var(--font-body);
+    }
+
+    /* Windows' type ramp: a page's title in Title (28, semibold), a shelf's in Subtitle (20, semibold). */
+    .page-title {
+        font-role: title;
+    }
+
+    .shelf-title-text {
+        font-role: subtitle;
+    }
+
+    /* ---- Lists and cards ----------------------------------------------------------------------------------------------- */
+
+    .card {
+        corner-radius: 4px;
+        transition: background var(--fade);
+    }
+
+    /* A grid item under the pointer, as in Windows: a faint backplate behind the picture and its titles. */
+    .card:hover {
+        background: $SubtleFillColorSecondaryBrush;
+    }
+
+    .artwork {
+        corner-radius: 4px;
+    }
+
+    .track-row {
+        corner-radius: 4px;
+        transition: background var(--fade);
+    }
+
+    .track-row:hover {
+        background: $SubtleFillColorSecondaryBrush;
+    }
+
+    .list-item {
+        selected-background: $SubtleFillColorSecondaryBrush;
+        selected-hover-background: $SubtleFillColorTertiaryBrush;
+    }
+
+    /* The song playing reads in the accent, as a Windows player marks it in its list. */
+    .list-item:playing TextBlock {
+        color: $AccentTextFillColorPrimaryBrush;
+    }
+
+    .album-artist {
+        color: $AccentTextFillColorPrimaryBrush;
+    }
+
+    /* An album's buttons as Windows' buttons: Play is the accent button, the page's one primary action; Shuffle a
+       standard button. Both have the control's lit or shaded edge and fade a little under the pointer. */
+    .album-play-button,
+    .album-shuffle-button {
+        corner-radius: 4;
+        border-width: 1px;
+        transition: opacity var(--fade);
+    }
+
+    .album-play-button {
+        background: $AccentFillColorDefaultBrush;
+        border-color: var(--accent-edge);
+        color: $TextOnAccentFillColorPrimaryBrush;
+    }
+
+    .album-play-button TextBlock,
+    .album-play-button FontIcon {
+        color: $TextOnAccentFillColorPrimaryBrush;
+    }
+
+    .album-shuffle-button {
+        background: $ControlFillColorDefaultBrush;
+        border-color: var(--control-edge);
+    }
+
+    .album-play-button:hover,
+    .album-shuffle-button:hover {
+        opacity: 0.9;
+    }
+
+    .album-play-button:active,
+    .album-shuffle-button:active {
+        opacity: 0.8;
+    }
+
+    /* The settings pages are Windows' own Settings: each row a card with a hairline edge. */
+    .settings-card {
         background: $CardBackgroundFillColorDefaultBrush;
         border-color: var(--spice-stroke);
         border-width: 1px;
         corner-radius: 4px;
     }
-}
 
-.lcd-artwork-image {
-    corner-radius: 4px;
-}
+    /* ---- Menus -------------------------------------------------------------------------------------------------------- */
 
-/* Windows' subtle buttons: no fill at rest, Apple's own light under the pointer, on a 4-pixel backplate. */
-.transport AppBarButton,
-.transport ToggleButton,
-.transport Button,
-.playbar-toggles ToggleButton,
-.playbar-toggles Button {
-    corner-radius: 4;
-}
+    /* Overlays take Windows' 8 pixels, a tooltip and a menu's items its 4. */
+    .menu,
+    .flyout {
+        corner-radius: 8px;
+    }
 
-/* Play: a disc in the accent, its icon in the text colour Windows puts on the accent. It gives a little when pressed;
-   Apple animates this button itself, so its transition takes the transform alone. */
-.play-button > Grid#Root {
-    background: var(--accent);
-    corner-radius: 50;
-}
-
-.play-button TextBlock,
-.play-button FontIcon {
-    color: $TextOnAccentFillColorPrimaryBrush;
-}
-
-.play-button {
-    transform-origin: center;
-    transition: transform var(--fade);
-}
-
-.play-button:active {
-    transform: scale(0.94);
-}
-
-/* Windows' slider: a 4-pixel track, rounded, filled in the accent. */
-.volume-slider,
-.scrubber {
-    color: var(--accent);
-}
-
-.scrubber {
-    track-height: 4px;
-    track-radius: 2px;
-}
-
-/* ---- Type ------------------------------------------------------------------------------------------------------------ */
-
-.content-frame TextBlock {
-    font-family: var(--font-body);
-}
-
-/* Windows' type ramp: a page's title in Title (28, semibold), a shelf's in Subtitle (20, semibold). */
-.page-title {
-    font-role: title;
-}
-
-.shelf-title-text {
-    font-role: subtitle;
-}
-
-/* ---- Lists and cards --------------------------------------------------------------------------------------------------- */
-
-.card {
-    corner-radius: 4px;
-    transition: background var(--fade);
-}
-
-/* A grid item under the pointer, as in Windows: a faint backplate behind the picture and its titles. */
-.card:hover {
-    background: $SubtleFillColorSecondaryBrush;
-}
-
-.artwork {
-    corner-radius: 4px;
-}
-
-.track-row {
-    corner-radius: 4px;
-    transition: background var(--fade);
-}
-
-.track-row:hover {
-    background: $SubtleFillColorSecondaryBrush;
-}
-
-.list-item {
-    selected-background: $SubtleFillColorSecondaryBrush;
-    selected-hover-background: $SubtleFillColorTertiaryBrush;
-}
-
-/* The song playing reads in the accent, as a Windows player marks it in its list. */
-.list-item:playing TextBlock {
-    color: $AccentTextFillColorPrimaryBrush;
-}
-
-.album-artist {
-    color: $AccentTextFillColorPrimaryBrush;
-}
-
-/* An album's buttons as Windows' buttons: Play is the accent button, the page's one primary action; Shuffle a standard
-   button. Both have the control's lit or shaded edge and fade a little under the pointer. */
-.album-play-button,
-.album-shuffle-button {
-    corner-radius: 4;
-    border-width: 1px;
-    transition: opacity var(--fade);
-}
-
-.album-play-button {
-    background: $AccentFillColorDefaultBrush;
-    border-color: var(--accent-edge);
-    color: $TextOnAccentFillColorPrimaryBrush;
-}
-
-.album-play-button TextBlock,
-.album-play-button FontIcon {
-    color: $TextOnAccentFillColorPrimaryBrush;
-}
-
-.album-shuffle-button {
-    background: $ControlFillColorDefaultBrush;
-    border-color: var(--control-edge);
-}
-
-.album-play-button:hover,
-.album-shuffle-button:hover {
-    opacity: 0.9;
-}
-
-.album-play-button:active,
-.album-shuffle-button:active {
-    opacity: 0.8;
-}
-
-/* The settings pages are Windows' own Settings: each row a card with a hairline edge. */
-.settings-card {
-    background: $CardBackgroundFillColorDefaultBrush;
-    border-color: var(--spice-stroke);
-    border-width: 1px;
-    corner-radius: 4px;
-}
-
-/* ---- Menus ------------------------------------------------------------------------------------------------------------ */
-
-/* Overlays take Windows' 8 pixels, a tooltip and a menu's items its 4. */
-.menu,
-.flyout {
-    corner-radius: 8px;
-}
-
-.tooltip,
-.menu-item {
-    corner-radius: 4px;
+    .tooltip,
+    .menu-item {
+        corner-radius: 4px;
+    }
 }

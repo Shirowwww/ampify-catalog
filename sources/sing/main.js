@@ -1,8 +1,8 @@
 // Sing: a karaoke mode, like Apple Music Sing on the iPhone. A microphone button on the playback bar opens a small
 // popup: a switch, karaoke or the singer alone, how much of the voice (or the music) stays, and the quality (Light, or
 // Studio on the graphics card, which holds the sound back a moment so the lyrics stay in step, with its standard model
-// or the heavier precise one). The sound itself is processed by Ampify in the audio process (Ampify.audio.sing); this
-// element only asks for it and says how far it is.
+// or the heavier precise one, and on an NVIDIA card the engine that runs it). The sound itself is processed by Ampify
+// in the audio process (Ampify.audio.sing); this element only asks for it and says how far it is.
 
 Ampify.i18n.define({
   en: {
@@ -16,6 +16,12 @@ Ampify.i18n.define({
     noGpu: "Studio needs a graphics card", downloadFailed: "The download failed", modelFailed: "Studio could not start",
     failed: "Sing could not start", atmos: "Not available for Dolby Atmos songs", automix: "Paused while AutoMix mixes",
     tooSlow: "Studio is too slow on this PC, Light plays instead",
+    engine: "Engine", auto: "Auto",
+    autoNote: "Takes the fastest engine already downloaded on this PC.",
+    cudaNote: "NVIDIA CUDA is a little faster than DirectML, and stays fast when another program keeps the graphics card busy.",
+    tensorrtNote: "NVIDIA TensorRT is the fastest. With each model, it prepares for a few minutes the first time.",
+    engineLine: "{engine} · computes in {ms} ms", engineFallback: "{asked} is not available here, {engine} runs instead",
+    preparing: "TensorRT is preparing for this graphics card, a few minutes the first time",
   },
   fr: {
     label: "Chanter", karaoke: "Karaoké", solo: "Voix seule", music: "Musique", voice: "Voix du chanteur", light: "Léger", studio: "Studio", quality: "Qualité",
@@ -29,6 +35,12 @@ Ampify.i18n.define({
     modelFailed: "Studio n'a pas pu démarrer", failed: "Chanter n'a pas pu démarrer",
     atmos: "Indisponible pour les morceaux Dolby Atmos", automix: "En pause pendant un mix AutoMix",
     tooSlow: "Studio est trop lent sur ce PC, Léger prend le relais",
+    engine: "Moteur", auto: "Auto",
+    autoNote: "Prend le moteur le plus rapide déjà téléchargé sur ce PC.",
+    cudaNote: "NVIDIA CUDA est un peu plus rapide que DirectML, et le reste quand un autre programme occupe la carte graphique.",
+    tensorrtNote: "NVIDIA TensorRT est le plus rapide. Avec chaque modèle, il se prépare quelques minutes la première fois.",
+    engineLine: "{engine} · calcule en {ms} ms", engineFallback: "{asked} n'est pas disponible ici, {engine} prend le relais",
+    preparing: "TensorRT se prépare pour cette carte graphique, quelques minutes la première fois",
   },
   de: {
     label: "Singen", karaoke: "Karaoke", solo: "Nur Gesang", music: "Musik", voice: "Stimme des Sängers", light: "Leicht", studio: "Studio", quality: "Qualität",
@@ -42,6 +54,12 @@ Ampify.i18n.define({
     modelFailed: "Studio konnte nicht starten", failed: "Singen konnte nicht starten",
     atmos: "Für Dolby-Atmos-Titel nicht verfügbar", automix: "Pausiert, während AutoMix mischt",
     tooSlow: "Studio ist auf diesem PC zu langsam, Leicht übernimmt",
+    engine: "Engine", auto: "Auto",
+    autoNote: "Nimmt die schnellste Engine, die auf diesem PC schon geladen ist.",
+    cudaNote: "NVIDIA CUDA ist etwas schneller als DirectML und bleibt schnell, wenn ein anderes Programm die Grafikkarte auslastet.",
+    tensorrtNote: "NVIDIA TensorRT ist am schnellsten. Für jedes Modell bereitet es sich beim ersten Mal einige Minuten vor.",
+    engineLine: "{engine} · rechnet in {ms} ms", engineFallback: "{asked} ist hier nicht verfügbar, {engine} übernimmt",
+    preparing: "TensorRT bereitet sich auf diese Grafikkarte vor, beim ersten Mal einige Minuten",
   },
   es: {
     label: "Cantar", karaoke: "Karaoke", solo: "Solo voz", music: "Música", voice: "Voz del cantante", light: "Ligero", studio: "Estudio", quality: "Calidad",
@@ -55,6 +73,12 @@ Ampify.i18n.define({
     modelFailed: "Estudio no pudo iniciarse", failed: "Cantar no pudo iniciarse",
     atmos: "No disponible para canciones Dolby Atmos", automix: "En pausa mientras AutoMix mezcla",
     tooSlow: "Estudio es demasiado lento en este PC, se usa Ligero",
+    engine: "Motor", auto: "Auto",
+    autoNote: "Usa el motor más rápido ya descargado en este PC.",
+    cudaNote: "NVIDIA CUDA es algo más rápido que DirectML y sigue siéndolo cuando otro programa ocupa la tarjeta gráfica.",
+    tensorrtNote: "NVIDIA TensorRT es el más rápido. Con cada modelo, se prepara unos minutos la primera vez.",
+    engineLine: "{engine} · calcula en {ms} ms", engineFallback: "{asked} no está disponible aquí, se usa {engine}",
+    preparing: "TensorRT se prepara para esta tarjeta gráfica, unos minutos la primera vez",
   },
   pt: {
     label: "Cantar", karaoke: "Karaokê", solo: "Só a voz", music: "Música", voice: "Voz do cantor", light: "Leve", studio: "Estúdio", quality: "Qualidade",
@@ -68,6 +92,12 @@ Ampify.i18n.define({
     modelFailed: "O Estúdio não pôde iniciar", failed: "Cantar não pôde iniciar",
     atmos: "Indisponível para músicas Dolby Atmos", automix: "Em pausa enquanto o AutoMix mistura",
     tooSlow: "O Estúdio é lento demais neste PC, o Leve assume",
+    engine: "Motor", auto: "Auto",
+    autoNote: "Usa o motor mais rápido já baixado neste PC.",
+    cudaNote: "O NVIDIA CUDA é um pouco mais rápido que o DirectML e continua rápido quando outro programa ocupa a placa de vídeo.",
+    tensorrtNote: "O NVIDIA TensorRT é o mais rápido. Com cada modelo, ele se prepara por alguns minutos na primeira vez.",
+    engineLine: "{engine} · calcula em {ms} ms", engineFallback: "{asked} não está disponível aqui, o {engine} assume",
+    preparing: "O TensorRT está se preparando para esta placa de vídeo, alguns minutos na primeira vez",
   },
   ru: {
     label: "Петь", karaoke: "Караоке", solo: "Только голос", music: "Музыка", voice: "Голос певца", light: "Лёгкий", studio: "Студия", quality: "Качество",
@@ -81,6 +111,12 @@ Ampify.i18n.define({
     modelFailed: "Не удалось запустить «Студию»", failed: "Не удалось запустить режим пения",
     atmos: "Недоступно для песен Dolby Atmos", automix: "Пауза, пока AutoMix сводит песни",
     tooSlow: "«Студия» слишком медленная на этом ПК, включён «Лёгкий»",
+    engine: "Движок", auto: "Авто",
+    autoNote: "Выбирает самый быстрый движок, уже загруженный на этот ПК.",
+    cudaNote: "NVIDIA CUDA немного быстрее DirectML и не замедляется, когда видеокарту занимает другая программа.",
+    tensorrtNote: "NVIDIA TensorRT — самый быстрый. Для каждой модели он в первый раз готовится несколько минут.",
+    engineLine: "{engine} · расчёт за {ms} мс", engineFallback: "{asked} здесь недоступен, вместо него работает {engine}",
+    preparing: "TensorRT готовится для этой видеокарты, в первый раз несколько минут",
   },
   ja: {
     label: "歌う", karaoke: "カラオケ", solo: "ボーカルのみ", music: "音楽", voice: "歌手の声", light: "ライト", studio: "スタジオ", quality: "品質",
@@ -94,6 +130,12 @@ Ampify.i18n.define({
     modelFailed: "スタジオを開始できませんでした", failed: "歌うモードを開始できませんでした",
     atmos: "Dolby Atmos の曲では使えません", automix: "AutoMix のミックス中は一時停止",
     tooSlow: "この PC ではスタジオが遅すぎるため、ライトで再生します",
+    engine: "エンジン", auto: "自動",
+    autoNote: "この PC にダウンロード済みの最速のエンジンを使います。",
+    cudaNote: "NVIDIA CUDA は DirectML より少し速く、ほかのプログラムがグラフィックカードを使っていても速さを保ちます。",
+    tensorrtNote: "NVIDIA TensorRT が最速です。モデルごとに、初回は数分かけて準備します。",
+    engineLine: "{engine} · 計算 {ms} ms", engineFallback: "{asked} はここでは使えないため、{engine} で動かします",
+    preparing: "TensorRT がこのグラフィックスカード向けに準備中です（初回は数分）",
   },
   zh: {
     label: "演唱", karaoke: "卡拉 OK", solo: "仅人声", music: "音乐", voice: "歌手人声", light: "轻量", studio: "录音室", quality: "质量",
@@ -107,6 +149,12 @@ Ampify.i18n.define({
     modelFailed: "录音室无法启动", failed: "演唱模式无法启动",
     atmos: "杜比全景声歌曲不可用", automix: "AutoMix 混音时暂停",
     tooSlow: "录音室在这台电脑上太慢，已改用轻量",
+    engine: "引擎", auto: "自动",
+    autoNote: "使用这台电脑上已下载的最快引擎。",
+    cudaNote: "NVIDIA CUDA 比 DirectML 稍快，在其他程序占用显卡时也能保持速度。",
+    tensorrtNote: "NVIDIA TensorRT 最快。每个模型首次使用时需要准备几分钟。",
+    engineLine: "{engine} · 计算耗时 {ms} 毫秒", engineFallback: "{asked} 在这里不可用，改用 {engine}",
+    preparing: "TensorRT 正在为这块显卡做准备，首次需要几分钟",
   },
   it: {
     label: "Canta", karaoke: "Karaoke", solo: "Solo voce", music: "Musica", voice: "Voce del cantante", light: "Leggero", studio: "Studio", quality: "Qualità",
@@ -120,6 +168,12 @@ Ampify.i18n.define({
     modelFailed: "Studio non è partito", failed: "Canta non è partito",
     atmos: "Non disponibile per i brani Dolby Atmos", automix: "In pausa durante un mix AutoMix",
     tooSlow: "Studio è troppo lento su questo PC, si usa Leggero",
+    engine: "Motore", auto: "Auto",
+    autoNote: "Usa il motore più veloce già scaricato su questo PC.",
+    cudaNote: "NVIDIA CUDA è un po' più veloce di DirectML e resta veloce quando un altro programma occupa la scheda grafica.",
+    tensorrtNote: "NVIDIA TensorRT è il più veloce. Con ogni modello, la prima volta si prepara per qualche minuto.",
+    engineLine: "{engine} · calcola in {ms} ms", engineFallback: "{asked} non è disponibile qui, si usa {engine}",
+    preparing: "TensorRT si sta preparando per questa scheda grafica, qualche minuto la prima volta",
   },
   ko: {
     label: "노래하기", karaoke: "노래방", solo: "보컬만", music: "음악", voice: "가수 목소리", light: "라이트", studio: "스튜디오", quality: "품질",
@@ -133,6 +187,12 @@ Ampify.i18n.define({
     modelFailed: "스튜디오를 시작하지 못했습니다", failed: "노래하기를 시작하지 못했습니다",
     atmos: "Dolby Atmos 곡에서는 사용할 수 없습니다", automix: "AutoMix가 믹스하는 동안 일시 중지",
     tooSlow: "이 PC에서는 스튜디오가 너무 느려 라이트로 재생합니다",
+    engine: "엔진", auto: "자동",
+    autoNote: "이 PC에 이미 내려받은 가장 빠른 엔진을 씁니다.",
+    cudaNote: "NVIDIA CUDA는 DirectML보다 조금 빠르고, 다른 프로그램이 그래픽 카드를 사용 중일 때도 빠르게 유지됩니다.",
+    tensorrtNote: "NVIDIA TensorRT가 가장 빠릅니다. 모델마다 처음에는 몇 분 동안 준비합니다.",
+    engineLine: "{engine} · 계산 {ms}ms", engineFallback: "{asked}을(를) 여기서 쓸 수 없어 {engine}(으)로 실행합니다",
+    preparing: "TensorRT가 이 그래픽 카드에 맞게 준비 중입니다. 처음에는 몇 분 걸립니다",
   },
 });
 const t = (key, values) => Ampify.i18n.t(key, values);
@@ -150,22 +210,28 @@ const clampLevel = (value, fallback) =>
 const clampVoice = (value) => clampLevel(value, DEFAULT_VOICE);
 const clampMusic = (value) => clampLevel(value, DEFAULT_MUSIC);
 
+// What runs Studio's model on an NVIDIA card: Auto takes the fastest one already downloaded.
+const ENGINES = ["auto", "directml", "cuda", "tensorrt"];
+const ENGINE_NAMES = { directml: "DirectML", cuda: "CUDA", tensorrt: "TensorRT" };
+
 // What the user chose, kept between runs: whether Sing is on, the quality they picked (null: not chosen yet), Studio's
-// model, whether the voice or the music goes (solo: the singer alone), and how much of it stays.
+// model and engine, whether the voice or the music goes (solo: the singer alone), and how much of it stays.
 const saved = Ampify.storage.get("sing", {}) || {};
 const choice = {
   enabled: saved.enabled === true,
   mode: saved.mode === "light" || saved.mode === "studio" ? saved.mode : null,
   model: saved.model === "precise" ? "precise" : "standard",
+  engine: ENGINES.includes(saved.engine) ? saved.engine : "auto",
   voice: clampVoice(saved.voice ?? DEFAULT_VOICE),
   solo: saved.solo === true,
   music: clampMusic(saved.music ?? DEFAULT_MUSIC),
 };
-const remembered = () => ({ enabled: choice.enabled, mode: choice.mode, model: choice.model, voice: choice.voice,
-                            solo: choice.solo, music: choice.music });
-// Ampify before 1.5.6 has no music level: the singer alone is not offered there.
+const remembered = () => ({ enabled: choice.enabled, mode: choice.mode, model: choice.model, engine: choice.engine,
+                            voice: choice.voice, solo: choice.solo, music: choice.music });
+// Ampify before 1.5.6 has no music level: the singer alone is not offered there. Before 1.7.0, no engine to choose.
 const CAN_SOLO = "music" in Ampify.audio.sing.state();
 if (!CAN_SOLO) choice.solo = false;
+const CAN_ENGINE = "engine" in Ampify.audio.sing.state();
 // What Sing is asked for: in karaoke the voice turned down, for the singer alone the music.
 const levels = () => (choice.solo ? { voice: 1, music: choice.music } : { voice: choice.voice, music: 1 });
 
@@ -189,7 +255,7 @@ function save() {
 function apply(state) {
   const mode = choice.enabled ? qualityFor(state) : "off";
   save();
-  Ampify.audio.sing.set({ mode, ...levels(), model: choice.model });
+  Ampify.audio.sing.set({ mode, ...levels(), model: choice.model, ...(CAN_ENGINE ? { engine: choice.engine } : {}) });
 }
 
 // The status line's tones: the dot's colour, and the text's when something stands in the way. Darker than Apple's
@@ -207,10 +273,22 @@ function status(state) {
   }
   if (REASONS[state.reason]) return { text: t(REASONS[state.reason]), tone: state.phase === "failed" ? "error" : "warn" };
   if (state.phase === "failed") return { text: t("failed"), tone: "error" };
+  if (state.phase === "loading" && choice.engine === "tensorrt") return { text: t("preparing"), tone: "wait" };
   if (state.phase === "loading" || state.phase === "buffering") return { text: t("getting"), tone: "wait" };
   if (state.phase === "on") return { text: t("running", { quality: t(state.mode === "light" ? "light" : "studio") }), tone: "on" };
   if (state.mode === "studio" && state.available === false) return { text: t("noGpu"), tone: "warn" };
   return { text: t("off"), tone: "off" };
+}
+
+// While Studio runs on a graphics card: its engine and how long a pass of the model takes, or, when the engine chosen
+// could not be downloaded or started, which one runs instead.
+function engineLine(state) {
+  if (!CAN_ENGINE || state.phase !== "on" || !ENGINE_NAMES[state.running]) return null;
+  const engine = ENGINE_NAMES[state.running];
+  if (choice.engine !== "auto" && choice.engine !== state.running && state.nvidia) {
+    return { text: t("engineFallback", { asked: ENGINE_NAMES[choice.engine], engine }), loud: true };
+  }
+  return { text: state.windowMs > 0 ? t("engineLine", { engine, ms: Math.round(state.windowMs) }) : engine, loud: false };
 }
 
 // A ring while Sing gets ready, a coloured dot otherwise; the text takes the colour only for a reason or a failure.
@@ -219,6 +297,7 @@ function StatusLine({ state }) {
   const { text, tone } = status(state);
   if (tone === "off") return null;
   const loud = tone === "warn" || tone === "error";
+  const engine = engineLine(state);
   return h("stack", { gap: 8 },
     h("row", { gap: 8 },
       tone === "wait"
@@ -226,13 +305,20 @@ function StatusLine({ state }) {
         : h(Text, { text: "●", size: 12, color: TONES[tone], valign: "center" }),
       h(Text, { key: "status", text, variant: "caption", valign: "center", align: "left", grow: true, wrap: true,
                 ...(loud ? { color: TONES[tone], weight: 600 } : {}) })),
+    engine ? h(Text, { key: "engine", text: engine.text, variant: "caption", wrap: true,
+                       ...(engine.loud ? { color: TONES.warn, weight: 600 } : {}) }) : null,
     state.phase === "downloading" ? h(ProgressBar, { value: Math.round(state.progress * 100) }) : null);
 }
 
-// What the quality chosen does, what the precise model asks of the PC, and the download Studio needs the first time.
+// Whether the engine can be chosen: on an NVIDIA card, with an Ampify that runs NVIDIA's engines.
+const offersEngine = (state) => CAN_ENGINE && state.nvidia === true;
+
+// What the quality chosen does, what the precise model asks of the PC, what the engine chosen does, and the download
+// Studio needs the first time.
 function qualityNotes(quality, state) {
   if (quality === "light") return [t("lightNote")];
   const notes = [t(choice.model === "precise" ? "preciseNote" : "studioNote")];
+  if (offersEngine(state) && choice.engine !== "directml") notes.push(t(choice.engine + "Note"));
   if (state.installed === false && state.phase !== "downloading" && state.downloadSize > 0) {
     notes.push(t("firstDownload", { size: Math.round(state.downloadSize / 1e6) }));
   }
@@ -274,6 +360,14 @@ function SingPopup() {
           ? h(Tabs, { key: "model", value: choice.model,
                       options: [{ value: "standard", label: t("standard") }, { value: "precise", label: t("precise") }],
                       onChange: (model) => change({ model: model === "precise" ? "precise" : "standard" }) })
+          : null,
+        quality === "studio" && offersEngine(state)
+          ? h(Text, { key: "engineTitle", text: t("engine"), variant: "caption", weight: 600 })
+          : null,
+        quality === "studio" && offersEngine(state)
+          ? h(Tabs, { key: "engine", value: choice.engine,
+                      options: ENGINES.map((engine) => ({ value: engine, label: ENGINE_NAMES[engine] || t("auto") })),
+                      onChange: (engine) => change({ engine: ENGINES.includes(engine) ? engine : "auto" }) })
           : null,
         ...qualityNotes(quality, state).map((note, index) =>
           h(Text, { key: "note" + index, text: note, variant: "caption", wrap: true })))));
