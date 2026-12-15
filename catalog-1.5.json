@@ -951,6 +951,27 @@
       ]
     },
     {
+      "id": "cupertino",
+      "name": "Cupertino",
+      "version": "1.0.0",
+      "kind": "theme",
+      "author": "Shirowwww",
+      "description": "Apple Music as it looks on a Mac: a floating glass sidebar, the pages straight on the window, and the player as a capsule floating over the bottom of the pages. Light and dark.",
+      "kitApi": "1.0",
+      "tags": [
+        "mac",
+        "floating",
+        "glass",
+        "light",
+        "dark"
+      ],
+      "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cupertino-1.0.0.jpg",
+      "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cupertino-1.0.0.zip",
+      "sha256": "1121c43fa1e409f3504c03d0e342ed01b155455e8fcd00a7564abec710d99db3",
+      "permissions": [],
+      "minAmpify": "1.3.4"
+    },
+    {
       "id": "declutter",
       "name": "Declutter",
       "version": "1.1.0",
@@ -1351,6 +1372,27 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fluent-2.2.0.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fluent-2.2.0.zip",
           "sha256": "6f7e9336e7c16e27b9105920792129fd2c4e51ebd4c935363434e3f0642989ce",
+          "permissions": [],
+          "minAmpify": "1.7.0"
+        },
+        {
+          "id": "fluent",
+          "name": "Fluent",
+          "version": "2.2.1",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "Apple Music built like a Windows 11 app: the navigation and the controls on the window's Mica, the pages on one content layer with Windows' corner and hairline edge, Segoe UI Variable, and the accent on what acts. Light and dark.",
+          "kitApi": "1.0",
+          "tags": [
+            "windows",
+            "fluent",
+            "mica",
+            "light",
+            "dark"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fluent-2.2.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fluent-2.2.1.zip",
+          "sha256": "f052a74326cb2020a4af537b507cc17eb76866b6d901bd7a614cd12dbd7790c6",
           "permissions": [],
           "minAmpify": "1.7.0"
         }

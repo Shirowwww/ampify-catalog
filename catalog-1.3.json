@@ -812,6 +812,27 @@
       ]
     },
     {
+      "id": "cupertino",
+      "name": "Cupertino",
+      "version": "1.0.0",
+      "kind": "theme",
+      "author": "Shirowwww",
+      "description": "Apple Music as it looks on a Mac: a floating glass sidebar, the pages straight on the window, and the player as a capsule floating over the bottom of the pages. Light and dark.",
+      "kitApi": "1.0",
+      "tags": [
+        "mac",
+        "floating",
+        "glass",
+        "light",
+        "dark"
+      ],
+      "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cupertino-1.0.0.jpg",
+      "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cupertino-1.0.0.zip",
+      "sha256": "1121c43fa1e409f3504c03d0e342ed01b155455e8fcd00a7564abec710d99db3",
+      "permissions": [],
+      "minAmpify": "1.3.4"
+    },
+    {
       "id": "declutter",
       "name": "Declutter",
       "version": "1.1.0",
