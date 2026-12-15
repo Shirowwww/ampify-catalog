@@ -1,0 +1,312 @@
+/* Cupertino: Apple Music as the Mac draws it, so the app looks the same on a Mac and on a PC. The sidebar is a slab of
+   glass floating a gap inside the window, the pages lie straight on the window, and the player is a capsule floating
+   over the bottom of the pages, centred on them: the buttons, the song with its progress line, then the toggles, in the
+   Mac's order. Apple's own font (SF) stays; the Music app's pink red marks what acts.
+
+   With the bar at the top (Settings > Ampify > Playback bar), the player sits in the window's top band, the song in a
+   rounded box in the middle, as the Mac drew it before its glass. */
+
+:root {
+    --window-background: $mac-window;
+    --panel-background: transparent;
+    --band-background: $mac-band;
+    --panel-radius: 16px;
+    --radius-box: 10;
+    --gap: 10;
+    /* The capsule: as high as the Mac's, round at both ends. */
+    --bar-height: 60;
+    --bar-radius: 30;
+    --lcd-radius: 8;
+    --bar-room: calc(60 + 10 * 2);
+    --capsule-width: var(--setting-capsule-width);
+    --glass: acrylic($mac-glass, 0.82);
+    --capsule-glass: acrylic($mac-glass, 0.78);
+}
+
+@import "ampify:floating-panels";
+
+@setting bar-position = Bottom {
+    @import "ampify:bottom-bar";
+}
+
+@setting bar-position = Centred {
+    @import "ampify:bottom-bar";
+}
+
+/* ---- The sidebar: a floating slab of glass ------------------------------------------------------------------------- */
+
+.sidebar {
+    backdrop: var(--glass);
+    border-color: $mac-rim;
+    border-width: 1px;
+    box-shadow: 16px;
+}
+
+@media (max-width: 1324px) {
+    .sidebar-column {
+        backdrop: var(--glass);
+        border-color: $mac-rim;
+        border-width: 1px;
+    }
+
+    .sidebar {
+        background: transparent;
+        border-width: 0;
+        box-shadow: 0;
+    }
+}
+
+/* The Mac's sidebar rows: 13 points, a soft grey pill for the one selected, its icon in the accent. */
+.sidebar-items NavigationViewItem {
+    corner-radius: 8;
+}
+
+.sidebar-selection {
+    visibility: collapsed;
+}
+
+.sidebar-item:selected FontIcon,
+.sidebar-item:selected TextBlock {
+    color: $AccentFillColorDefaultBrush;
+}
+
+.app-name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* ---- The pages: straight on the window ------------------------------------------------------------------------------ */
+
+.content {
+    background: transparent;
+    corner-radius: 0;
+}
+
+.search-header,
+.list-header {
+    background: $mac-window;
+}
+
+.page-title {
+    font-weight: 700;
+}
+
+.card,
+.artwork {
+    corner-radius: 8px;
+}
+
+.track-row {
+    corner-radius: 6px;
+}
+
+.track-row:hover {
+    background: $mac-hover;
+}
+
+.list-item {
+    selected-background: $mac-selection;
+    selected-hover-background: $mac-selection;
+}
+
+/* The Mac's album and playlist pages sit on the plain window. Apple Music for Windows tints them with the cover's
+   colour and picks its words light or dark for that tint, which left a dark title on a dark tint in light mode. */
+.list-page > .page-background,
+#SidebarTintPanel {
+    opacity: 0;
+}
+
+.album-header TextBlock,
+.track-row TextBlock,
+#AlbumTrackLockupContent StackPanel > Grid > TextBlock {
+    color: $TextFillColorPrimaryBrush;
+}
+
+#AlbumTrackLockupContent > TextBlock,
+#AlbumTrackLockupContent > Grid > TextBlock,
+#AlbumTrackLockupContent FontIcon {
+    color: $TextFillColorSecondaryBrush;
+}
+
+.album-description,
+.album-header StackPanel > StackPanel > TextBlock,
+.audio-formats,
+.audio-formats TextBlock {
+    color: $TextFillColorSecondaryBrush;
+}
+
+.album-artist {
+    color: $AccentFillColorDefaultBrush;
+}
+
+/* An album's Play and Shuffle: the Mac's soft grey pills, their glyph and word in the accent. Apple Music 1.1795 draws
+   Play as a CutoutButton, which .album-play-button reaches only after Ampify 1.7.1: its name finds it under both types. */
+#PlayButtonElement,
+.album-shuffle-button {
+    background: $mac-pill;
+    border-width: 0;
+    corner-radius: 18;
+    color: $AccentFillColorDefaultBrush;
+}
+
+.album-header #PlayButtonElement TextBlock,
+.album-header #PlayButtonElement FontIcon,
+.album-header .album-shuffle-button FontIcon,
+.album-header .album-shuffle-button TextBlock {
+    color: $AccentFillColorDefaultBrush;
+    font-weight: 600;
+}
+
+/* The Mac's album cover: larger corners than the tiles. */
+.album-header .artwork {
+    corner-radius: 11px;
+}
+
+/* The search field and the back button: the Mac's rounded field and round glass button. */
+.search-box {
+    corner-radius: 18;
+}
+
+.back-button {
+    corner-radius: 18;
+}
+
+/* ---- The player capsule -------------------------------------------------------------------------------------------- */
+
+@setting bar-position != Top {
+    /* The capsule floats over the bottom of the pages, centred on them, as wide as the setting asks or as the pages
+       allow. */
+    .playbar {
+        /* !important: it keeps its glass when a snippet clears the bar's background (Album colours' moving
+           background), or the songs scrolling below showed through its buttons. */
+        backdrop: var(--capsule-glass) !important;
+        border-color: $mac-rim;
+        border-width: 1px;
+        corner-radius: var(--bar-radius);
+        box-shadow: 24px;
+        height: var(--bar-height);
+        max-width: var(--capsule-width);
+        horizontal-alignment: center;
+        margin: 0 var(--gap) var(--gap) calc(var(--gap) * 2);
+    }
+    /* The sidebar runs the whole height of the window: the capsule only floats over the pages. */
+    .sidebar {
+        margin: var(--gap) calc(var(--gap) * -1) var(--gap) var(--gap);
+    }
+
+    /* The Mac's order, Apple's own: the buttons, the song, the toggles. */
+    .playbar-controls {
+        grid-column: 0;
+        grid-column-span: 1;
+        horizontal-alignment: left;
+        margin: 0 0 0 12;
+    }
+
+    .now-playing {
+        grid-column: 1;
+        grid-column-span: 1;
+        width: auto;
+        horizontal-alignment: stretch;
+        margin: 0;
+    }
+
+    .playbar-extras {
+        grid-column: 2;
+        grid-column-span: 2;
+        horizontal-alignment: right;
+    }
+
+    .playbar-toggles {
+        margin: 0 12 0 0;
+    }
+
+    /* The song lies on the capsule, no box of its own: the artwork, the title over the artist, the line under them. */
+    .lcd {
+        background: transparent;
+        border-width: 0;
+    }
+
+    :root {
+        --artwork-size: 40;
+        --sidebar-top: var(--gap);
+    }
+
+    /* The pages run under the capsule, which floats over them; their last line scrolls clear of it. */
+    .content {
+        margin: var(--caption-room, 40) var(--gap) 0 calc(var(--gap) * 2);
+    }
+}
+
+.lcd-artwork-image {
+    corner-radius: 6px;
+}
+
+/* White buttons with no plate of their own; shuffle and repeat a little dimmer, as on the Mac. */
+.transport AppBarButton,
+.transport ToggleButton,
+.transport Button,
+.playbar-toggles ToggleButton,
+.playbar-toggles Button {
+    corner-radius: 8;
+}
+
+.play-button > Grid#Root {
+    background: transparent;
+}
+
+.scrubber {
+    color: $TextFillColorPrimaryBrush;
+    background: $mac-hairline;
+    track-height: 3px;
+    track-radius: 2px;
+}
+
+.volume-slider {
+    color: $TextFillColorPrimaryBrush;
+}
+
+/* ---- The bar at the top: the Mac before its glass ------------------------------------------------------------------- */
+
+@setting bar-position = Top {
+    .lcd {
+        background: $mac-band;
+        border-color: $mac-hairline;
+        border-width: 1px;
+        corner-radius: var(--lcd-radius);
+    }
+}
+
+/* ---- Menus and flyouts -------------------------------------------------------------------------------------------- */
+
+.menu,
+.flyout {
+    corner-radius: 10px;
+}
+
+.menu-item {
+    corner-radius: 6px;
+}
+
+.tooltip {
+    corner-radius: 6px;
+}
+
+/* ---- The light scheme --------------------------------------------------------------------------------------------- */
+
+@media (prefers-color-scheme: light) {
+    .window {
+        color-scheme: light;
+    }
+
+    /* Apple paints the Lossless mark white whatever the scheme, and a theme cannot recolour its drawing: on the
+       light page it would be a blank gap before the word. */
+    .lossless-badge {
+        visibility: collapsed;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .window {
+        color-scheme: dark;
+    }
+}

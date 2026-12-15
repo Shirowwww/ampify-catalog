@@ -100,6 +100,36 @@
     .window {
         color-scheme: light;
     }
+
+    /* Apple tints an album's or a playlist's page with its cover's colour as Windows' own mode sees it: with Windows
+       dark, a dark tint and light words for it, under the light scheme's dark title, which could not be read. The
+       page stays light, as the rest of the window, and its words take the scheme's ink. The same dark tint lay over
+       the whole window, greying it. */
+    .list-page > .page-background,
+    #SidebarTintPanel {
+        opacity: 0;
+    }
+
+    .album-header TextBlock,
+    .track-row TextBlock,
+    #AlbumTrackLockupContent StackPanel > Grid > TextBlock {
+        color: $TextFillColorPrimaryBrush;
+    }
+
+    .album-description,
+    .album-header StackPanel > StackPanel > TextBlock,
+    .audio-formats,
+    .audio-formats TextBlock,
+    #AlbumTrackLockupContent > TextBlock,
+    #AlbumTrackLockupContent > Grid > TextBlock,
+    #AlbumTrackLockupContent FontIcon {
+        color: $TextFillColorSecondaryBrush;
+    }
+
+    /* Apple draws the Lossless mark white whatever the mode, and a theme cannot recolour a drawing: the word stays. */
+    .lossless-badge {
+        visibility: collapsed;
+    }
 }
 
 @media (prefers-color-scheme: dark) {

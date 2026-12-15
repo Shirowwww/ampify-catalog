@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schemas/manifest.schema.json",
+  "id": "cupertino",
+  "name": "Cupertino",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "Shirowwww",
+  "description": "Apple Music as it looks on a Mac: a floating glass sidebar, the pages straight on the window, and the player as a capsule floating over the bottom of the pages. Light and dark.",
+  "translations": {
+    "fr": {
+      "name": "Cupertino",
+      "description": "Apple Music comme sur un Mac : une barre latérale en verre qui flotte, les pages posées à même la fenêtre, et le lecteur en capsule flottante au bas des pages. Clair et sombre.",
+      "settings": {
+        "capsule-width": "Largeur du lecteur"
+      },
+      "groups": {
+        "Layout": "Disposition"
+      }
+    },
+    "de": {
+      "name": "Cupertino",
+      "description": "Apple Music wie auf dem Mac: eine schwebende Seitenleiste aus Glas, die Seiten direkt auf dem Fenster und der Player als schwebende Kapsel unten über den Seiten. Hell und dunkel.",
+      "settings": {
+        "capsule-width": "Breite des Players"
+      },
+      "groups": {
+        "Layout": "Layout"
+      }
+    },
+    "es": {
+      "name": "Cupertino",
+      "description": "Apple Music como en un Mac: una barra lateral de cristal flotante, las páginas directamente sobre la ventana y el reproductor como una cápsula flotante sobre la parte inferior de las páginas. Claro y oscuro.",
+      "settings": {
+        "capsule-width": "Ancho del reproductor"
+      },
+      "groups": {
+        "Layout": "Disposición"
+      }
+    },
+    "pt": {
+      "name": "Cupertino",
+      "description": "O Apple Music como num Mac: uma barra lateral de vidro flutuante, as páginas direto na janela e o player como uma cápsula flutuante sobre a parte de baixo das páginas. Claro e escuro.",
+      "settings": {
+        "capsule-width": "Largura do player"
+      },
+      "groups": {
+        "Layout": "Layout"
+      }
+    },
+    "ru": {
+      "name": "Cupertino",
+      "description": "Apple Music как на Mac: плавающая стеклянная боковая панель, страницы прямо на окне и плеер в виде плавающей капсулы внизу страниц. Светлая и тёмная.",
+      "settings": {
+        "capsule-width": "Ширина плеера"
+      },
+      "groups": {
+        "Layout": "Раскладка"
+      }
+    },
+    "ja": {
+      "name": "Cupertino",
+      "description": "Mac の Apple Music のような見た目：浮かぶガラスのサイドバー、ウインドウに直接置かれたページ、ページの下部に浮かぶカプセル型のプレーヤー。ライトとダーク。",
+      "settings": {
+        "capsule-width": "プレーヤーの幅"
+      },
+      "groups": {
+        "Layout": "レイアウト"
+      }
+    },
+    "zh": {
+      "name": "Cupertino",
+      "description": "像在 Mac 上一样的 Apple Music：悬浮的玻璃侧边栏，页面直接铺在窗口上，播放器是悬浮在页面底部的胶囊。浅色和深色。",
+      "settings": {
+        "capsule-width": "播放器宽度"
+      },
+      "groups": {
+        "Layout": "布局"
+      }
+    },
+    "it": {
+      "name": "Cupertino",
+      "description": "Apple Music come su un Mac: una barra laterale di vetro fluttuante, le pagine direttamente sulla finestra e il lettore come una capsula fluttuante sopra il fondo delle pagine. Chiaro e scuro.",
+      "settings": {
+        "capsule-width": "Larghezza del lettore"
+      },
+      "groups": {
+        "Layout": "Disposizione"
+      }
+    },
+    "ko": {
+      "name": "Cupertino",
+      "description": "Mac에서처럼 보이는 Apple Music입니다. 떠 있는 유리 사이드바, 창 위에 바로 놓인 페이지, 페이지 아래쪽에 떠 있는 캡슐 모양 플레이어. 라이트와 다크.",
+      "settings": {
+        "capsule-width": "플레이어 너비"
+      },
+      "groups": {
+        "Layout": "레이아웃"
+      }
+    }
+  },
+  "kitApi": "1.0",
+  "minAmpify": "1.3.4",
+  "colors": "colors.ini",
+  "defaultScheme": "Dark",
+  "playbar": "bottom",
+  "tags": [
+    "mac",
+    "floating",
+    "glass",
+    "light",
+    "dark"
+  ],
+  "preview": "preview.jpg",
+  "settings": [
+    {
+      "key": "capsule-width",
+      "label": "Player width",
+      "type": "number",
+      "min": 600,
+      "max": 1400,
+      "default": 900,
+      "group": "Layout"
+    }
+  ]
+}
