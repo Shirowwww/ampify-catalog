@@ -43,6 +43,30 @@
     }
 }
 
+/* The bar at the bottom is a panel like the other two: the panels' fill and corners, the buttons centred on it. Square
+   and bare, it was the one edge of the window the rounded panels did not match. */
+@setting bar-position != Top {
+    .playbar {
+        background: var(--panel-background);
+        corner-radius: var(--panel-radius);
+    }
+
+    .transport {
+        vertical-alignment: center;
+    }
+}
+@setting bar-position = Centred {
+    .transport {
+        vertical-alignment: bottom;
+    }
+}
+
+/* Apple tints the sidebar and an album's page with the colour of its cover: the panels keep their own. */
+#SidebarTintPanel,
+.list-page > .page-background {
+    opacity: 0;
+}
+
 /* At the default height (72, as in manifest.json) the top bar keeps Apple's own. A height moved off it is written 8
    less than at the bottom, where the bar holds the song too, and the panels then start below the bar. */
 @setting bar-position = Top {

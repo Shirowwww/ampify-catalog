@@ -37,6 +37,21 @@
 
 @import "ampify:floating-panels";
 
+/* The artwork behind the panels, as blurred as the setting asks (0 keeps it sharp). One pane over the whole window, under
+   the panels, which then frost what it shows. */
+@setting blur != 0 {
+    .navigation {
+        backdrop: liquid-glass(#FF000000, 0.1, var(--setting-blur)px, 1);
+    }
+}
+
+/* Apple tints the sidebar and an album's page with the colour of its cover, over the glass: the panes take the song's
+   colours through the glass alone, so the three agree. */
+#SidebarTintPanel,
+.list-page > .page-background {
+    opacity: 0;
+}
+
 .sidebar {
     backdrop: var(--glass);
 }
@@ -80,15 +95,25 @@
     .playbar {
         margin: 0 var(--gap) var(--gap) calc(var(--gap) - 290);
     }
+
+    .transport {
+        vertical-alignment: center;
+    }
 }
 @setting bar-position = Centred {
     :root {
-        --bar-height: 72;
-        --bar-room: calc(72 + var(--setting-gap) * 2);
+        /* As high as Fluent's bar: the buttons centre between its top and the line under them. */
+        --bar-height: 84;
+        --bar-room: calc(84 + var(--setting-gap) * 2);
+        --transport-lift: 16;
     }
 
     @import "ampify:bottom-bar";
     @import "ampify:centre-bar";
+
+    .transport {
+        transform: none;
+    }
 
     .playbar {
         margin: 0 var(--gap) var(--gap) calc(var(--gap) - 290);
@@ -118,6 +143,14 @@
 .lcd {
     background: #33FFFFFF;
     corner-radius: 12px;
+}
+
+/* With the bar below, the song sits on it: a box of its own set a lighter slab inside the glass. */
+@setting bar-position != Top {
+    .lcd {
+        background: transparent;
+        border-width: 0;
+    }
 }
 
 .lcd-artwork-image {

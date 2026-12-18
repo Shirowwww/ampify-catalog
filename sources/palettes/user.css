@@ -53,6 +53,12 @@
 
 /* ---- Sidebar ------------------------------------------------------------------------------------------------------ */
 
+/* Apple tints the sidebar and an album's page with the colour of its cover: the scheme's own shade stays. */
+#SidebarTintPanel,
+.list-page > .page-background {
+    opacity: 0;
+}
+
 .sidebar-item {
     corner-radius: var(--radius-small);
 }

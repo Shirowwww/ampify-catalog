@@ -126,26 +126,6 @@
       "permissions": []
     },
     {
-      "id": "console",
-      "name": "Console",
-      "version": "1.0.1",
-      "kind": "theme",
-      "author": "Shirowwww",
-      "description": "Studio hardware: graphite panels with fine edges and square corners, the playback bar as a rack unit at the bottom, and a wide display in its middle with an equalizer that follows the music. Three accents, as schemes: amber, VU green and ice.",
-      "kitApi": "1.0",
-      "tags": [
-        "dark",
-        "layout",
-        "hardware",
-        "equalizer",
-        "bottom-bar"
-      ],
-      "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/console-1.0.1.jpg",
-      "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/console-1.0.1.zip",
-      "sha256": "296399f87ab03cc16e0b92046bd203d818f0664f085251f812baac40adc8c9f8",
-      "permissions": []
-    },
-    {
       "id": "declutter",
       "name": "Declutter",
       "version": "1.1.0",
@@ -348,25 +328,6 @@
       ]
     },
     {
-      "id": "mirror",
-      "name": "Mirror",
-      "version": "1.0.4",
-      "kind": "theme",
-      "author": "Shirowwww",
-      "description": "Apple Music turned around: the sidebar on the right, the pages on the left, and the playback bar under them at the bottom left. Calm neutral greys, light text on dark, one sea-green accent. A setting puts the sidebar back on the left.",
-      "kitApi": "1.0",
-      "tags": [
-        "dark",
-        "layout",
-        "calm",
-        "minimal"
-      ],
-      "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/mirror-1.0.4.jpg",
-      "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/mirror-1.0.4.zip",
-      "sha256": "6f2faa1ee11db3c0eee64e38f7e16fa4639b1d154eb5c895e982e8eebb1c9857",
-      "permissions": []
-    },
-    {
       "id": "new-releases",
       "name": "New releases",
       "version": "1.0.0",
@@ -407,25 +368,6 @@
       "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/palettes-1.1.0.jpg",
       "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/palettes-1.1.0.zip",
       "sha256": "84eff4e0cc41c381625497ab8b6177a3aedaf221a55d2689c6cc01930f01d220",
-      "permissions": []
-    },
-    {
-      "id": "paper-light",
-      "name": "Light paper",
-      "version": "1.0.1",
-      "kind": "theme",
-      "author": "Shirowwww",
-      "description": "An editorial look, as if printed: the sidebar and the pages are one sheet of warm paper parted by a hairline, titles in a serif, nearly square corners, ruled song lists and an ink-green accent. A dark scheme too.",
-      "kitApi": "1.0",
-      "tags": [
-        "light",
-        "minimal",
-        "editorial",
-        "layout"
-      ],
-      "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/paper-light-1.0.1.jpg",
-      "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/paper-light-1.0.1.zip",
-      "sha256": "47f05064397f9cf03bea7c3c255a48a98ecf2f6988dfa4f3b48dad604b12b064",
       "permissions": []
     },
     {

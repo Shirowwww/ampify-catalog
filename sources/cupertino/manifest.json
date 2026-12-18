@@ -2,7 +2,7 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "cupertino",
   "name": "Cupertino",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "theme",
   "author": "Shirowwww",
   "description": "Apple Music as it looks on a Mac: a floating glass sidebar, the pages straight on the window, and the player as a capsule floating over the bottom of the pages. Light and dark.",
@@ -11,90 +11,126 @@
       "name": "Cupertino",
       "description": "Apple Music comme sur un Mac : une barre latérale en verre qui flotte, les pages posées à même la fenêtre, et le lecteur en capsule flottante au bas des pages. Clair et sombre.",
       "settings": {
-        "capsule-width": "Largeur du lecteur"
+        "capsule-width": "Largeur du lecteur",
+        "wash": "Couleur de la page"
       },
+      "options": {"Cover": "Pochette", "None": "Aucune"},
+      "settingDescriptions": {"wash": "La page d'un album ou d'une playlist se fond dans la couleur de la pochette en haut, comme sur le Mac. Aucun garde la page unie."},
       "groups": {
-        "Layout": "Disposition"
+        "Layout": "Disposition",
+        "Colours": "Couleurs"
       }
     },
     "de": {
       "name": "Cupertino",
       "description": "Apple Music wie auf dem Mac: eine schwebende Seitenleiste aus Glas, die Seiten direkt auf dem Fenster und der Player als schwebende Kapsel unten über den Seiten. Hell und dunkel.",
       "settings": {
-        "capsule-width": "Breite des Players"
+        "capsule-width": "Breite des Players",
+        "wash": "Farbe der Seite"
       },
+      "options": {"Cover": "Cover", "None": "Keine"},
+      "settingDescriptions": {"wash": "Die Seite eines Albums oder einer Playlist geht oben in die Farbe des Covers über, wie auf dem Mac. Keine lässt die Seite einfarbig."},
       "groups": {
-        "Layout": "Layout"
+        "Layout": "Layout",
+        "Colours": "Farben"
       }
     },
     "es": {
       "name": "Cupertino",
       "description": "Apple Music como en un Mac: una barra lateral de cristal flotante, las páginas directamente sobre la ventana y el reproductor como una cápsula flotante sobre la parte inferior de las páginas. Claro y oscuro.",
       "settings": {
-        "capsule-width": "Ancho del reproductor"
+        "capsule-width": "Ancho del reproductor",
+        "wash": "Color de la página"
       },
+      "options": {"Cover": "Carátula", "None": "Ninguno"},
+      "settingDescriptions": {"wash": "La página de un álbum o de una lista se funde con el color de la carátula en la parte superior, como en el Mac. Ninguno deja la página lisa."},
       "groups": {
-        "Layout": "Disposición"
+        "Layout": "Disposición",
+        "Colours": "Colores"
       }
     },
     "pt": {
       "name": "Cupertino",
       "description": "O Apple Music como num Mac: uma barra lateral de vidro flutuante, as páginas direto na janela e o player como uma cápsula flutuante sobre a parte de baixo das páginas. Claro e escuro.",
       "settings": {
-        "capsule-width": "Largura do player"
+        "capsule-width": "Largura do player",
+        "wash": "Cor da página"
       },
+      "options": {"Cover": "Capa", "None": "Nenhuma"},
+      "settingDescriptions": {"wash": "A página de um álbum ou de uma playlist se funde com a cor da capa no topo, como no Mac. Nenhuma deixa a página lisa."},
       "groups": {
-        "Layout": "Layout"
+        "Layout": "Layout",
+        "Colours": "Cores"
       }
     },
     "ru": {
       "name": "Cupertino",
       "description": "Apple Music как на Mac: плавающая стеклянная боковая панель, страницы прямо на окне и плеер в виде плавающей капсулы внизу страниц. Светлая и тёмная.",
       "settings": {
-        "capsule-width": "Ширина плеера"
+        "capsule-width": "Ширина плеера",
+        "wash": "Цвет страницы"
       },
+      "options": {"Cover": "Обложка", "None": "Нет"},
+      "settingDescriptions": {"wash": "Страница альбома или плейлиста вверху плавно окрашивается цветом обложки, как на Mac. «Нет» оставляет страницу ровной."},
       "groups": {
-        "Layout": "Раскладка"
+        "Layout": "Раскладка",
+        "Colours": "Цвета"
       }
     },
     "ja": {
       "name": "Cupertino",
       "description": "Mac の Apple Music のような見た目：浮かぶガラスのサイドバー、ウインドウに直接置かれたページ、ページの下部に浮かぶカプセル型のプレーヤー。ライトとダーク。",
       "settings": {
-        "capsule-width": "プレーヤーの幅"
+        "capsule-width": "プレーヤーの幅",
+        "wash": "ページの色"
       },
+      "options": {"Cover": "カバー", "None": "なし"},
+      "settingDescriptions": {"wash": "アルバムやプレイリストのページは、Mac のように上部がカバーの色から溶け込みます。「なし」ではページは無地のままです。"},
       "groups": {
-        "Layout": "レイアウト"
+        "Layout": "レイアウト",
+        "Colours": "色"
       }
     },
     "zh": {
       "name": "Cupertino",
       "description": "像在 Mac 上一样的 Apple Music：悬浮的玻璃侧边栏，页面直接铺在窗口上，播放器是悬浮在页面底部的胶囊。浅色和深色。",
       "settings": {
-        "capsule-width": "播放器宽度"
+        "capsule-width": "播放器宽度",
+        "wash": "页面颜色"
       },
+      "options": {"Cover": "封面", "None": "无"},
+      "settingDescriptions": {"wash": "专辑或播放列表页面顶部会渐变为封面的颜色，就像在 Mac 上一样。选择“无”则保持页面纯色。"},
       "groups": {
-        "Layout": "布局"
+        "Layout": "布局",
+        "Colours": "颜色"
       }
     },
     "it": {
       "name": "Cupertino",
       "description": "Apple Music come su un Mac: una barra laterale di vetro fluttuante, le pagine direttamente sulla finestra e il lettore come una capsula fluttuante sopra il fondo delle pagine. Chiaro e scuro.",
       "settings": {
-        "capsule-width": "Larghezza del lettore"
+        "capsule-width": "Larghezza del lettore",
+        "wash": "Colore della pagina"
       },
+      "options": {"Cover": "Copertina", "None": "Nessuno"},
+      "settingDescriptions": {"wash": "La pagina di un album o di una playlist sfuma dal colore della copertina in alto, come sul Mac. Nessuno lascia la pagina tinta unita."},
       "groups": {
-        "Layout": "Disposizione"
+        "Layout": "Disposizione",
+        "Colours": "Colori"
       }
     },
     "ko": {
       "name": "Cupertino",
       "description": "Mac에서처럼 보이는 Apple Music입니다. 떠 있는 유리 사이드바, 창 위에 바로 놓인 페이지, 페이지 아래쪽에 떠 있는 캡슐 모양 플레이어. 라이트와 다크.",
       "settings": {
-        "capsule-width": "플레이어 너비"
+        "capsule-width": "플레이어 너비",
+        "wash": "페이지 색상"
       },
+      "options": {"Cover": "커버", "None": "없음"},
+      "settingDescriptions": {"wash": "앨범이나 플레이리스트 페이지의 위쪽이 Mac처럼 커버 색상에서 서서히 이어집니다. 없음은 페이지를 단색으로 둡니다."},
       "groups": {
-        "Layout": "레이아웃"
+        "Layout": "레이아웃",
+        "Colours": "색상"
       }
     }
   },
@@ -117,9 +153,18 @@
       "label": "Player width",
       "type": "number",
       "min": 600,
-      "max": 1400,
-      "default": 900,
+      "max": 1800,
+      "default": 1000,
       "group": "Layout"
+    },
+    {
+      "key": "wash",
+      "label": "Colour of the page",
+      "type": "choice",
+      "options": ["Cover", "None"],
+      "default": "Cover",
+      "group": "Colours",
+      "description": "An album's or a playlist's page fades from the cover's colour at its top, as on the Mac. None keeps the page plain."
     }
   ]
 }

@@ -1,6 +1,6 @@
 /* Cupertino: Apple Music as the Mac draws it, so the app looks the same on a Mac and on a PC. The sidebar is a slab of
    glass floating a gap inside the window, the pages lie straight on the window, and the player is a capsule floating
-   over the bottom of the pages, centred on them: the buttons, the song with its progress line, then the toggles, in the
+   under them, centred on them: the buttons, the song with its progress line, then the toggles, in the
    Mac's order. Apple's own font (SF) stays; the Music app's pink red marks what acts.
 
    With the bar at the top (Settings > Ampify > Playback bar), the player sits in the window's top band, the song in a
@@ -14,10 +14,10 @@
     --radius-box: 10;
     --gap: 10;
     /* The capsule: as high as the Mac's, round at both ends. */
-    --bar-height: 60;
-    --bar-radius: 30;
+    --bar-height: 68;
+    --bar-radius: 34;
     --lcd-radius: 8;
-    --bar-room: calc(60 + 10 * 2);
+    --bar-room: calc(68 + 10 * 2);
     --capsule-width: var(--setting-capsule-width);
     --glass: acrylic($mac-glass, 0.82);
     --capsule-glass: acrylic($mac-glass, 0.78);
@@ -29,8 +29,23 @@
     @import "ampify:bottom-bar";
 }
 
+/* Centred: the song at the left, the buttons in the middle of the capsule and the line under them, as the other themes'
+   centred bar: a taller capsule, for the line. */
 @setting bar-position = Centred {
+    :root {
+        --bar-height: 84;
+        --bar-room: calc(84 + 10 * 2);
+        --transport-lift: 16;
+        --song-width-centred: 340;
+        --song-width-centred-medium: 300;
+    }
+
     @import "ampify:bottom-bar";
+    @import "ampify:centre-bar";
+
+    .transport {
+        transform: none;
+    }
 }
 
 /* ---- The sidebar: a floating slab of glass ------------------------------------------------------------------------- */
@@ -116,6 +131,23 @@
     opacity: 0;
 }
 
+/* What the Mac keeps of that tint: the cover's colour, fading out down an album's or a playlist's page. */
+@media (prefers-color-scheme: dark) {
+    @setting wash = Cover {
+        .list-page {
+            background: linear-gradient(to bottom, #66var(--page-art-3-hex, 1E1E1E) 0%, #00var(--page-art-3-hex, 1E1E1E) 45%);
+        }
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    @setting wash = Cover {
+        .list-page {
+            background: linear-gradient(to bottom, #40var(--page-art-2-hex, FA2D48) 0%, #00var(--page-art-2-hex, FA2D48) 55%);
+        }
+    }
+}
+
 .album-header TextBlock,
 .track-row TextBlock,
 #AlbumTrackLockupContent StackPanel > Grid > TextBlock {
@@ -163,19 +195,27 @@
 }
 
 /* The search field and the back button: the Mac's rounded field and round glass button. */
-.search-box {
+.search-box,
+.search-input {
     corner-radius: 18;
+    border-width: 0;
 }
 
 .back-button {
     corner-radius: 18;
 }
 
+/* Apple's lyrics and queue pane: a rounded card of the page band's colour, as the song panel's column. */
+.lyrics-panel {
+    background: $mac-band;
+    border-color: $mac-rim;
+    border-width: 1px;
+}
+
 /* ---- The player capsule -------------------------------------------------------------------------------------------- */
 
 @setting bar-position != Top {
-    /* The capsule floats over the bottom of the pages, centred on them, as wide as the setting asks or as the pages
-       allow. */
+    /* The capsule floats under the pages, centred on them, as wide as the setting asks or as the pages allow. */
     .playbar {
         /* !important: it keeps its glass when a snippet clears the bar's background (Album colours' moving
            background), or the songs scrolling below showed through its buttons. */
@@ -191,49 +231,25 @@
     }
     /* The sidebar runs the whole height of the window: the capsule only floats over the pages. */
     .sidebar {
-        margin: var(--gap) calc(var(--gap) * -1) var(--gap) var(--gap);
+        margin: var(--caption-room, 40) calc(var(--gap) * -1) var(--gap) var(--gap);
     }
 
-    /* The Mac's order, Apple's own: the buttons, the song, the toggles. */
-    .playbar-controls {
-        grid-column: 0;
-        grid-column-span: 1;
-        horizontal-alignment: left;
-        margin: 0 0 0 12;
-    }
-
-    .now-playing {
-        grid-column: 1;
-        grid-column-span: 1;
-        width: auto;
-        horizontal-alignment: stretch;
-        margin: 0;
-    }
-
-    .playbar-extras {
-        grid-column: 2;
-        grid-column-span: 2;
-        horizontal-alignment: right;
-    }
-
-    .playbar-toggles {
-        margin: 0 12 0 0;
-    }
-
-    /* The song lies on the capsule, no box of its own: the artwork, the title over the artist, the line under them. */
+    /* The song lies on the capsule, no box of its own: the artwork, the title over the artist, the line under them. The
+       glow of Artwork colours, over the display, greyed the glass of the capsule: it keeps its own. */
     .lcd {
-        background: transparent;
+        background: transparent !important;
         border-width: 0;
     }
 
     :root {
-        --artwork-size: 40;
-        --sidebar-top: var(--gap);
+        --artwork-size: 50;
+        --sidebar-top: var(--caption-room, 40);
     }
 
-    /* The pages run under the capsule, which floats over them; their last line scrolls clear of it. */
+    /* The pages start level with the sidebar and end above the capsule, which floats in the strip under them, so that
+       the song panel docked beside them stops above it too instead of running under it. */
     .content {
-        margin: var(--caption-room, 40) var(--gap) 0 calc(var(--gap) * 2);
+        margin: var(--caption-room, 40) var(--gap) var(--bar-room) calc(var(--gap) * 2);
     }
 }
 
@@ -263,6 +279,43 @@
 
 .volume-slider {
     color: $TextFillColorPrimaryBrush;
+}
+
+/* The Mac's order, Apple's own: the buttons, the song, the toggles. */
+@setting bar-position = Bottom {
+    .playbar-controls {
+        grid-column: 0;
+        grid-column-span: 1;
+        horizontal-alignment: left;
+        margin: 0 0 0 12;
+    }
+
+    .now-playing {
+        grid-column: 1;
+        grid-column-span: 1;
+        width: calc(var(--song-width, 520) * var(--song-scale, 1));
+        horizontal-alignment: center;
+        margin: 0;
+    }
+
+    .playbar-extras {
+        grid-column: 2;
+        grid-column-span: 2;
+        horizontal-alignment: right;
+    }
+
+    .playbar-toggles {
+        margin: 0 12 0 0;
+    }
+}
+
+/* Centred, the capsule stretches under its largest width, centred on the pages by the margins: the line under the buttons
+   measures itself from the capsule's real width. */
+@setting bar-position = Centred {
+    .playbar {
+        horizontal-alignment: stretch;
+        margin: 0 var(--gap) var(--gap) var(--gap);
+    }
 }
 
 /* ---- The bar at the top: the Mac before its glass ------------------------------------------------------------------- */

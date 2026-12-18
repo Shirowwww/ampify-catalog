@@ -151,6 +151,13 @@
     }
 }
 
+/* Nothing in the player yet: there are no colours to glow with, and the fallbacks above drew a pale slab round an empty
+   display. It stays bare until the first song. */
+.lcd:idle {
+    background: transparent;
+    border-width: 0;
+}
+
 /* Moving background: the window's background is Apple Music's own full-screen background (the song's artwork as a
    slow, blurred, moving wash), faint behind the pages and the playback bar, which turn see-through for it. The window's
    own colour (the theme's, or Apple Music's dark or light background) shows through it, so the text above stays

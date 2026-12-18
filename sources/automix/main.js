@@ -148,6 +148,11 @@ const EXIT_BARS = 1;              // half a bar, all in one
 const STAB_ON = 0.5;              // a stab lasts half a beat...
 const STAB_DUCK = 0.3;            // ...and the current song dips this much under it
 const STAB_SINGING = 0.3;         // a next song sung over more of its build than this is not chopped into stabs
+const STAB_FILL_DB = 8;           // nor over a current song this far under its level in two gaps in a row
+// Half a beat of the next song, then half a beat without it, is a chop on a fast beat and "sound, nothing, sound,
+// nothing" on a slow one (rap at 65 bpm, 15/12): stabs only on a beat this short (110 bpm and up), and never on rap.
+const STAB_BEAT_S = 0.55;
+const RAP_GENRE = /hip[\s-]?hop|\brap\b/i;
 const ROLL_SWEEP = 0.45;          // the rolled bar thins out to about 160 Hz (A's high-pass) by the drop...
 const ROLL_SWEEP_MID = 0.25;      // ...from the loop's start, 60 Hz or so once the quarter beats come (older kernels)
 // With the crossover's filters the roll darkens instead, its bass kept: thinned, it fell 15 dB in its last second
@@ -463,6 +468,29 @@ function choppedSinger(b, fit, style) {
   return style === "stabs" && vocalShare(b, fit.bStart, fit.bDrop) > STAB_SINGING;
 }
 
+// Whether stabs suit the pair: a beat heard short enough to chop (`beat` seconds of A's time at `rate`), no rap.
+function quickStabs(a, b, beat, rate) {
+  const rap = (song) => hasGenre(song, (genre) => RAP_GENRE.test(genre));
+  return beat / rate <= STAB_BEAT_S && !rap(a) && !rap(b);
+}
+
+// Whether stabs would leave holes: the current song fills the gaps between them, and where it falls quiet (a break of
+// its beat, 11 dB down in a rap song, 15/12) a stab, nothing, a stab, nothing is heard. `loop`: A's bar played over
+// and over from its `from`, the gaps past it falling in that bar.
+function hollowStabs(a, grids, fit, style, loop = null) {
+  if (style !== "stabs") return false;
+  const gate = stabsOf(grids, fit, barLength(grids.barsA, fit.aEnd) / 4);
+  if (!gate) return false;
+  const inSong = (t) => (loop && t >= loop.from ? loop.from + ((t - loop.from) % loop.length) : t);
+  let quiet = 0;
+  for (let i = 0; i < gate.beats.length; i++) {
+    const gap = inSong((gate.beats[i] + gate.on + (gate.beats[i + 1] ?? gate.until)) / 2);
+    quiet = levelOver(a, gap, gap) < -STAB_FILL_DB ? quiet + 1 : 0;
+    if (quiet >= 2) return true;
+  }
+  return false;
+}
+
 // The next song's beats over its build, laid on the current song's time, each a stab until the drop.
 function stabsOf(grids, fit, beat) {
   const until = fit.aEnd - SWAP_AHEAD_S * fit.rate;
@@ -673,8 +701,12 @@ function sameAlbumInOrder(a, b) {
     (y.discNumber ?? 1) === (x.discNumber ?? 1) && y.trackNumber === (x.trackNumber ?? -1) + 1;
 }
 
+function hasGenre(song, matches) {
+  return (song.attributes?.genreNames ?? []).some(matches);
+}
+
 function noMixGenre(song) {
-  return (song.attributes?.genreNames ?? []).some((genre) => NO_MIX_GENRES.includes(genre));
+  return hasGenre(song, (genre) => NO_MIX_GENRES.includes(genre));
 }
 
 // Seconds of the current song a mix must leave after it: the kernel's second player, ahead of what is heard, is paused
@@ -711,6 +743,7 @@ function beatMix(a, b, spanA, spanB, options, style) {
   const crossover = style ? style === "crossover" : options.can.has("crossover");
   const styled = style === "stabs" || style === "drop";
   const barA = barLength(barsA, spanA.end);
+  if (style === "stabs" && !quickStabs(a, b, barA / 4, rate)) return null;
   const tail = crossover ? 0 : styled ? exitTail(barA) : swapTail(barA);  // the crossover is over on the bar
   const latest = Math.min(spanA.end, a.duration - endRoom(rate) - tail * (1 + MAX_STRETCH));
   let last = barsA.length - 1;
@@ -739,7 +772,7 @@ function beatMix(a, b, spanA, spanB, options, style) {
       const sings = vocalShare(a, fit.aStart, fit.aEnd) > 0.4;
       const clash = sings && vocalShare(b, fit.bStart, fit.bDrop) > 0.4;
       if (clash && count > 2 && counts.includes(2)) continue;
-      if (choppedSinger(b, fit, style)) continue;
+      if (choppedSinger(b, fit, style) || hollowStabs(a, grids, fit, style)) continue;
       const mix = { kind: "beat", bars: count, plan: dropPlan(b, fit, grids, shape), sings, style: name };
       if (!crossover || handover(a, b, fit) <= MAX_HAND_SINGING_S) return mix;
       clashing ??= mix;
@@ -798,7 +831,8 @@ function loopMix(a, b, grids, tries, options, shape) {
     const loopGrids = { ...grids, barsA: looped.bars, beatsA: looped.beats };
     const fit = beatFit(a, loopGrids, i, i + count, drop, { ...options, looped: true, tail: shape.tail });
     // The kernel lets go of the second player once it holds the bar: the room it wants is after the first key.
-    if (!fit || a.duration - fit.aStart < endRoom(fit.rate) || choppedSinger(b, fit, shape.style)) continue;
+    if (!fit || a.duration - fit.aStart < endRoom(fit.rate) || choppedSinger(b, fit, shape.style) ||
+        hollowStabs(a, loopGrids, fit, shape.style, looped)) continue;
     const plan = { ...dropPlan(b, fit, loopGrids, shape), loop: { from: looped.from, length: looped.length } };
     return { kind: "loop", bars: count, plan, style: shape.style };
   }
@@ -1068,9 +1102,9 @@ function barSwap(a, b, spanA, spanB, options) {
 
 // The mix from song `a` into song `b`, or why there is none. A song: { duration, analysis, structure, attributes },
 // where all but the duration may be missing. options: { style, maxSeconds, albums, earliest (A's earliest start) }.
-// Dolby Atmos goes out as spatial objects, which no mix can take. Apple's player says what a song plays in only once
-// it has started (`atmos`); before that the catalog says whether it has an Atmos version, and `atmosPlays` whether
-// such songs were seen to play in it here (unknown counts as yes: a mix into Atmos comes in late and at full volume).
+// Dolby Atmos goes out as spatial objects, which only a kernel with the "atmos" feature mixes. Apple's player says
+// what a song plays in only once it has started (`atmos`); before that the catalog says whether it has an Atmos
+// version, and `atmosPlays` whether such songs were seen to play in it here (unknown counts as yes).
 function inAtmos(song, atmosPlays) {
   if (typeof song.atmos === "boolean") return song.atmos;
   return atmosPlays !== false && (song.attributes?.audioTraits ?? []).includes("atmos");
@@ -1081,8 +1115,14 @@ function inAtmos(song, atmosPlays) {
 function planMix(a, b, given) {
   const options = { ...given, can: given.can ?? new Set() };
   if (options.style === "Off") return { kind: "none", why: "off" };
-  if (inAtmos(a, options.atmosPlays)) return { kind: "none", why: "this song plays in Dolby Atmos" };
-  if (inAtmos(b, options.atmosPlays)) return { kind: "none", why: "it plays in Dolby Atmos" };
+  const atmosA = inAtmos(a, options.atmosPlays);
+  if (!options.can.has("atmos")) {
+    if (atmosA) return { kind: "none", why: "this song plays in Dolby Atmos" };
+    if (inAtmos(b, options.atmosPlays)) return { kind: "none", why: "it plays in Dolby Atmos" };
+  }
+  // Armed for the next song, Apple's player stops a song in Dolby Atmos at once: the kernel carries it before, and
+  // cannot cut on the plan's beat.
+  if (atmosA) options.can = new Set([...options.can].filter((feature) => feature !== "cut"));
   if (options.albums && sameAlbumInOrder(a, b)) return { kind: "none", why: "the next song of the same album" };
   if (noMixGenre(a) || noMixGenre(b)) return { kind: "none", why: "classical music or speech" };
   const spanA = musicalSpan(a);

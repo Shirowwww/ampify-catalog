@@ -1,8 +1,8 @@
 /* Cinema: a dark room with one screen. Everything is deep black; the pages are a centred column of a chosen width,
    with wide black margins on both sides; the playback bar floats under it as a rounded capsule tinted by the playing
-   song's artwork, whose colours also light the bottom of the room. The sidebar is the house lights: dimmed while the
-   pointer is away, up when it comes over. Apple Music folds the sidebar to its column of icons at 1324 pixels wide
-   and less; a theme cannot fold it on a wider window. */
+   song's artwork, whose colours also light the bottom of the room. Built on Fluent's layout (a tall bar whose buttons
+   are centred on it, the floating panels' gaps), in black. Apple Music folds the sidebar to its column of icons at
+   1324 pixels wide and less; a theme cannot fold it on a wider window. */
 
 :root {
     --window-background: $SolidBackgroundFillColorBaseBrush;
@@ -13,7 +13,8 @@
     --radius-small: 6px;
     --gap: 12;
     --compact-pane: 48;
-    --bar-height: 64;
+    /* As high as Fluent's bar: the buttons centre on it with the line under them, and the song's artwork keeps room. */
+    --bar-height: 84;
     --bar-room: calc(var(--bar-height) + var(--gap) * 2);
     --bar-reach: calc(var(--gap) - 290);
     --bar-reach-folded: calc(var(--gap) - var(--compact-pane));
@@ -24,14 +25,24 @@
 
 @setting bar-position = Bottom {
     @import "ampify:bottom-bar";
+
+    /* The buttons beside the song, centred on the capsule. */
+    .transport {
+        vertical-alignment: center;
+    }
 }
 @setting bar-position = Centred {
     :root {
         --capsule-width: 1200;  /* the line under the buttons needs the room: at 960 it was a fifth of the capsule */
+        --transport-lift: 16;   /* full-size buttons, centred between the capsule's top and the line under them */
     }
 
     @import "ampify:bottom-bar";
     @import "ampify:centre-bar";
+
+    .transport {
+        transform: none;
+    }
 }
 
 /* The light of the screen on the floor: the artwork's dark colour, faint, at the bottom of the window. */
@@ -59,16 +70,14 @@
     letter-spacing: 0.03em;
 }
 
-/* ---- The house lights: the sidebar ------------------------------------------------------------------------------ */
+/* ---- The sidebar ------------------------------------------------------------------------------------------------- */
 
-/* On the pane alone: folded, its column of icons is inside it and dims with it. */
-.sidebar {
-    opacity: 0.5;
-    transition: opacity 200ms;
-}
-
-.sidebar:hover {
-    opacity: 1;
+/* It stays as lit as the pages: it was dimmed until the pointer came over it, which greyed the playlists and, folded to
+   its column of icons, left an empty pill where the one chosen stood. */
+/* Apple tints the sidebar and an album's page with the colour of its cover: in this room it stays black. */
+#SidebarTintPanel,
+.list-page > .page-background {
+    opacity: 0;
 }
 
 .sidebar-item {
@@ -319,6 +328,11 @@
 
 .settings-card {
     background: $CardBackgroundFillColorDefaultBrush;
+    corner-radius: var(--radius-box);
+}
+
+/* Apple's full-screen player: its cover takes the theme's corners, whole, as the cards do. */
+.fullscreen-artwork {
     corner-radius: var(--radius-box);
 }
 

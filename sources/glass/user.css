@@ -12,16 +12,17 @@
     --window-background: #0B0D12;
     --panel-radius: var(--setting-panel-radius);
     --gap: var(--setting-gap);
-    --bar-height: 76;
-    --bar-room: calc(84 + var(--setting-gap));
-    --bar-radius: 40;
+    /* A capsule as high as Fluent's bar, so the buttons centre on it with the line under them. */
+    --bar-height: 84;
+    --bar-room: calc(84 + var(--setting-gap) * 2);
+    --bar-radius: 42;
     --lcd-radius: 24;
     --radius-small: calc(var(--setting-panel-radius) * 0.5);
     /* The pane: the artwork's dark colour behind frosted acrylic, so the music colours the glass. */
     --glass: acrylic(var(--art-3, #FF141822), var(--setting-frost));
     /* The rim: a specular light, bright at the top left corner, gone along the middle, back at the bottom right, as
        light catches the two edges of a pane of glass. */
-    --rim: linear-gradient(135deg, #F2FFFFFF 0%, #66FFFFFF 8%, #14FFFFFF 30%, #0AFFFFFF 55%, #29FFFFFF 80%, #A6FFFFFF 100%);
+    --rim: linear-gradient(135deg, #CCFFFFFF 0%, #4DFFFFFF 8%, #14FFFFFF 30%, #0AFFFFFF 55%, #26FFFFFF 80%, #80FFFFFF 100%);
     --band-background: #0DFFFFFF;
 }
 
@@ -40,8 +41,16 @@
     @import "ampify:bottom-bar";
 }
 @setting bar-position = Centred {
+    :root {
+        --transport-lift: 16;
+    }
+
     @import "ampify:bottom-bar";
     @import "ampify:centre-bar";
+
+    .transport {
+        transform: none;
+    }
 }
 
 /* ---- The window: the artwork, behind everything --------------------------------------------------------------------- */
@@ -52,10 +61,11 @@
     background: artwork;
 }
 
-/* A dark frost over the whole window, under the panes: the artwork reads as colour, not as a picture, and the
-   window's buttons in the strip above the panes stay readable on a light one. */
+/* The artwork behind the panes, blurred and made more vivid, with a light dark frost: it reads as a field of the song's
+   colours for the glass to show through, not as a picture, and the window's buttons in the strip above the panes stay
+   readable. */
 .navigation {
-    backdrop: acrylic(#FF000000, 0.45);
+    backdrop: liquid-glass(#FF000000, 0.3, 36px, 1.6);
 }
 
 @setting tint = Neutral {
@@ -78,6 +88,13 @@
     }
 }
 
+/* Apple tints the sidebar and an album's page with the colour of its cover, over the glass: the panes take the song's
+   colours through the glass alone, so the three agree. */
+#SidebarTintPanel,
+.list-page > .page-background {
+    opacity: 0;
+}
+
 /* ---- Panes ----------------------------------------------------------------------------------------------------------- */
 
 .sidebar,
@@ -85,7 +102,7 @@
 .lyrics-panel {
     backdrop: var(--glass);
     border-color: var(--rim);
-    border-width: 1.5px;
+    border-width: 1px;
     box-shadow: 28px;
 }
 
@@ -95,7 +112,7 @@
     .sidebar-column {
         backdrop: var(--glass);
         border-color: var(--rim);
-        border-width: 1.5px;
+        border-width: 1px;
     }
 
     .sidebar {
@@ -140,7 +157,7 @@
 .playbar {
     backdrop: var(--glass);
     border-color: var(--rim);
-    border-width: 1.5px;
+    border-width: 1px;
     corner-radius: var(--bar-radius);
     box-shadow: 32px;
 }

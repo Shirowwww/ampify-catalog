@@ -2,7 +2,7 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "animated-cover",
   "name": "Animated cover",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "extension",
   "author": "Shirowwww",
   "description": "The album's animated cover, which Apple only shows on album pages, plays over the artwork of the play bar, of the full-screen player and of the mini player. Each place can be turned off.",

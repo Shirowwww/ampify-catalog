@@ -15,8 +15,11 @@
     --gap: 10;
     --raised: $CardBackgroundFillColorDefaultBrush;
     --hover: $SubtleFillColorSecondaryBrush;
-    --bar-height: calc(var(--setting-artwork-size) + 24);
+    --bar-height: calc(var(--setting-artwork-size) + 16);
     --bar-room: calc(var(--bar-height) + var(--gap) * 2);
+    /* The bar is a card of its own in the page column, a gap from the window's edges: no reach under the sidebar. */
+    --bar-reach: var(--gap);
+    --bar-reach-folded: var(--gap);
     --font-title: "Segoe UI Variable Display";
     --font-title-weight: 700;
 }
@@ -43,11 +46,35 @@
     @import "ampify:bottom-bar";
 }
 @setting bar-position = Centred {
+    :root {
+        --transport-lift: 12;
+    }
+
     @import "ampify:bottom-bar";
     @import "ampify:centre-bar";
 }
+@setting bar-position = Bottom {
+    .transport {
+        vertical-alignment: center;
+    }
+}
 
-/* The artwork grows with the bar, which is the artwork and 12 above and below it. At the top, Apple's bar keeps its
+/* The bar: a raised card with the panels' corners, as wide as it needs and no wider. Across a whole window it was a long
+   empty strip, the song at one end and the toggles at the other. The sidebar runs down to the window's foot beside it. */
+@setting bar-position != Top {
+    .playbar {
+        background: var(--raised);
+        corner-radius: var(--panel-radius);
+        horizontal-alignment: stretch;
+        max-width: 1280;
+    }
+
+    .sidebar {
+        margin: var(--caption-room, 40) calc(var(--gap) * -1) var(--gap) var(--gap);
+    }
+}
+
+/* The artwork grows with the bar, which is the artwork and 8 above and below it. At the top, Apple's bar keeps its
    height and its artwork. --artwork-size is set only while the theme sizes the artwork: a snippet such as Spinning
    artwork takes it up then, and keeps Apple's size at the top. */
 @setting bar-position = Bottom {
@@ -245,6 +272,13 @@
 
 .fullscreen-artwork {
     corner-radius: var(--panel-radius);
+}
+
+/* Apple tints the sidebar and an album's page with the cover's colour: the sidebar is the sheet's own colour here, and
+   the page takes the theme's wash below. */
+#SidebarTintPanel,
+.list-page > .page-background {
+    opacity: 0;
 }
 
 /* ---- The wash under an album's or a playlist's header ---------------------------------------------------------------- */

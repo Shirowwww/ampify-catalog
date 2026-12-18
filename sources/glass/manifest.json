@@ -2,7 +2,7 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "glass",
   "name": "Glass",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "kind": "theme",
   "author": "Shirowwww",
   "description": "Apple's Liquid Glass: the song's artwork fills the window, and the sidebar, the pages and a floating capsule for the playback bar are clear panes over it, tinted by the music, with a bright rim of light.",
@@ -235,7 +235,7 @@
       "type": "number",
       "min": 8,
       "max": 36,
-      "default": 24,
+      "default": 20,
       "group": "Shapes"
     },
     {
@@ -244,7 +244,7 @@
       "type": "number",
       "min": 0.2,
       "max": 0.9,
-      "default": 0.72,
+      "default": 0.6,
       "group": "Colours"
     },
     {
@@ -260,7 +260,7 @@
       "type": "number",
       "min": 0,
       "max": 24,
-      "default": 14,
+      "default": 12,
       "group": "Shapes"
     },
     {
