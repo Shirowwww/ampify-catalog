@@ -196,6 +196,24 @@
           "sha256": "56dd2a4ae79653457711747e9be83fa6424cbb256f52d5aad29e7bcd8246da49",
           "permissions": [],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "album-colors",
+          "name": "Artwork colours",
+          "version": "1.2.5",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "The colours of the artwork, on top of any theme: albums and playlists take those of their cover, under the header or on the whole page; the song playing glows in its own, on the display or the whole playback bar; and its artwork moves, blurred, behind the window.",
+          "kitApi": "1.0",
+          "tags": [
+            "artwork",
+            "colors"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/album-colors-1.2.5.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/album-colors-1.2.5.zip",
+          "sha256": "934c51d8ae79a8b6ef869d62c0de42671fb386b58a281e608d2992dc1a5c0691",
+          "permissions": [],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -223,7 +241,35 @@
         "network:amp-api.music.apple.com",
         "network:mvod.itunes.apple.com"
       ],
-      "minAmpify": "1.6.2"
+      "minAmpify": "1.6.2",
+      "newer": [
+        {
+          "id": "animated-cover",
+          "name": "Animated cover",
+          "version": "1.0.1",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "The album's animated cover, which Apple only shows on album pages, plays over the artwork of the play bar, of the full-screen player and of the mini player. Each place can be turned off.",
+          "kitApi": "1.0",
+          "tags": [
+            "artwork",
+            "animation"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/animated-cover-1.0.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/animated-cover-1.0.1.zip",
+          "sha256": "3cfc5869138bf02d4d219f9f7e6c06677d3e55a5bcaa5c51b2539ef88d0e6629",
+          "permissions": [
+            "player.read",
+            "storage",
+            "ui.playbar",
+            "ui.fullscreen",
+            "network:music.apple.com",
+            "network:amp-api.music.apple.com",
+            "network:mvod.itunes.apple.com"
+          ],
+          "minAmpify": "1.6.2"
+        }
+      ]
     },
     {
       "id": "artist-backdrop",
@@ -339,6 +385,26 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artwork-1.3.0.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artwork-1.3.0.zip",
           "sha256": "292d2500e52efad5f2b2fcbafeb87dbe72a0ae816d158d19595b675d6f7f08bc",
+          "permissions": [],
+          "minAmpify": "1.3.3"
+        },
+        {
+          "id": "artwork",
+          "name": "Artwork",
+          "version": "1.4.0",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "The artwork of the current track fills the window, under dark glass panels that float.",
+          "kitApi": "1.0",
+          "tags": [
+            "artwork",
+            "dark",
+            "glass",
+            "immersive"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artwork-1.4.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artwork-1.4.0.zip",
+          "sha256": "ac770079dfba1e172bda5e9f72eb9556ba124d3397e5142065e5cc5c62dfc9ef",
           "permissions": [],
           "minAmpify": "1.3.3"
         }
@@ -611,6 +677,25 @@
             "network:music.apple.com"
           ],
           "minAmpify": "1.5.8"
+        },
+        {
+          "id": "automix",
+          "name": "AutoMix (Beta)",
+          "version": "1.5.0",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Mixes each song into the next like a DJ: Apple's analysis of both songs picks the bar where the next one comes in, and Ampify keeps the two in step to the millisecond while their volumes cross.",
+          "kitApi": "1.0",
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/automix-1.5.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/automix-1.5.0.zip",
+          "sha256": "6860f8a8446dddff64fb11fae0093f7627ab1fd2da9185193694b4cdd2a619b1",
+          "permissions": [
+            "audio.mix",
+            "storage",
+            "network:amp-api.music.apple.com",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "1.5.8"
         }
       ]
     },
@@ -796,6 +881,27 @@
           "sha256": "a79f2ff62a4e2b509cf2171b7484bdb7075042a322fecfea604f5436cf4c3f44",
           "permissions": [],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "cinema",
+          "name": "Cinema",
+          "version": "1.4.0",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "A dark room with one screen: deep black, the pages in a centred column with wide margins, and the playback bar as a floating capsule under it, tinted by the artwork of the song.",
+          "kitApi": "1.0",
+          "tags": [
+            "dark",
+            "layout",
+            "artwork",
+            "minimal",
+            "black"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cinema-1.4.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cinema-1.4.0.zip",
+          "sha256": "fb3d986d87657143ba807f9e26218e454a2c0f9e4d051a5723a763fbea1f610d",
+          "permissions": [],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -862,6 +968,26 @@
           "sha256": "f58b945e15d19acf4513dd7168fb8fa5459186f3694a4f69755542326f6dffa9",
           "permissions": [],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "cosy",
+          "name": "Cosy",
+          "version": "1.2.0",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "A soft, flat evening look: the sidebar and the pages share one colour, the playback bar runs along the bottom with a large rounded artwork, and albums start under a wash of their own colours. Four schemes: Dusk, Night, Moss and Linen.",
+          "kitApi": "1.0",
+          "tags": [
+            "layout",
+            "dark",
+            "light",
+            "flat"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cosy-1.2.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cosy-1.2.0.zip",
+          "sha256": "28a616b35c574d09a144ad79e183b17a28b35ef3fe625d0153e6d22062288870",
+          "permissions": [],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -884,7 +1010,30 @@
       "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cupertino-1.0.0.zip",
       "sha256": "1121c43fa1e409f3504c03d0e342ed01b155455e8fcd00a7564abec710d99db3",
       "permissions": [],
-      "minAmpify": "1.3.4"
+      "minAmpify": "1.3.4",
+      "newer": [
+        {
+          "id": "cupertino",
+          "name": "Cupertino",
+          "version": "1.1.0",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "Apple Music as it looks on a Mac: a floating glass sidebar, the pages straight on the window, and the player as a capsule floating over the bottom of the pages. Light and dark.",
+          "kitApi": "1.0",
+          "tags": [
+            "mac",
+            "floating",
+            "glass",
+            "light",
+            "dark"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cupertino-1.1.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cupertino-1.1.0.zip",
+          "sha256": "1ec6c1be5a6314e8994e11f1b91878b23c671ed80bc3b9c9e9169d005b4a092c",
+          "permissions": [],
+          "minAmpify": "1.3.4"
+        }
+      ]
     },
     {
       "id": "declutter",
@@ -1413,6 +1562,27 @@
           "sha256": "4e57ed8a0c933923cf46a064ddc4547c4defd86b781e27cb66edc5e84676a9f0",
           "permissions": [],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "glass",
+          "name": "Glass",
+          "version": "1.6.0",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "Apple's Liquid Glass: the song's artwork fills the window, and the sidebar, the pages and a floating capsule for the playback bar are clear panes over it, tinted by the music, with a bright rim of light.",
+          "kitApi": "1.0",
+          "tags": [
+            "glass",
+            "artwork",
+            "floating",
+            "rounded",
+            "dark"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/glass-1.6.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/glass-1.6.0.zip",
+          "sha256": "5464f70674ccdaf0151fa563a6ca0a1b1f29115ac7effef3cede1c4f01b171be",
+          "permissions": [],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -1472,6 +1642,26 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/greenroom-1.3.1.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/greenroom-1.3.1.zip",
           "sha256": "d12b93f240e16c546baf58a52dd3e2648c5018b8a4f02895de30013da634f08d",
+          "permissions": [],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "greenroom",
+          "name": "Greenroom",
+          "version": "1.4.0",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "A familiar layout from another music app: the playback bar at the bottom across the window, the track on the left, rounded dark panels and a green accent.",
+          "kitApi": "1.0",
+          "tags": [
+            "layout",
+            "dark",
+            "green",
+            "redesign"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/greenroom-1.4.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/greenroom-1.4.0.zip",
+          "sha256": "7fbd96fbb6264eb1d2af413c559a442bdf490f30914997a13ea8955500a6da83",
           "permissions": [],
           "minAmpify": "1.3.0"
         }
@@ -2038,6 +2228,26 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/palettes-1.3.1.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/palettes-1.3.1.zip",
           "sha256": "1d61e880620004e2d1a5079cd5b114e34c6064754cbaf1a7255e49e85e45a524",
+          "permissions": [],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "palettes",
+          "name": "Palettes",
+          "version": "1.3.2",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "One calm layout, one colour scheme per family: Catppuccin, Tokyo Night, Rose Pine, Nord, Gruvbox, Dracula, Rose gold and Midnight. One setting rounds every corner, from square to round; the playback bar goes at the top or across the bottom.",
+          "kitApi": "1.0",
+          "tags": [
+            "colors",
+            "dark",
+            "light",
+            "pastel"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/palettes-1.3.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/palettes-1.3.2.zip",
+          "sha256": "f4b58768117293b6532a55edac663347030c961cc7240586b1d64efd67d59592",
           "permissions": [],
           "minAmpify": "1.3.0"
         }
