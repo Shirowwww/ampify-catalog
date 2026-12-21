@@ -51,6 +51,11 @@ const MUFFLE_HZ = [20000, 30];    // ...and the current song's low-pass
 const MAX_SWEEP_KEYS = 48;        // of the kernel's 64
 const CROSS_HAND_S = 1.5;         // the crossover's last seconds, where the voices change hands...
 const MAX_HAND_SINGING_S = 1;     // ...two singers at once longer than this there are heard as a clash
+// The current song's singer turned down as it leaves (the kernel's "voice-out"), when sung over this share of the mix
+// or more: over this part of the mix, down to this much of the voice.
+const VOICE_OUT_SUNG = 0.1;
+const VOICE_OUT_PART = 1 / 3;
+const VOICE_OUT_KEEP = 0.3;
 const HAND_STEP_S = 0.05;
 const PHRASE_SCORE = 600;         // Apple's structure scores every beat: a phrase starts where it gives this or more
 const NO_MELODY = 0.25;           // two songs under this melodicness have no keys to clash
@@ -1114,6 +1119,23 @@ function inAtmos(song, atmosPlays) {
 // older one gets the plans it always took.
 function planMix(a, b, given) {
   const options = { ...given, can: given.can ?? new Set() };
+  return withVoiceOut(a, chooseMix(a, b, options), options);
+}
+
+// The current song's singer turned down over the first third of the mix, as Apple Music does on the iPhone, when that
+// singer still sings there: with a kernel that has it ("voice-out"). Sing's light filter does it on a stereo stream,
+// so a song in Dolby Atmos is left as it is.
+function withVoiceOut(a, mix, options) {
+  const keys = mix.plan?.keys;
+  if (!options.can.has("voice-out") || !keys || keys.length < 2 || inAtmos(a, options.atmosPlays)) return mix;
+  const from = keys[0][0];
+  const to = keys[keys.length - 1][0];
+  if (!(to > from) || vocalShare(a, from, to) < VOICE_OUT_SUNG) return mix;
+  const voiceOut = { from, to: from + (to - from) * VOICE_OUT_PART, keep: VOICE_OUT_KEEP };
+  return { ...mix, plan: { ...mix.plan, voiceOut } };
+}
+
+function chooseMix(a, b, options) {
   if (options.style === "Off") return { kind: "none", why: "off" };
   const atmosA = inAtmos(a, options.atmosPlays);
   if (!options.can.has("atmos")) {
