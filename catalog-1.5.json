@@ -1151,6 +1151,27 @@
           "sha256": "26cb484e519fa61933963d32432f2b1040133c4765731f5c277b1c79c9eb49be",
           "permissions": [],
           "minAmpify": "1.8.1"
+        },
+        {
+          "id": "cupertino",
+          "name": "Cupertino",
+          "version": "1.2.2",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "Apple Music as it looks on a Mac: a floating glass sidebar, the pages straight on the window, and the player as a capsule floating over the bottom of the pages. Light and dark.",
+          "kitApi": "1.0",
+          "tags": [
+            "mac",
+            "floating",
+            "glass",
+            "light",
+            "dark"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cupertino-1.2.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cupertino-1.2.2.zip",
+          "sha256": "f53585f0bb286571747b994569a086002db105531813f3ca2d88a9fe57d2fb71",
+          "permissions": [],
+          "minAmpify": "1.8.1"
         }
       ]
     },
@@ -2096,6 +2117,32 @@
             "network:music.apple.com"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "listening-stats",
+          "name": "Listening stats",
+          "version": "1.1.2",
+          "kind": "app",
+          "author": "Shirowwww",
+          "description": "Your top artists and songs and your listening time, like Spicetify's Stats. By default from Apple Music's own play counts, all your devices included; the last 7 days, the last 4 weeks and since the start count what plays on this PC.",
+          "kitApi": "1.0",
+          "tags": [
+            "stats",
+            "history"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/listening-stats-1.1.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/listening-stats-1.1.2.zip",
+          "sha256": "783688591dac84d32b0184f1480279a977e1fb5ed75d014a5ae7ed043cf0520a",
+          "permissions": [
+            "player.read",
+            "library.read",
+            "storage",
+            "ui.page",
+            "ui.sidebar",
+            "network:itunes.apple.com",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -2517,6 +2564,25 @@
             "storage"
           ],
           "minAmpify": "1.6.0"
+        },
+        {
+          "id": "playback-speed",
+          "name": "Playback speed",
+          "version": "1.1.1",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "A button of the playback bar that plays songs from half to double speed, with a slider and presets. The speed holds across pauses and songs until it is set back to normal. The pitch stays as it is, or follows the speed as on a record.",
+          "kitApi": "1.0",
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/playback-speed-1.1.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/playback-speed-1.1.1.zip",
+          "sha256": "effec41299e20d317b1e93a86265eb669da573fe37b689b033af9ac8631a3070",
+          "permissions": [
+            "player.control",
+            "ui.playbar",
+            "ui.popup",
+            "storage"
+          ],
+          "minAmpify": "1.6.0"
         }
       ]
     },
@@ -2737,6 +2803,30 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.2.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.2.zip",
           "sha256": "9c7f381757d463ce6a8ee10d0fe7256f50a8c095853feede5f0c24b1c876cd15",
+          "permissions": [
+            "player.read",
+            "storage",
+            "notifications",
+            "network:ws.audioscrobbler.com",
+            "network:www.last.fm"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "scrobbler",
+          "name": "Last.fm scrobbler",
+          "version": "1.0.3",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Sends the tracks you listen to to Last.fm (scrobbling). Turn it on, allow Ampify on the Last.fm page that opens, and you are done. Plays that could not be sent wait in storage.",
+          "kitApi": "1.0",
+          "tags": [
+            "lastfm",
+            "scrobble"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.3.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.3.zip",
+          "sha256": "768a1030534b7d7ec150c23a091af22424e851901a39e74040dc699980b4a995",
           "permissions": [
             "player.read",
             "storage",
