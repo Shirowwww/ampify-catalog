@@ -734,6 +734,25 @@
             "network:music.apple.com"
           ],
           "minAmpify": "1.5.8"
+        },
+        {
+          "id": "automix",
+          "name": "AutoMix (Beta)",
+          "version": "1.5.1",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Mixes each song into the next like a DJ: Apple's analysis of both songs picks the bar where the next one comes in, and Ampify keeps the two in step to the millisecond while their volumes cross.",
+          "kitApi": "1.0",
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/automix-1.5.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/automix-1.5.1.zip",
+          "sha256": "d1b5ae5e35824218a2f20f4b0ee515116e614f052d91b6b63e6b29a3e4a939c4",
+          "permissions": [
+            "audio.mix",
+            "storage",
+            "network:amp-api.music.apple.com",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "1.5.8"
         }
       ]
     },
@@ -2856,6 +2875,25 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/sing-1.1.0.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/sing-1.1.0.zip",
           "sha256": "a8bfba4ded163d6665ab2ff01962f711536dba97292bd1a42365aa530ac3ace9",
+          "permissions": [
+            "audio.sing",
+            "storage",
+            "ui.playbar",
+            "ui.popup"
+          ],
+          "minAmpify": "1.5.6"
+        },
+        {
+          "id": "sing",
+          "name": "Sing",
+          "version": "1.1.1",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "A karaoke mode: a microphone button on the playback bar turns the singer's voice down, or all the way off, while the music plays on, with a Light quality and a Studio quality that uses the graphics card.",
+          "kitApi": "1.0",
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/sing-1.1.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/sing-1.1.1.zip",
+          "sha256": "d251abbf5e9b0f3eb8643cc61b3fef34bee74b1118db6594239c76f9874099e0",
           "permissions": [
             "audio.sing",
             "storage",
