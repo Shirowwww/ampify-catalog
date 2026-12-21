@@ -67,6 +67,17 @@
     .list-page-shelves {
         background: #26var(--page-art-2-hex, FFFFFF);
     }
+
+    /* Play is Apple's light pill on its dark page, the word in the page's colour as if cut through it: a theme writes
+       that word in its own page's colour, or makes Play a pill of its own, both made for its own page. */
+    .list-page .album-play-button {
+        background: #D8FFFFFF;
+    }
+
+    .list-page .album-play-button TextBlock,
+    .list-page .album-play-button FontIcon {
+        color: #FFvar(--page-art-3-hex, 000000);
+    }
 }
 
 /* Glow: the song's display glows in the colours of its artwork, strongest behind the artwork and fading towards the

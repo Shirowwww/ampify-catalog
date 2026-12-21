@@ -1,7 +1,7 @@
 /* Cupertino: Apple Music as the Mac draws it, so the app looks the same on a Mac and on a PC. The sidebar is a slab of
    glass floating a gap inside the window, the pages lie straight on the window, and the player is a capsule floating
-   under them, centred on them: the buttons, the song with its progress line, then the toggles, in the
-   Mac's order. Apple's own font (SF) stays; the Music app's pink red marks what acts.
+   over their foot, centred on them, the pages running on under it: the buttons, the song with its progress line, then
+   the toggles, in the Mac's order. Apple's own font (SF) stays; the Music app's pink red marks what acts.
 
    With the bar at the top (Settings > Ampify > Playback bar), the player sits in the window's top band, the song in a
    rounded box in the middle, as the Mac drew it before its glass. */
@@ -76,6 +76,18 @@
     corner-radius: 8;
 }
 
+/* The account row at the sidebar's foot: rounded at its top as the rows are, and at its foot on the sidebar's own
+   corners, 16 less the 5 it stands in from them. Apple's 4 stood square in the sidebar's round corners. Its round, 2
+   down in a 40-pixel row, ended 3 from the sidebar's foot: 2 up, it stands 5 in, as from the sidebar's sides. A
+   transform, so that the row and the list above it keep their heights. */
+.sidebar-footer-items NavigationViewItem {
+    corner-radius: 8 8 11 11;
+}
+
+.sidebar-footer-items NavigationViewItemPresenter > Grid#LayoutRoot {
+    transform: translateY(-2);
+}
+
 .sidebar-selection {
     visibility: collapsed;
 }
@@ -115,8 +127,10 @@
     corner-radius: 6px;
 }
 
-.track-row:hover {
-    background: $mac-hover;
+@setting wash != Apple {
+    .track-row:hover {
+        background: $mac-hover;
+    }
 }
 
 .list-item {
@@ -125,10 +139,50 @@
 }
 
 /* The Mac's album and playlist pages sit on the plain window. Apple Music for Windows tints them with the cover's
-   colour and picks its words light or dark for that tint, which left a dark title on a dark tint in light mode. */
-.list-page > .page-background,
+   colour and picks its words light or dark for that tint, which left a dark title on a dark tint in light mode. With
+   the page's colour on Apple, the page stays as Apple draws it, its words, buttons and row light: what stands under
+   "wash != Apple" is the Mac's page. The sidebar keeps the scheme's colour either way. */
 #SidebarTintPanel {
     opacity: 0;
+}
+
+@setting wash = Apple {
+    /* The tint starts at the page's top: the layout lifts it 64 for pages under a bar, which here put it under the
+       window's buttons, drawn for the scheme. */
+    .list-page > .page-background {
+        margin: 0;
+    }
+
+    /* The band of the shelves under the songs and a selected song: a grey that shows on Apple's page in either mode,
+       where the scheme's shades vanished on a page of the other one. */
+    :root {
+        --band-background: #14808080;
+    }
+
+    .list-page .list-item {
+        selected-background: #26808080;
+        selected-hover-background: #33808080;
+    }
+}
+
+@setting wash != Apple {
+    .list-page > .page-background {
+        opacity: 0;
+    }
+
+    /* The words Apple picked for the tint stayed without it: white songs on the light page under a dark cover, dark
+       ones on the dark page under a light cover. The page keeps the scheme's mode. */
+    @media (prefers-color-scheme: dark) {
+        .list-page {
+            color-scheme: dark;
+        }
+    }
+
+    @media (prefers-color-scheme: light) {
+        .list-page {
+            color-scheme: light;
+        }
+    }
 }
 
 /* What the Mac keeps of that tint: the cover's colour, fading out down an album's or a playlist's page. */
@@ -148,45 +202,48 @@
     }
 }
 
-.album-header TextBlock,
-.track-row TextBlock,
-#AlbumTrackLockupContent StackPanel > Grid > TextBlock {
-    color: $TextFillColorPrimaryBrush;
-}
+@setting wash != Apple {
+    .album-header TextBlock,
+    .track-row TextBlock,
+    #AlbumTrackLockupContent StackPanel > Grid > TextBlock {
+        color: $TextFillColorPrimaryBrush;
+    }
 
-#AlbumTrackLockupContent > TextBlock,
-#AlbumTrackLockupContent > Grid > TextBlock,
-#AlbumTrackLockupContent FontIcon {
-    color: $TextFillColorSecondaryBrush;
-}
+    #AlbumTrackLockupContent > TextBlock,
+    #AlbumTrackLockupContent > Grid > TextBlock,
+    #AlbumTrackLockupContent FontIcon {
+        color: $TextFillColorSecondaryBrush;
+    }
 
-.album-description,
-.album-header StackPanel > StackPanel > TextBlock,
-.audio-formats,
-.audio-formats TextBlock {
-    color: $TextFillColorSecondaryBrush;
-}
+    .album-description,
+    .album-header StackPanel > StackPanel > TextBlock,
+    .audio-formats,
+    .audio-formats TextBlock {
+        color: $TextFillColorSecondaryBrush;
+    }
 
-.album-artist {
-    color: $AccentFillColorDefaultBrush;
-}
+    .album-artist {
+        color: $AccentFillColorDefaultBrush;
+    }
 
-/* An album's Play and Shuffle: the Mac's soft grey pills, their glyph and word in the accent. Apple Music 1.1795 draws
-   Play as a CutoutButton, which .album-play-button reaches only after Ampify 1.7.1: its name finds it under both types. */
-#PlayButtonElement,
-.album-shuffle-button {
-    background: $mac-pill;
-    border-width: 0;
-    corner-radius: 18;
-    color: $AccentFillColorDefaultBrush;
-}
+    /* An album's Play and Shuffle: the Mac's soft grey pills, their glyph and word in the accent. Apple Music 1.1795
+       draws Play as a CutoutButton, which .album-play-button reaches only after Ampify 1.7.1: its name finds it under
+       both types. */
+    #PlayButtonElement,
+    .album-shuffle-button {
+        background: $mac-pill;
+        border-width: 0;
+        corner-radius: 18;
+        color: $AccentFillColorDefaultBrush;
+    }
 
-.album-header #PlayButtonElement TextBlock,
-.album-header #PlayButtonElement FontIcon,
-.album-header .album-shuffle-button FontIcon,
-.album-header .album-shuffle-button TextBlock {
-    color: $AccentFillColorDefaultBrush;
-    font-weight: 600;
+    .album-header #PlayButtonElement TextBlock,
+    .album-header #PlayButtonElement FontIcon,
+    .album-header .album-shuffle-button FontIcon,
+    .album-header .album-shuffle-button TextBlock {
+        color: $AccentFillColorDefaultBrush;
+        font-weight: 600;
+    }
 }
 
 /* The Mac's album cover: larger corners than the tiles. */
@@ -205,6 +262,14 @@
     corner-radius: 18;
 }
 
+/* The buttons of the sidebar's header ("···", the Marketplace's entry, the pin) are capsules under the pointer, as the
+   back arrow's round beside them. Apple's 4 stood square under the sidebar's round corner. */
+ContentControl#PaneHeaderContentBorder MenuButton#MoreButton,
+ContentControl#PaneHeaderContentBorder MenuButton#MoreButton > Grid#LayoutRoot,
+ContentControl#PaneHeaderContentBorder Button {
+    corner-radius: 14;
+}
+
 /* Apple's lyrics and queue pane: a rounded card of the page band's colour, as the song panel's column. */
 .lyrics-panel {
     background: $mac-band;
@@ -215,7 +280,8 @@
 /* ---- The player capsule -------------------------------------------------------------------------------------------- */
 
 @setting bar-position != Top {
-    /* The capsule floats under the pages, centred on them, as wide as the setting asks or as the pages allow. */
+    /* The capsule floats under the pages, centred on them, as wide as the setting asks or as the pages allow:
+       stretched up to that width, not sized to what it holds, so a song's title cannot change its width. */
     .playbar {
         /* !important: it keeps its glass when a snippet clears the bar's background (Album colours' moving
            background), or the songs scrolling below showed through its buttons. */
@@ -226,34 +292,125 @@
         box-shadow: 24px;
         height: var(--bar-height);
         max-width: var(--capsule-width);
-        horizontal-alignment: center;
+        horizontal-alignment: stretch;
         margin: 0 var(--gap) var(--gap) calc(var(--gap) * 2);
     }
-    /* The sidebar runs the whole height of the window: the capsule only floats over the pages. */
+    /* The sidebar runs the whole height of the window, a gap in from its top as from its other edges, as the Mac's: the
+       window's buttons stand over the pages, at the other end of the top. Started below them, it left the window's top
+       band empty above it, a margin four times its others. Ampify's top bar, when on, draws its search field and back
+       arrow in that band: the sidebar starts below it then (--topbar-room), or the arrow lay over the header of a
+       sidebar opened over the pages. The capsule only floats over the pages. */
     .sidebar {
-        margin: var(--caption-room, 40) calc(var(--gap) * -1) var(--gap) var(--gap);
+        margin: var(--sidebar-top) calc(var(--gap) * -1) var(--gap) var(--gap);
+    }
+
+    /* The back arrow's round under the pointer: Apple's 40 by 36, started 2 under the sidebar's top, touched its edge
+       once the sidebar rose to the window's top. 30 across, on the arrow's own centre, it stands 5 in, 6 folded. */
+    .back-button {
+        width: 30;
+        height: 30;
+        padding: 0;
+        margin: 1 0 0 9;
+    }
+
+    @media (max-width: 1324px) {
+        .back-button {
+            margin: 6 0 0 9;
+        }
     }
 
     /* The song lies on the capsule, no box of its own: the artwork, the title over the artist, the line under them. The
-       glow of Artwork colours, over the display, greyed the glass of the capsule: it keeps its own. */
+       glow of Artwork colours, over the display, greyed the glass of the capsule: it keeps its own. Apple's rounded
+       corners drew nothing then, but clipped what reaches past the display's edge: the foot of the line's thumb. */
     .lcd {
         background: transparent !important;
         border-width: 0;
+        corner-radius: 0;
     }
 
     :root {
         --artwork-size: 50;
-        --sidebar-top: var(--caption-room, 40);
+        --sidebar-top: var(--topbar-room, var(--gap));
     }
 
-    /* The pages start level with the sidebar and end above the capsule, which floats in the strip under them, so that
-       the song panel docked beside them stops above it too instead of running under it. */
+    /* The pages start below the window's buttons and run on under the capsule to the window's foot, as the Mac's run
+       under its player. A margin under them cut them off above the capsule and left a band of the window behind it.
+       Each page's list ends with room for the capsule instead, inside what scrolls, so its last row still scrolls clear
+       of it: a margin on the list's items, which leaves Apple's own paddings alone. The lists are those of every kind
+       of page seen on Apple Music 1.1795: stacked pages, albums and playlists and Songs (.page-scroll), the Albums
+       grid, the grouped grids of Recently Added and All Playlists, and both columns of Artists. */
     .content {
-        margin: var(--caption-room, 40) var(--gap) var(--bar-room) calc(var(--gap) * 2);
+        margin: var(--caption-room, 40) var(--gap) 0 calc(var(--gap) * 2);
+    }
+
+    .page-scroll > Border#Root > Grid > ScrollContentPresenter > ItemsPresenter,
+    Grid#FixedGridPageContent > GridView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter > ItemsPresenter,
+    Grid#FixedGroupedGridSectionContent > GridView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter > ItemsPresenter,
+    ListView#FixedListSectionContent > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter > ItemsPresenter,
+    Grid#FixedDetailListSectionContent > ListView#List > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter > ItemsPresenter {
+        margin: 0 0 var(--bar-room) 0;
+    }
+
+    /* Their scroll bars stop above the capsule too, as the Mac's do: under it, the thumb at a list's end and the
+       bar's foot took no click. */
+    .page-scroll > Border#Root > Grid > Grid > ScrollBar#VerticalScrollBar,
+    Grid#FixedGridPageContent > GridView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > Grid > ScrollBar#VerticalScrollBar,
+    Grid#FixedGroupedGridSectionContent > GridView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > Grid > ScrollBar#VerticalScrollBar,
+    ListView#FixedListSectionContent > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > Grid > ScrollBar#VerticalScrollBar,
+    Grid#FixedDetailListSectionContent > ListView#List > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > Grid > ScrollBar#VerticalScrollBar {
+        margin: var(--panel-radius, 8px) 3 var(--bar-room) 0;
+    }
+
+    ListView#DataGridListView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > Grid > ScrollBar#HorizontalScrollBar {
+        margin: 0 var(--panel-radius, 8px) var(--bar-room) var(--panel-radius, 8px);
+    }
+
+    /* Settings' first page runs on under the capsule the same way (Ampify's own pages do by themselves). */
+    MainSettingsPage > ScrollViewer > Border#Root > Grid > ScrollContentPresenter > Grid {
+        margin: 0 0 var(--bar-room) 0;
+    }
+
+    MainSettingsPage > ScrollViewer > Border#Root > Grid > Grid > ScrollBar#VerticalScrollBar {
+        margin: var(--panel-radius, 8px) 3 var(--bar-room) 0;
+    }
+
+    /* Two kinds of page were never seen: they run on under the capsule too when their list stands where the other
+       kinds have it. */
+    Grid#TracklistPageContent > ListView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter > ItemsPresenter,
+    Grid#FixedGridWithoutHeaderBarPageContent > GridView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter > ItemsPresenter {
+        margin: 0 0 var(--bar-room) 0;
+    }
+
+    Grid#TracklistPageContent > ListView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > Grid > ScrollBar#VerticalScrollBar,
+    Grid#FixedGridWithoutHeaderBarPageContent > GridView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > Grid > ScrollBar#VerticalScrollBar {
+        margin: var(--panel-radius, 8px) 3 var(--bar-room) 0;
+    }
+
+    /* A page whose list is not where it was seen stops above the capsule as before rather than lose its end under it:
+       a kind of page Apple adds or reshapes in an update, a single section that is not a grouped grid, Settings' other
+       pages. A column still empty (an artist loading) is not one: the page would jump while it fills. */
+    Grid#MainContent > ContentControl > ContentPresenter > Grid:not(#StackedPageContent):not(#FixedListPageContent):not(#DataGridPageContent):not(#FixedGridPageContent):not(#FixedGridWithoutHeaderBarPageContent):not(#SideBySidePageContent):not(#SingleSectionPageContent):not(#TracklistPageContent),
+    Grid#StackedPageContent:except(:has(> ListView)),
+    Grid#FixedListPageContent:except(:has(> ListView)),
+    Grid#DataGridPageContent:except(:has(> ListView#DataGridListView)),
+    Grid#FixedGridPageContent:except(:has(> GridView)),
+    Grid#TracklistPageContent:except(:has(> ListView)),
+    Grid#FixedGridWithoutHeaderBarPageContent:except(:has(> GridView)),
+    Grid#SideBySidePageContent:has(> ContentControl:not(#PageHeaderBar) > ContentPresenter > *):except(:has(> ContentControl > ContentPresenter > Grid#FixedDetailListSectionContent)),
+    Grid#SingleSectionPageContent:has(> ContentControl:not(#PageHeaderBar) > ContentPresenter > *):except(:has(> ContentControl > ContentPresenter > Grid#FixedGroupedGridSectionContent)),
+    Frame#ContentFrame > ContentPresenter > SettingsPage:except(:has(MainSettingsPage)) {
+        margin: 0 0 var(--bar-room) 0;
     }
 }
 
 .lcd-artwork-image {
+    corner-radius: 6px;
+}
+
+/* With nothing playing, Apple's square stands in for the cover in a cell it rounds on the left only, for its own
+   display's corners: both take the cover's corners. */
+.lcd-placeholder,
+.lcd-artwork {
     corner-radius: 6px;
 }
 
@@ -290,12 +447,17 @@
         margin: 0 0 0 12;
     }
 
+    /* The song lies between the buttons and the toggles, centred there, at most its width: centred in Apple's middle
+       column, a third of the capsule, it ran under the buttons in a narrow capsule, over the artwork and the title's
+       start. It spans the capsule, and Ampify starts it a clear space after the buttons and ends it one short of the
+       toggles, whatever their number. Its margin is Ampify's then, bottom-bar's given back. */
     .now-playing {
-        grid-column: 1;
-        grid-column-span: 1;
-        width: calc(var(--song-width, 520) * var(--song-scale, 1));
-        horizontal-alignment: center;
-        margin: 0;
+        grid-column: 0;
+        grid-column-span: 4;
+        width: auto;
+        max-width: calc(var(--song-width, 520) * var(--song-scale, 1));
+        horizontal-alignment: stretch;
+        margin: revert;
     }
 
     .playbar-extras {
@@ -306,6 +468,55 @@
 
     .playbar-toggles {
         margin: 0 12 0 0;
+    }
+
+    /* The display is as high as the cover, so the line at its foot lies level with the cover's foot: in a display of 56
+       the 50-pixel cover stood centred and the line 3 below it. The line lies under the title and the artist, from where
+       they start to the star's end: bottom-bar's ran from the artwork's side, out of its corner. Its template repeats
+       the margin inside, so 6 and 4 here are 12 and 8 on screen. */
+    .lcd {
+        margin: 3 0 3 0;
+    }
+
+    /* The title and the artist hang from the display's top, 4 down: 1 keeps them where they stood, a pixel under the
+       cover's top, and the line its room under the artist's line, where the Progress line snippet's figures go. */
+    .lcd > .track-text {
+        margin: 1 0 0 0;
+    }
+
+    .scrubber {
+        margin: 0 4 0 6;
+    }
+
+    /* The line Apple shows in its place while a song loads, over the same stretch (no template here to repeat it). */
+    .lcd-loading {
+        margin: 0 8 0 12;
+    }
+
+    /* The quality badge and the star hang from the display's top, 2 down, as the title did: they keep their place too,
+       centred on the title's line. 3 lower, they stood under it and over the times shown under the pointer. */
+    .audio-badge {
+        margin: -1 36 2 1;
+    }
+
+    .lcd > StackPanel#RightButtonsAreaGrid {
+        margin: -1 1 2 1;
+    }
+
+    /* The times shown under the pointer end where the line and the star do, not 4 past them. */
+    .current-time {
+        margin: 0 52 0 0;
+    }
+
+    .duration {
+        margin: 0 8 0 0;
+    }
+
+    /* The artist's line stops 118 short of the display's end already, the 64 of both lines and Apple's own 54-pixel
+       column beside it, clear of the times bottom-bar puts at that end: its 32 more left a 520-pixel song 308 for the
+       artist, and a hard edge cut the last letter of a 309-pixel one. */
+    .track-artist {
+        margin: 0;
     }
 }
 
@@ -353,8 +564,10 @@
 
     /* Apple paints the Lossless mark white whatever the scheme, and a theme cannot recolour its drawing: on the
        light page it would be a blank gap before the word. */
-    .lossless-badge {
-        visibility: collapsed;
+    @setting wash != Apple {
+        .lossless-badge {
+            visibility: collapsed;
+        }
     }
 }
 

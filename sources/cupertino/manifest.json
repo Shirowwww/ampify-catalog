@@ -2,7 +2,7 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "cupertino",
   "name": "Cupertino",
-  "version": "1.1.0",
+  "version": "1.2.1",
   "kind": "theme",
   "author": "Shirowwww",
   "description": "Apple Music as it looks on a Mac: a floating glass sidebar, the pages straight on the window, and the player as a capsule floating over the bottom of the pages. Light and dark.",
@@ -14,8 +14,8 @@
         "capsule-width": "Largeur du lecteur",
         "wash": "Couleur de la page"
       },
-      "options": {"Cover": "Pochette", "None": "Aucune"},
-      "settingDescriptions": {"wash": "La page d'un album ou d'une playlist se fond dans la couleur de la pochette en haut, comme sur le Mac. Aucun garde la page unie."},
+      "options": {"Cover": "Pochette", "Apple": "Apple", "None": "Aucune"},
+      "settingDescriptions": {"wash": "La page d'un album ou d'une playlist se fond dans la couleur de la pochette en haut, comme sur le Mac. Apple la colore comme Apple Music. Aucune la garde unie."},
       "groups": {
         "Layout": "Disposition",
         "Colours": "Couleurs"
@@ -28,8 +28,8 @@
         "capsule-width": "Breite des Players",
         "wash": "Farbe der Seite"
       },
-      "options": {"Cover": "Cover", "None": "Keine"},
-      "settingDescriptions": {"wash": "Die Seite eines Albums oder einer Playlist geht oben in die Farbe des Covers über, wie auf dem Mac. Keine lässt die Seite einfarbig."},
+      "options": {"Cover": "Cover", "Apple": "Apple", "None": "Keine"},
+      "settingDescriptions": {"wash": "Die Seite eines Albums oder einer Playlist geht oben in die Farbe des Covers über, wie auf dem Mac. Apple färbt sie wie Apple Music. Keine lässt sie einfarbig."},
       "groups": {
         "Layout": "Layout",
         "Colours": "Farben"
@@ -42,8 +42,8 @@
         "capsule-width": "Ancho del reproductor",
         "wash": "Color de la página"
       },
-      "options": {"Cover": "Carátula", "None": "Ninguno"},
-      "settingDescriptions": {"wash": "La página de un álbum o de una lista se funde con el color de la carátula en la parte superior, como en el Mac. Ninguno deja la página lisa."},
+      "options": {"Cover": "Carátula", "Apple": "Apple", "None": "Ninguno"},
+      "settingDescriptions": {"wash": "La página de un álbum o de una lista se funde con el color de la carátula arriba, como en el Mac. Apple la colorea como Apple Music. Ninguno la deja lisa."},
       "groups": {
         "Layout": "Disposición",
         "Colours": "Colores"
@@ -56,8 +56,8 @@
         "capsule-width": "Largura do player",
         "wash": "Cor da página"
       },
-      "options": {"Cover": "Capa", "None": "Nenhuma"},
-      "settingDescriptions": {"wash": "A página de um álbum ou de uma playlist se funde com a cor da capa no topo, como no Mac. Nenhuma deixa a página lisa."},
+      "options": {"Cover": "Capa", "Apple": "Apple", "None": "Nenhuma"},
+      "settingDescriptions": {"wash": "A página de um álbum ou de uma playlist se funde com a cor da capa no topo, como no Mac. Apple a colore como o Apple Music. Nenhuma a deixa lisa."},
       "groups": {
         "Layout": "Layout",
         "Colours": "Cores"
@@ -70,8 +70,8 @@
         "capsule-width": "Ширина плеера",
         "wash": "Цвет страницы"
       },
-      "options": {"Cover": "Обложка", "None": "Нет"},
-      "settingDescriptions": {"wash": "Страница альбома или плейлиста вверху плавно окрашивается цветом обложки, как на Mac. «Нет» оставляет страницу ровной."},
+      "options": {"Cover": "Обложка", "Apple": "Apple", "None": "Нет"},
+      "settingDescriptions": {"wash": "Страница альбома или плейлиста вверху плавно окрашивается цветом обложки, как на Mac. «Apple» окрашивает её как Apple Music. «Нет» оставляет её ровной."},
       "groups": {
         "Layout": "Раскладка",
         "Colours": "Цвета"
@@ -84,8 +84,8 @@
         "capsule-width": "プレーヤーの幅",
         "wash": "ページの色"
       },
-      "options": {"Cover": "カバー", "None": "なし"},
-      "settingDescriptions": {"wash": "アルバムやプレイリストのページは、Mac のように上部がカバーの色から溶け込みます。「なし」ではページは無地のままです。"},
+      "options": {"Cover": "カバー", "Apple": "Apple", "None": "なし"},
+      "settingDescriptions": {"wash": "アルバムやプレイリストのページは、Mac のように上部がカバーの色から溶け込みます。「Apple」では Apple Music と同じ色になり、「なし」では無地のままです。"},
       "groups": {
         "Layout": "レイアウト",
         "Colours": "色"
@@ -98,8 +98,8 @@
         "capsule-width": "播放器宽度",
         "wash": "页面颜色"
       },
-      "options": {"Cover": "封面", "None": "无"},
-      "settingDescriptions": {"wash": "专辑或播放列表页面顶部会渐变为封面的颜色，就像在 Mac 上一样。选择“无”则保持页面纯色。"},
+      "options": {"Cover": "封面", "Apple": "Apple", "None": "无"},
+      "settingDescriptions": {"wash": "专辑或播放列表页面顶部会渐变为封面的颜色，就像在 Mac 上一样。选择“Apple”则与 Apple Music 的颜色相同，选择“无”则保持页面纯色。"},
       "groups": {
         "Layout": "布局",
         "Colours": "颜色"
@@ -112,8 +112,8 @@
         "capsule-width": "Larghezza del lettore",
         "wash": "Colore della pagina"
       },
-      "options": {"Cover": "Copertina", "None": "Nessuno"},
-      "settingDescriptions": {"wash": "La pagina di un album o di una playlist sfuma dal colore della copertina in alto, come sul Mac. Nessuno lascia la pagina tinta unita."},
+      "options": {"Cover": "Copertina", "Apple": "Apple", "None": "Nessuno"},
+      "settingDescriptions": {"wash": "La pagina di un album o di una playlist sfuma dal colore della copertina in alto, come sul Mac. Apple la colora come Apple Music. Nessuno la lascia tinta unita."},
       "groups": {
         "Layout": "Disposizione",
         "Colours": "Colori"
@@ -126,8 +126,8 @@
         "capsule-width": "플레이어 너비",
         "wash": "페이지 색상"
       },
-      "options": {"Cover": "커버", "None": "없음"},
-      "settingDescriptions": {"wash": "앨범이나 플레이리스트 페이지의 위쪽이 Mac처럼 커버 색상에서 서서히 이어집니다. 없음은 페이지를 단색으로 둡니다."},
+      "options": {"Cover": "커버", "Apple": "Apple", "None": "없음"},
+      "settingDescriptions": {"wash": "앨범이나 플레이리스트 페이지의 위쪽이 Mac처럼 커버 색상에서 서서히 이어집니다. Apple은 Apple Music과 같은 색으로 칠하고, 없음은 단색으로 둡니다."},
       "groups": {
         "Layout": "레이아웃",
         "Colours": "색상"
@@ -135,7 +135,7 @@
     }
   },
   "kitApi": "1.0",
-  "minAmpify": "1.3.4",
+  "minAmpify": "1.8.1",
   "colors": "colors.ini",
   "defaultScheme": "Dark",
   "playbar": "bottom",
@@ -161,10 +161,10 @@
       "key": "wash",
       "label": "Colour of the page",
       "type": "choice",
-      "options": ["Cover", "None"],
+      "options": ["Cover", "Apple", "None"],
       "default": "Cover",
       "group": "Colours",
-      "description": "An album's or a playlist's page fades from the cover's colour at its top, as on the Mac. None keeps the page plain."
+      "description": "An album's or a playlist's page fades from the cover's colour at its top, as on the Mac. Apple colours it as Apple Music does. None keeps it plain."
     }
   ]
 }

@@ -80,6 +80,18 @@
     opacity: 0;
 }
 
+/* Apple draws that page in the mode its tint wants, dark words for a light cover: without the tint they were dark on
+   the dark page. It keeps the theme's mode. Play's word, which Apple writes in the tint's colour as if cut through the
+   pill, shows the theme's own page through it. */
+.list-page {
+    color-scheme: dark;
+}
+
+.list-page .album-play-button TextBlock,
+.list-page .album-play-button FontIcon {
+    color: $ApplicationPageBackgroundThemeBrush;
+}
+
 .sidebar-item {
     corner-radius: var(--radius-small);
 }

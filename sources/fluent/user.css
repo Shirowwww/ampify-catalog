@@ -110,6 +110,20 @@
         opacity: 0;
     }
 
+    /* Apple's words for the tint stayed without it: the songs of a playlist were white on the light page. */
+    .list-page {
+        color-scheme: light;
+    }
+
+    /* Apple writes Play's word in the tint's colour, as if cut through the pill: it shows the light page through it.
+       The other surfaces make Play the accent button. */
+    @setting surface = Apple layout {
+        .list-page .album-play-button TextBlock,
+        .list-page .album-play-button FontIcon {
+            color: $ApplicationPageBackgroundThemeBrush;
+        }
+    }
+
     .album-header TextBlock,
     .track-row TextBlock,
     #AlbumTrackLockupContent StackPanel > Grid > TextBlock {

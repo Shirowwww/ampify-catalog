@@ -95,6 +95,26 @@
     opacity: 0;
 }
 
+/* Apple draws that page in the mode its tint wants, light words for a dark cover and dark for a light one: without the
+   tint they could not be read on the scheme's own page. It keeps the scheme's mode. Play's word, which Apple writes in
+   the tint's colour as if cut through the pill, shows the scheme's own page through it. */
+.list-page .album-play-button TextBlock,
+.list-page .album-play-button FontIcon {
+    color: $ApplicationPageBackgroundThemeBrush;
+}
+
+@media (prefers-color-scheme: dark) {
+    .list-page {
+        color-scheme: dark;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .list-page {
+        color-scheme: light;
+    }
+}
+
 /* ---- Panes ----------------------------------------------------------------------------------------------------------- */
 
 .sidebar,
