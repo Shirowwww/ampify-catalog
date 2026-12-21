@@ -33,12 +33,16 @@ const shown = (rate) => {
 let rate = Number(Ampify.storage.get("rate")) || 1;
 let keepPitch = Ampify.storage.get("keepPitch") !== false;  // the pitch follows the speed, as a record, when off
 
-function choose(value) {
-  rate = Math.round(Math.min(2, Math.max(0.5, Number(value))) * 100) / 100;
-  Ampify.storage.set("rate", rate);
+function apply() {
   if (canSetRate) Ampify.player.setRate(rate, canChoosePitch ? { preservesPitch: keepPitch } : undefined);
   Ampify.ui.setActive(button, rate !== 1);
   Ampify.ui.setLabel(button, rate === 1 ? t("label") : t("label") + " · " + shown(rate));
+}
+
+function choose(value) {
+  rate = Math.round(Math.min(2, Math.max(0.5, Number(value))) * 100) / 100;
+  Ampify.storage.set("rate", rate);
+  apply();
   render();
 }
 
@@ -63,7 +67,7 @@ const root = Ampify.ReactDOM.createRoot("popup:" + POPUP);
 const render = () => root.render(h(SpeedPopup));
 const button = Ampify.ui.playbar.addButton({ label: t("label"), icon: ICON, active: false, onClick: render });
 
-if (rate !== 1 || !keepPitch) choose(rate);  // the speed and pitch chosen last time
+if (rate !== 1 || !keepPitch) apply();  // the speed and pitch chosen last time; drawing would open the popup
 
 Ampify.onStop(() => {
   root.unmount();

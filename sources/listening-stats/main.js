@@ -174,6 +174,7 @@ const TOP = 8;
 const TOP_ALBUMS = 5;
 const MAX_SONGS_PER_DAY = 400;  // a day of non-stop listening is far below this
 const MAX_SONGS_IN_ALL = 20000;  // keeps the storage small; past it, only songs already counted grow
+const KEPT_SONGS = 1000;  // never fewer than this since the start, to make room
 const DAY_MS = 86400000;
 const ACCENT = "#FA2D48";
 const CHART_HEIGHT = 96;
@@ -211,8 +212,39 @@ function record(song, plays, ms) {
   for (const [name, bucket] of Object.entries(days)) if (name >= oldest) kept[name] = bucket;
   days = { ...kept, [day]: add(days[day] || { songs: {} }, song, plays, ms, MAX_SONGS_PER_DAY) };
   all = add(all, song, plays, ms, MAX_SONGS_IN_ALL);
-  Ampify.storage.set("days", days);
-  Ampify.storage.set("all", all);
+  save();
+}
+
+// Ampify keeps 1 MB for one element. Once that is full, the songs played least and longest ago make room, then the
+// oldest day.
+function save() {
+  for (;;) {
+    try {
+      Ampify.storage.set("all", all);
+      Ampify.storage.set("days", days);
+      return;
+    } catch (error) {
+      if (error.name !== "QuotaExceeded" || !lighten()) throw error;
+    }
+  }
+}
+
+function lighten() {
+  const today = Date.now() - DAY_MS;
+  const songs = Object.entries(all.songs);
+  if (songs.length > KEPT_SONGS) {
+    const rank = ([, song]) => [song.last > today ? 1 : 0, song.plays, song.last || 0];
+    songs.sort((a, b) => {
+      const [left, right] = [rank(a), rank(b)];
+      return left[0] - right[0] || left[1] - right[1] || left[2] - right[2];
+    });
+    all = { ...all, songs: Object.fromEntries(songs.slice(Math.ceil(songs.length / 10))) };
+    return true;
+  }
+  const names = Object.keys(days).sort();
+  if (names.length < 2) return false;
+  days = Object.fromEntries(names.slice(1).map((name) => [name, days[name]]));
+  return true;
 }
 
 function tick() {

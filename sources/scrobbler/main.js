@@ -12,6 +12,8 @@ const AUTH_PAGE = "https://www.last.fm/api/auth/";
 const AMPIFY_KEY = "3dcec5a7a5f89cc4b567ca855ce247fc";
 const AMPIFY_SECRET = "af71824024b619932e15d96ca43190e5";
 const MAX_PENDING = 200;
+const RESTART_MS = 20000;  // a counted song back under this position, from further on, is played again
+const BAD_SESSION = 9;     // Last.fm's error when the account no longer allows Ampify
 const ASK_EVERY_MS = 24 * 3600 * 1000;  // the page opens by itself once a day at most
 const POLL_MS = 5000;
 const POLL_FOR_MS = 10 * 60 * 1000;
@@ -226,6 +228,14 @@ function check(now) {
   flush();
 }
 
+// Ampify was removed from the account on last.fm: the plays wait until the user allows it again.
+function signedOutByLastfm() {
+  sessionKey = "";
+  Ampify.storage.remove("session");
+  Ampify.log(t("waiting"));
+  Ampify.notify({ title: "Last.fm", text: t("waiting") });
+}
+
 // Sends the waiting plays one by one, in order.
 function flush() {
   if (!ready() || sending) return;
@@ -235,6 +245,10 @@ function flush() {
   call("track.scrobble", pending[0]).then(
     (answer) => {
       sending = false;
+      if (parsed(answer).error === BAD_SESSION) {
+        signedOutByLastfm();
+        return;
+      }
       if (answer.status !== 200) {
         Ampify.log("Last.fm did not accept the play (code " + answer.status + "), trying again in 5 minutes");
         return;
@@ -261,12 +275,18 @@ function onTrack(state) {
     return;
   }
   if (current && current.id === track.id) return;
+  listenTo(state, now);
+}
+
+function listenTo(state, now) {
+  const track = state.track;
   current = {
     id: track.id,
     title: track.title,
     artist: track.artist,
     album: track.album,
     durationMs: state.durationMs,
+    positionMs: state.positionMs || 0,
     startedAt: now,
     playedMs: 0,
     since: state.playing ? now : null,
@@ -276,11 +296,19 @@ function onTrack(state) {
 }
 
 function onState(state) {
-  if (!current || !state.track || state.track.id !== current.id) {
+  if (!current || !state || !state.track || state.track.id !== current.id) {
     onTrack(state);
     return;
   }
   const now = Date.now();
+  if (state.durationMs > 0) current.durationMs = state.durationMs;  // Apple may give it after the change of song
+  const position = state.positionMs || 0;
+  // Repeat one: the song starts again and Apple says no change of song.
+  if (current.done && position < RESTART_MS && position + RESTART_MS < current.positionMs) {
+    listenTo(state, now);
+    return;
+  }
+  current.positionMs = position;
   if (state.playing && current.since === null) current.since = now;
   if (!state.playing && current.since !== null) {
     current.playedMs += now - current.since;
@@ -302,6 +330,6 @@ if (apiKey === "" || apiSecret === "") {
 Ampify.player.on("trackchange", onTrack);
 Ampify.player.on("statechange", onState);
 onTrack(Ampify.player.state());
-setInterval(() => check(Date.now()), 15000);
+setInterval(() => onState(Ampify.player.state()), 15000);
 setInterval(flush, 5 * 60 * 1000);
 flush();

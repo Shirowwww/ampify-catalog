@@ -102,11 +102,11 @@
     font-weight: 600;
 }
 
-/* ---- The pages: straight on the window ------------------------------------------------------------------------------ */
+/* ---- The pages: straight on the window, their corners a little less round than the sidebar's -------------------------- */
 
 .content {
     background: transparent;
-    corner-radius: 0;
+    corner-radius: 12px;
 }
 
 .search-header,
