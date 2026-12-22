@@ -214,6 +214,24 @@
           "sha256": "c1b3e28b0c60db7395f4119cd97e40a6c2cc796407602bec62c566f86e2d66d1",
           "permissions": [],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "album-colors",
+          "name": "Artwork colours",
+          "version": "1.2.7",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "The colours of the artwork, on top of any theme: albums and playlists take those of their cover, under the header or on the whole page; the song playing glows in its own, on the display or the whole playback bar; and its artwork moves, blurred, behind the window.",
+          "kitApi": "1.0",
+          "tags": [
+            "artwork",
+            "colors"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/album-colors-1.2.7.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/album-colors-1.2.7.zip",
+          "sha256": "a4985a9905e2ee101e9b4119b1018317559e0806f5a4be5c38f932b19881dd3c",
+          "permissions": [],
+          "minAmpify": "1.3.0"
         }
       ]
     },
