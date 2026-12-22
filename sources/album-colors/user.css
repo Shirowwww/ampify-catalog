@@ -194,6 +194,11 @@
         background: transparent;
     }
 
+    /* The panel Apple tints with the page's colour lies over it too: a theme that shows it (Cupertino) hid the artwork. */
+    #SidebarTintPanel {
+        opacity: 0;
+    }
+
     /* The pages are glass over it: the moving artwork shows behind the lists, blurred, and the text keeps its
        contrast. A theme's own glass keeps its tint (--glass-light, then --glass, as Artwork and Glass name it). */
     .content {

@@ -36,8 +36,11 @@
         --bar-height: 84;
         --bar-room: calc(84 + 10 * 2);
         --transport-lift: 16;
-        --song-width-centred: 340;
-        --song-width-centred-medium: 300;
+        --song-width-centred: 440;
+        --song-width-centred-medium: 380;
+        /* The line runs on under the ends of the song's words and of the toggles, in the free row at the capsule's foot:
+           kept between them, it was a stub in a middling window. */
+        --line-inset: 200;
     }
 
     @import "ampify:bottom-bar";
@@ -127,7 +130,7 @@
     corner-radius: 6px;
 }
 
-@setting wash != Apple {
+@setting wash = None {
     .track-row:hover {
         background: $mac-hover;
     }
@@ -138,15 +141,24 @@
     selected-hover-background: $mac-selection;
 }
 
-/* The Mac's album and playlist pages sit on the plain window. Apple Music for Windows tints them with the cover's
-   colour and picks its words light or dark for that tint, which left a dark title on a dark tint in light mode. With
-   the page's colour on Apple, the page stays as Apple draws it, its words, buttons and row light: what stands under
-   "wash != Apple" is the Mac's page. The sidebar keeps the scheme's colour either way. */
-#SidebarTintPanel {
-    opacity: 0;
+/* An album's or a playlist's page takes the colour Apple gives its cover, from its top to its foot, and the sidebar and
+   the player a shade of it, as on the Mac since macOS 27.3. With the page's colour on Apple, only the page has it, as
+   Apple Music for Windows draws it. On None the page stays the plain window, as on the Mac before. */
+@setting wash != Cover {
+    #SidebarTintPanel {
+        opacity: 0;
+    }
 }
 
-@setting wash = Apple {
+@setting wash != None {
+    /* The page's own mode decides, not the scheme. The accent hardly read on a red page, and the title and a
+       playlist's author turned black on a dark page left open while the scheme went from dark to light. */
+    .album-header FirstColumnAdjustableGrid > TextBlock,
+    .album-header > Grid > StackPanel > TextBlock,
+    .album-artist {
+        color: light-dark(#D8000000, #D8FFFFFF);
+    }
+
     /* The tint starts at the page's top: the layout lifts it 64 for pages under a bar, which here put it under the
        window's buttons, drawn for the scheme. */
     .list-page > .page-background {
@@ -165,17 +177,67 @@
     }
 }
 
-@setting wash != Apple {
-    .list-page > .page-background {
+/* Apple paints a panel behind the whole window in the page's colour, which stays from one page to the next: the colour
+   eases into the next page's instead of going out and coming back with each page. */
+@setting wash = Cover {
+    :root {
+        --glass: acrylic($mac-shade, 0.3);
+    }
+
+    #SidebarTintPanel {
+        opacity: 1;
+        transition: background 250ms;
+    }
+
+    /* Apple's grey over it on the pages without a colour. */
+    #SidebarUntintedPanel {
         opacity: 0;
     }
 
-    /* The words Apple picked for the tint stayed without it: white songs on the light page under a dark cover, dark
-       ones on the dark page under a light cover. The page keeps the scheme's mode. */
+    /* The dark scheme paints the page with that panel, dark enough for white words under a white cover: Apple's own
+       tint would light the whole window up. */
     @media (prefers-color-scheme: dark) {
-        .list-page {
-            color-scheme: dark;
+        #SidebarTintPanel {
+            background: own(1, dark, $mac-window);
         }
+
+        .list-page > .page-background {
+            opacity: 0;
+        }
+
+        /* Play is the Mac's white pill: Apple's cuts its word through to the page's tint. */
+        .album-header #PlayButtonElement {
+            background: #F2FFFFFF;
+            border-width: 0;
+        }
+
+        .album-header #PlayButtonElement TextBlock,
+        .album-header #PlayButtonElement FontIcon {
+            color: #1D1D1F;
+            font-weight: 600;
+        }
+
+        .album-header FirstColumnAdjustableGrid > TextBlock,
+        .album-header > Grid > StackPanel > TextBlock,
+        .album-artist {
+            color: $TextFillColorPrimaryBrush;
+        }
+    }
+
+    /* The light scheme leaves the page to Apple, its words light or dark for its colour. Around it, a light tint of the
+       same colour, which the window's dark buttons and words read on. */
+    @media (prefers-color-scheme: light) {
+        #SidebarTintPanel {
+            background: own(0.2, $mac-window);
+        }
+    }
+}
+
+/* Without Apple's tint, the words it picked for it stayed: white songs on the light page under a dark cover, dark ones
+   on the dark page under a light cover. The page keeps the scheme's mode. */
+@setting wash = None {
+    .list-page > .page-background {
+        opacity: 0;
     }
 
     @media (prefers-color-scheme: light) {
@@ -185,41 +247,53 @@
     }
 }
 
-/* What the Mac keeps of that tint: the cover's colour, fading out down an album's or a playlist's page. */
-@media (prefers-color-scheme: dark) {
-    @setting wash = Cover {
-        .list-page {
-            background: linear-gradient(to bottom, #66var(--page-art-3-hex, 1E1E1E) 0%, #00var(--page-art-3-hex, 1E1E1E) 45%);
-        }
-    }
-}
-
-@media (prefers-color-scheme: light) {
-    @setting wash = Cover {
-        .list-page {
-            background: linear-gradient(to bottom, #40var(--page-art-2-hex, FA2D48) 0%, #00var(--page-art-2-hex, FA2D48) 55%);
-        }
-    }
-}
-
 @setting wash != Apple {
-    .album-header TextBlock,
-    .track-row TextBlock,
-    #AlbumTrackLockupContent StackPanel > Grid > TextBlock {
-        color: $TextFillColorPrimaryBrush;
-    }
+    @media (prefers-color-scheme: dark) {
+        .list-page {
+            color-scheme: dark;
+        }
 
-    #AlbumTrackLockupContent > TextBlock,
-    #AlbumTrackLockupContent > Grid > TextBlock,
-    #AlbumTrackLockupContent FontIcon {
-        color: $TextFillColorSecondaryBrush;
-    }
+        .album-header TextBlock,
+        .track-row TextBlock,
+        #AlbumTrackLockupContent StackPanel > Grid > TextBlock {
+            color: $TextFillColorPrimaryBrush;
+        }
 
-    .album-description,
-    .album-header StackPanel > StackPanel > TextBlock,
-    .audio-formats,
-    .audio-formats TextBlock {
-        color: $TextFillColorSecondaryBrush;
+        #AlbumTrackLockupContent > TextBlock,
+        #AlbumTrackLockupContent > Grid > TextBlock,
+        #AlbumTrackLockupContent FontIcon {
+            color: $TextFillColorSecondaryBrush;
+        }
+
+        .album-description,
+        .album-header StackPanel > StackPanel > TextBlock,
+        .audio-formats,
+        .audio-formats TextBlock {
+            color: $TextFillColorSecondaryBrush;
+        }
+    }
+}
+
+@setting wash = None {
+    @media (prefers-color-scheme: light) {
+        .album-header TextBlock,
+        .track-row TextBlock,
+        #AlbumTrackLockupContent StackPanel > Grid > TextBlock {
+            color: $TextFillColorPrimaryBrush;
+        }
+
+        #AlbumTrackLockupContent > TextBlock,
+        #AlbumTrackLockupContent > Grid > TextBlock,
+        #AlbumTrackLockupContent FontIcon {
+            color: $TextFillColorSecondaryBrush;
+        }
+
+        .album-description,
+        .album-header StackPanel > StackPanel > TextBlock,
+        .audio-formats,
+        .audio-formats TextBlock {
+            color: $TextFillColorSecondaryBrush;
+        }
     }
 
     .album-artist {
@@ -525,7 +599,40 @@ ContentControl#PaneHeaderContentBorder Button {
 @setting bar-position = Centred {
     .playbar {
         horizontal-alignment: stretch;
-        margin: 0 var(--gap) var(--gap) var(--gap);
+        margin: 0 var(--gap) var(--gap) calc(var(--gap) * 2);
+    }
+
+    /* The quality badge under the star, at the end of the artist's line, which stops short of it already: beside the
+       star, it took 64 from the title. The times stand on the line, out of its way. */
+    .track-line:nth-child(1) {
+        margin: 0;
+    }
+
+    .audio-badge {
+        margin: 20 0 2 1;
+    }
+}
+
+/* The capsule is shorter than the pages, as the Mac's, once the window has the room: as wide as them, it read as a bar. */
+@setting bar-position != Top {
+    @media (min-width: 1000px) {
+        .playbar {
+            margin: 0 calc(var(--gap) + 40) var(--gap) calc(var(--gap) * 2 + 40);
+        }
+    }
+
+    @media (min-width: 1500px) {
+        .playbar {
+            margin: 0 calc(var(--gap) + 120) var(--gap) calc(var(--gap) * 2 + 120);
+        }
+    }
+
+    @setting wash = Cover {
+        @media (prefers-color-scheme: dark) {
+            .playbar {
+                backdrop: acrylic($mac-shade, 0.7) !important;
+            }
+        }
     }
 }
 
@@ -564,7 +671,7 @@ ContentControl#PaneHeaderContentBorder Button {
 
     /* Apple paints the Lossless mark white whatever the scheme, and a theme cannot recolour its drawing: on the
        light page it would be a blank gap before the word. */
-    @setting wash != Apple {
+    @setting wash = None {
         .lossless-badge {
             visibility: collapsed;
         }
