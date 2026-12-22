@@ -320,6 +320,18 @@
     }
 }
 
+/* The full-screen player stands on the cover's colours: the scheme's plain grey vanished on a grey cover. */
+.fullscreen-background {
+    opacity: 0.6;
+}
+
+.fullscreen-artist,
+.fullscreen-time,
+.fullscreen-audio-badge TextBlock,
+.fullscreen-audio-badge FontIcon {
+    color: light-dark(#C0000000, #C8FFFFFF);
+}
+
 /* The Mac's album cover: larger corners than the tiles. */
 .album-header .artwork {
     corner-radius: 11px;

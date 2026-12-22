@@ -1,0 +1,73 @@
+/* Artwork on the beat: the cover grows on each beat and falls back, and rests while the song is paused. `on-beat` runs
+   the keyframes with the music (Ampify 1.8.7), here for as long as Smoothness says; `alternate` makes them go from one
+   side to the other. They take the place of an animation the theme gives the same element: to keep a drift behind the
+   window, a theme writes both itself. With Spinning artwork on too, only one of the two shows. */
+
+:root {
+    --artwork-beat-length: 500ms;
+    --artwork-sway-length: 1000ms;
+}
+
+@setting smoothness = Sharp {
+    :root {
+        --artwork-beat-length: 300ms;
+        --artwork-sway-length: 700ms;
+    }
+}
+
+@setting smoothness = Soft {
+    :root {
+        --artwork-beat-length: 900ms;
+        --artwork-sway-length: 1600ms;
+    }
+}
+
+/* In the bar the artwork grows up to its own size, from a little below: past it, the display's rounded edge cut it on
+   three sides. It is small there, so it moves twice as much. */
+.lcd-artwork {
+    animation: artwork-beat-small on-beat var(--artwork-beat-length);
+}
+
+/* Apple moves the full-screen artwork itself: the grid inside it, which holds the cover, takes the beat. With it, the
+   cover a theme puts behind the window; without one, nothing to move. */
+.fullscreen-artwork > AspectRatioGrid,
+.window::before {
+    animation: artwork-beat on-beat var(--artwork-beat-length);
+}
+
+@setting sway {
+    .lcd-artwork {
+        animation: artwork-beat-small on-beat var(--artwork-beat-length),
+                   artwork-sway on-beat var(--artwork-sway-length) alternate;
+    }
+
+    .fullscreen-artwork > AspectRatioGrid {
+        animation: artwork-beat on-beat var(--artwork-beat-length),
+                   artwork-sway on-beat var(--artwork-sway-length) alternate;
+    }
+
+    .window::before {
+        animation: artwork-beat on-beat var(--artwork-beat-length),
+                   artwork-sway-behind on-beat var(--artwork-sway-length) alternate;
+    }
+}
+
+@keyframes artwork-beat {
+    to { transform: scale(calc(1 + var(--setting-strength, 4) / 100)); }
+}
+
+@keyframes artwork-beat-small {
+    from { transform: scale(calc(1 - var(--setting-strength, 4) / 50)); }
+    to { transform: scale(1); }
+}
+
+@keyframes artwork-sway {
+    from { transform: rotate(-1.5deg); }
+    to { transform: rotate(1.5deg); }
+}
+
+/* A little larger, so that the corners of the window stay covered as it turns. */
+@keyframes artwork-sway-behind {
+    from { transform: scale(1.05) rotate(-1deg); }
+    to { transform: scale(1.05) rotate(1deg); }
+}
