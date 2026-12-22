@@ -37,6 +37,7 @@ const MAX_LINK = 512;  // bytes of a button link, for Discord
 // Free hosts for a cover, tried in turn. keepsMs: a little less than the host keeps it, so it is sent again in time.
 // domain: the link must be on it or on one of its subdomains (uguu.se moved its files from h.uguu.se to d.uguu.se).
 // litterbox came first until its firewall refused every request (11/2026): x0.at keeps a small file 100 days.
+// checked: its links are asked for before Discord gets them (the manifest declares the host they are on).
 const HOSTS = [
   {
     url: "https://x0.at/",
@@ -44,6 +45,7 @@ const HOSTS = [
     link: (text) => text.trim(),
     domain: "x0.at",
     keepsMs: 60 * DAY_MS,
+    checked: true,
   },
   {
     url: "https://uguu.se/upload",
@@ -57,7 +59,7 @@ const HOSTS = [
     fields: (file) => ({ reqtype: "fileupload", time: "72h", fileToUpload: file }),
     link: (text) => text.trim(),
     domain: "catbox.moe",
-    keepsMs: 70 * HOUR_MS,
+    keepsMs: 24 * HOUR_MS,  // asked to keep it 72 hours, it dropped some before 56
   },
 ];
 // Animated covers: the album's motion artwork, a video Discord cannot show, made a GIF by Ampify on this PC and put on
@@ -70,6 +72,7 @@ const GIFS = [
 ];
 const MAX_ANIMATIONS = 100;  // albums whose GIF is kept in storage
 const SETTLE_MS = 2000;  // Windows takes a moment to show the new track's cover
+const CHECK_MS = HOUR_MS;  // how long a link that answered is trusted
 const COVER_WAIT_MS = 3000;  // how long a new track waits for its cover before it shows with the logo
 const MAX_REMEMBERED = 200;  // tracks whose lookup is kept in storage
 // The Apple store of each language (English: the US one); the links then open in it.
@@ -347,6 +350,39 @@ function onDomain(url, domain) {
   return host === domain || host.endsWith("." + domain);
 }
 
+// The links that answered, with when. A host that is down, or dropped the file early, left the status without a cover.
+const answered = new Map();
+const checking = new Set();
+
+const isChecked = (url) => HOSTS.some((host) => host.checked && onDomain(url, host.domain));
+const usable = (url) => (!isChecked(url) || answered.has(url) ? url : "");
+
+function answers(url) {
+  if (!isChecked(url)) return Promise.resolve(true);
+  return Ampify.http.get(url).then((answer) => {
+    if (answer.status === 200) answered.set(url, Date.now());
+    else answered.delete(url);
+    return answer.status === 200;
+  });
+}
+
+// Asks for the link of a kept cover; one that does not answer is dropped by `forget`, to be made and sent again.
+function check(url, forget) {
+  if (!isChecked(url) || checking.has(url) || Date.now() - (answered.get(url) || 0) < CHECK_MS) return;
+  checking.add(url);
+  answers(url)
+    .then((ok) => {
+      if (ok) return;
+      Ampify.log("cover: a link no longer answers, the cover is sent again");
+      forget();
+    })
+    .catch((error) => Ampify.log("cover: a link could not be checked, " + error))
+    .finally(() => {
+      checking.delete(url);
+      show(Ampify.player.state());
+    });
+}
+
 // Sends the file to HOSTS[index], or to the next host when that one fails.
 function sendTo(index, file) {
   const host = HOSTS[index];
@@ -361,9 +397,15 @@ function sendTo(index, file) {
     } catch {
       url = "";
     }
-    if (onDomain(url, host.domain)) return { cover: url, keptUntil: Date.now() + host.keepsMs };
-    Ampify.log("cover: " + host.domain + " did not take the cover (" + answer.status + ")");
-    return sendTo(index + 1, file);
+    if (!onDomain(url, host.domain)) {
+      Ampify.log("cover: " + host.domain + " did not take the cover (" + answer.status + ")");
+      return sendTo(index + 1, file);
+    }
+    return answers(url).then((ok) => {
+      if (ok) return { cover: url, keptUntil: Date.now() + host.keepsMs };
+      Ampify.log("cover: " + host.domain + " took the cover but does not show it");
+      return sendTo(index + 1, file);
+    });
   });
 }
 
@@ -389,7 +431,9 @@ function lookUp(track) {
 
 // The GIFs made, by motion artwork: { cover, keptUntil }, cover "" when none could be made (asked again after
 // keptUntil). The songs of an album share theirs.
-const ANIMATIONS_KEY = "animations";
+// "animations" held links to litterbox kept past their end: dropped, they are made again.
+const ANIMATIONS_KEY = "animations.1";
+Ampify.storage.remove("animations");
 const animations = new Map(Object.entries(Ampify.storage.get(ANIMATIONS_KEY, {})));
 const animating = new Set();
 
@@ -531,7 +575,8 @@ function activityFor(state) {
     details: track.title || t("unknown"),
     state: track.artist || "Apple Music",
     largeImage: (options.showCover &&
-      (https((animation(found) || {}).cover) || https(track.artwork) || (found && https(found.cover)))) || LOGO_IMAGE,
+      (usable(https((animation(found) || {}).cover)) || https(track.artwork) ||
+        (found && usable(https(found.cover))))) || LOGO_IMAGE,
     largeText: options.showAlbum && track.album ? track.album : "Apple Music",
     buttons: buttonsFor(track, found),
   };
@@ -561,7 +606,10 @@ function activityFor(state) {
 let waitingFor = null;  // { id, over }: the track whose cover is awaited, and whether the wait is over
 
 function waitsForCover(track) {
-  if (!options.showCover || known(track) !== undefined) return false;
+  if (!options.showCover) return false;
+  const found = known(track);
+  const cover = (animation(found) || {}).cover || (found && found.cover);
+  if (found !== undefined && !checking.has(cover)) return false;
   if (!waitingFor || waitingFor.id !== track.id) {
     const wait = { id: track.id, over: false };
     waitingFor = wait;
@@ -573,6 +621,12 @@ function waitsForCover(track) {
   return !waitingFor.over;
 }
 
+function checkCovers(track, found) {
+  if (found && found.cover) check(found.cover, () => lookups.delete(track.id));
+  const made = animation(found);
+  if (made && made.cover) check(made.cover, () => animations.delete(found.motion));
+}
+
 function show(state) {
   const track = state && state.track;
   if (!track || (!state.playing && !options.showPaused)) {
@@ -581,6 +635,7 @@ function show(state) {
   }
   const found = known(track);
   if (found === undefined) lookUp(track);
+  if (options.showCover) checkCovers(track, found);
   if (waitsForCover(track)) return;
   Ampify.discord.setActivity(activityFor(state));
   if (found && found.motion && options.animatedCovers && options.showCover && !animation(found)) {
