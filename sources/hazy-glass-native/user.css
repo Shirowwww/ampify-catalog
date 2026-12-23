@@ -138,22 +138,30 @@ Border#AMPIFY_TopbarVeil {
     background: transparent;
 }
 
+/* A rotation track tells Ampify to lay out artwork on a square as wide as
+   the window diagonal. Render the full cover into that square. */
+@keyframes cover-square {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(0.001deg); }
+}
+
 SplitView#RootSplitView > Grid::before,
 SplitView#RootSplitView > Grid::after {
     opacity: calc(var(--setting-background-opacity, 73) / 100);
     filter: blur(var(--setting-background-blur, 0)) brightness(0.8943) contrast(0.9784);
-    transform: scale(1.15);
+    animation: cover-square 1ms linear;
 }
 
 @setting moving-artwork {
     SplitView#RootSplitView > Grid::before {
-        content: artwork cover;
+        content: artwork contain;
+        transform: scale(1.08);
     }
 }
 
 @setting moving-artwork = false {
     SplitView#RootSplitView > Grid::after {
-        content: artwork cover;
+        content: artwork contain;
         z-index: -1;
     }
 }
