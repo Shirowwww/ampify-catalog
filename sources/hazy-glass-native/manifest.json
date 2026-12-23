@@ -1,0 +1,170 @@
+{
+  "id": "hazy-glass-native",
+  "name": "Hazy Glass",
+  "version": "1.7.1",
+  "kind": "theme",
+  "author": "YikNYak",
+  "description": "A glass theme heavily inspired by Astromations' Hazy, with a floating playback bar inspired by Shirowww's Cinema.",
+  "kitApi": "1.0",
+  "minAmpify": "1.8.8",
+  "colors": "colors.ini",
+  "defaultScheme": "Green",
+  "playbar": "centred",
+  "settings": [
+    {
+      "key": "moving-artwork",
+      "label": "Moving album artwork",
+      "type": "toggle",
+      "default": true,
+      "description": "Let the album cover drift, tilt and pulse. Turn off to keep the cover still."
+    },
+    {
+      "key": "beat-pulses",
+      "label": "Beat pulses",
+      "type": "toggle",
+      "default": true,
+      "group": "Artwork motion",
+      "description": "Add a small zoom accent on the beat."
+    },
+    {
+      "key": "instrument-motion",
+      "label": "Instrument and vocal-like motion",
+      "type": "toggle",
+      "default": true,
+      "group": "Artwork motion",
+      "description": "React to bass, attacks and sustained tones in the audio mix."
+    },
+    {
+      "key": "motion-strength",
+      "label": "Motion strength (%)",
+      "type": "number",
+      "min": 0,
+      "max": 150,
+      "default": 100,
+      "group": "Artwork motion"
+    },
+    {
+      "key": "vocal-smoothing",
+      "label": "Vocal and piano smoothing (%)",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "default": 85,
+      "group": "Artwork motion",
+      "description": "Softens motion from sustained sounds when instrument motion or extra effects are on."
+    },
+    {
+      "key": "extra-artwork-effects",
+      "label": "Extra artwork effects",
+      "type": "toggle",
+      "default": false,
+      "group": "Background effects",
+      "description": "Add recoil, drift, bass swell and strum-like tilt. The native API moves one artwork layer."
+    },
+    {
+      "key": "sync-source",
+      "label": "Beat source",
+      "type": "choice",
+      "options": [
+        "Automatic",
+        "Live audio",
+        "Catalog when available"
+      ],
+      "default": "Automatic",
+      "group": "Timing",
+      "description": "Automatic uses the catalog beat grid when it agrees with the live tempo."
+    },
+    {
+      "key": "timing-trim",
+      "label": "Timing trim (ms)",
+      "type": "number",
+      "min": -100,
+      "max": 20,
+      "default": 0,
+      "group": "Timing",
+      "description": "Negative values bring motion earlier. You can add up to 20 ms of delay."
+    },
+    {
+      "key": "motion-quality",
+      "label": "Motion detail",
+      "type": "choice",
+      "options": [
+        "Smooth",
+        "Balanced"
+      ],
+      "default": "Smooth",
+      "group": "Performance",
+      "description": "Smooth uses denser poses. Windows plays both modes at the display rate."
+    },
+    {
+      "key": "runtime-logging",
+      "label": "Beat Sync settings diagnostics",
+      "type": "toggle",
+      "default": false,
+      "group": "Performance",
+      "description": "Write one diagnostic message when motion settings change."
+    },
+    {
+      "key": "background-blur",
+      "label": "Background blur (px)",
+      "type": "number",
+      "min": 0,
+      "max": 35,
+      "default": 0,
+      "group": "Appearance",
+      "description": "Soften the album cover behind the panels."
+    },
+    {
+      "key": "background-opacity",
+      "label": "Artwork visibility (%)",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "default": 73,
+      "group": "Appearance",
+      "description": "Controls album cover visibility behind the panels."
+    },
+    {
+      "key": "panel-corners",
+      "label": "Panel corners (px)",
+      "type": "number",
+      "min": 0,
+      "max": 24,
+      "default": 12,
+      "group": "Appearance"
+    },
+    {
+      "key": "playbar-corners",
+      "label": "Playback bar corners (px)",
+      "type": "number",
+      "min": 0,
+      "max": 35,
+      "default": 34,
+      "group": "Appearance"
+    },
+    {
+      "key": "panel-gap",
+      "label": "Panel spacing (px)",
+      "type": "number",
+      "min": 6,
+      "max": 18,
+      "default": 12,
+      "group": "Appearance"
+    },
+    {
+      "key": "panel-blur",
+      "label": "Panel blur (px)",
+      "type": "number",
+      "min": 0,
+      "max": 24,
+      "default": 0,
+      "group": "Appearance",
+      "description": "Blur the artwork behind the sidebar, page, lyrics, settings, and playback bar."
+    }
+  ],
+  "main": "main.js",
+  "permissions": [
+    "player.read",
+    "audio.analyze"
+  ]
+}

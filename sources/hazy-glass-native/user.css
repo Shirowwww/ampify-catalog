@@ -1,0 +1,336 @@
+/* Hazy's neutral glass over album art, with a playback capsule inspired by Cinema. */
+:root {
+    --gap: var(--setting-panel-gap, 12);
+    --panel-radius: var(--setting-panel-corners, 12);
+    --panel-background: var(--art-3, #30343D);
+    --band-background: #50101010;
+    --window-background: var(--art-3, #262626);
+    --bar-radius: var(--setting-playbar-corners, 34);
+    --lcd-radius: 10px;
+    --bar-height: 70;
+    --bar-room: calc(var(--bar-height) + var(--gap) * 2);
+}
+
+@import "ampify:floating-panels";
+
+@setting bar-position = Bottom {
+    :root {
+        --sidebar-top: var(--gap);
+    }
+
+    @import "ampify:bottom-bar";
+
+    .sidebar {
+        margin: var(--sidebar-top) calc(var(--gap) * -1) var(--gap) var(--gap);
+    }
+
+    .playbar {
+        max-width: 1060;
+        horizontal-alignment: center;
+    }
+}
+
+@setting bar-position = Centred {
+    :root {
+        --sidebar-top: var(--gap);
+        --song-width-centred: 340;
+        --song-width-centred-medium: 320;
+        --song-width-folded: 320;
+        --song-width-narrow: 295;
+        --song-width-small: 210;
+    }
+
+    @import "ampify:bottom-bar";
+    @import "ampify:centre-bar";
+
+    /* Keep the navigation column beside the bar, all the way to the bottom gap. */
+    .sidebar {
+        margin: var(--sidebar-top) calc(var(--gap) * -1) var(--gap) var(--gap);
+    }
+
+    /* Cinema's centered bar stays within the page column when the sidebar folds. */
+    .playbar {
+        vertical-alignment: bottom;
+        horizontal-alignment: stretch;
+        width: auto;
+        max-width: 1140;
+        height: var(--bar-height);
+        margin: 0 var(--gap) var(--gap) var(--gap);
+    }
+
+    .now-playing {
+        margin: 0 0 0 10;
+    }
+
+    .playbar-toggles {
+        margin: 0 18 0 0;
+    }
+
+    @media (max-width: 1060px) {
+        .playbar {
+            max-width: 680;
+        }
+
+        .now-playing {
+            width: 210;
+        }
+    }
+}
+
+/* Keep the caption buttons and clear Apple Music's decorative shading behind them. */
+.frost,
+.caption-buttons-cover {
+    visibility: collapsed;
+}
+
+.sidebar,
+SplitView#RootSplitView > Grid > Grid#PaneRoot > Border {
+    background: transparent;
+}
+
+.search-header {
+    background: #40101010;
+    border-color: transparent;
+}
+
+.search-top-result {
+    background: transparent;
+}
+
+Frame#SearchContentFrame TileControl > HoverGrid#RootGrid {
+    border-width: 0;
+    corner-radius: 8px;
+}
+
+Frame#SearchContentFrame TileControl > HoverGrid#RootGrid:hover {
+    background: #18FFFFFF;
+}
+
+.sidebar-column {
+    background: #4D202020;
+    corner-radius: var(--panel-radius);
+    border-width: 0;
+}
+
+.sidebar-column > Border {
+    background: transparent;
+}
+
+.sidebar-header,
+ContentControl#PaneHeaderContentBorder {
+    background: transparent;
+}
+
+.sidebar-entry,
+.sidebar-item Grid#LayoutRoot {
+    corner-radius: 8px;
+}
+
+.sidebar-entry:hover {
+    background: #18FFFFFF;
+}
+
+.sidebar-entry:active {
+    background: #24FFFFFF;
+}
+
+Border#AMPIFY_TopbarVeil {
+    background: transparent;
+}
+
+SplitView#RootSplitView > Grid::before,
+SplitView#RootSplitView > Grid::after {
+    opacity: calc(var(--setting-background-opacity, 73) / 100);
+    filter: blur(var(--setting-background-blur, 0)) brightness(0.8943) contrast(0.9784);
+    transform: scale(1.15);
+}
+
+@setting moving-artwork {
+    SplitView#RootSplitView > Grid::before {
+        content: artwork cover;
+    }
+}
+
+@setting moving-artwork = false {
+    SplitView#RootSplitView > Grid::after {
+        content: artwork cover;
+        z-index: -1;
+    }
+}
+
+SplitView#RootSplitView > Grid > Grid#ContentRoot,
+SplitView#RootSplitView > Grid > Grid#ContentRoot > Border {
+    background: transparent;
+}
+
+/* Fixed-list pages paint their own backdrop over the shared glass. */
+Grid#FixedListPageContent > ContentPresenter#PageBackground > Grid {
+    background: transparent;
+}
+
+.content {
+    background: #35var(--art-3-hex, 30343D);
+    corner-radius: var(--panel-radius);
+}
+
+.lyrics-panel {
+    background: #B5var(--art-3-hex, 30343D);
+    corner-radius: var(--panel-radius);
+}
+
+.playbar {
+    background: #D1var(--art-3-hex, 161616);
+    corner-radius: var(--bar-radius);
+    border-width: 0;
+}
+
+.lcd {
+    background: transparent;
+    border-color: transparent;
+    corner-radius: var(--lcd-radius);
+}
+
+.artwork,
+.lcd-artwork-image,
+.sidebar-item,
+.card {
+    corner-radius: 10px;
+}
+
+.card:hover {
+    background: #22FFFFFF;
+}
+
+.track-row {
+    border-color: transparent;
+    border-width: 0;
+    corner-radius: 8px;
+}
+
+.track-row:hover {
+    background: #14FFFFFF;
+}
+
+.track-list-item {
+    hover-background: transparent;
+    active-background: transparent;
+}
+
+.card {
+    transform-origin: center;
+    transition: transform 180ms, background 180ms;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+.card:active {
+    transform: scale(0.99);
+}
+
+.track-row,
+.menu-item {
+    transition: background 120ms;
+}
+
+.menu-item:hover {
+    background: $ControlFillColorDefaultBrush;
+}
+
+.play-button > Grid#Root {
+    background: #F0F0F0;
+    corner-radius: 24px;
+}
+
+.play-button FontIcon {
+    foreground: #0A0A0A;
+}
+
+.play-button {
+    transition: transform 140ms;
+}
+
+.play-button:hover {
+    transform: scale(1.08);
+}
+
+.transport AppBarButton,
+.transport ToggleButton,
+.transport Button,
+.playbar-toggles ToggleButton {
+    transform-origin: center;
+    transition: transform 120ms;
+}
+
+.transport AppBarButton:active,
+.transport ToggleButton:active,
+.transport Button:active,
+.playbar-toggles ToggleButton:active {
+    transform: scale(0.9);
+}
+
+.scrubber,
+.volume-slider {
+    color: $AccentFillColorDefaultBrush;
+    background: #38FFFFFF;
+}
+
+.scrubber Rectangle#HorizontalDecreaseRect {
+    transition: none;
+}
+
+.menu,
+.flyout,
+.tooltip {
+    background: #F2121212;
+    corner-radius: 12px;
+}
+
+/* Apple settings cards and Ampify's grouped settings use the same glass surface. */
+.settings-card,
+StackPanel#AMPIFY_SettingsPage StackPanel > Border:has(> StackPanel) {
+    background: #A61A1A1A;
+    border-color: #20FFFFFF;
+    corner-radius: var(--panel-radius);
+}
+
+/* WinUI's expander paints the header and body separately. Keep the artwork visible through both. */
+.settings-page Expander ToggleButton#ExpanderHeader,
+.settings-page Expander Border#ExpanderContent {
+    background: #A61A1A1A;
+    border-color: #20FFFFFF;
+}
+
+.settings-page Expander ToggleButton#ExpanderHeader:hover {
+    background: #B8262626;
+}
+
+.settings-page Expander ToggleButton#ExpanderHeader:active {
+    background: #C51A1A1A;
+}
+
+
+
+
+@setting panel-blur != 0 {
+    .sidebar-column {
+        backdrop: liquid-glass(#202020, 0.30, var(--setting-panel-blur), 1);
+    }
+
+    .content {
+        backdrop: liquid-glass(var(--art-3, #30343D), 0.21, var(--setting-panel-blur), 1);
+    }
+
+    .lyrics-panel,
+    .playbar {
+        backdrop: liquid-glass(var(--art-3, #161616), 0.60, var(--setting-panel-blur), 1);
+    }
+
+    .settings-card,
+    StackPanel#AMPIFY_SettingsPage StackPanel > Border:has(> StackPanel),
+    .settings-page Expander ToggleButton#ExpanderHeader,
+    .settings-page Expander Border#ExpanderContent {
+        backdrop: liquid-glass(#1A1A1A, 0.60, var(--setting-panel-blur), 1);
+    }
+}
