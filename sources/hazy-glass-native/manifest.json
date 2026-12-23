@@ -8,6 +8,7 @@
   "kitApi": "1.0",
   "minAmpify": "1.8.8",
   "colors": "colors.ini",
+  "preview": "preview.jpg",
   "defaultScheme": "Green",
   "playbar": "centred",
   "settings": [
