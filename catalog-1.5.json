@@ -5933,6 +5933,23 @@
       ]
     },
     {
+      "id": "hazy-glass-native",
+      "name": "Hazy Glass",
+      "version": "1.7.2",
+      "kind": "theme",
+      "author": "YikNYak",
+      "description": "A glass theme heavily inspired by Astromations' Hazy, with a floating playback bar inspired by Shirowww's Cinema.",
+      "kitApi": "1.0",
+      "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/hazy-glass-native-1.7.2.jpg",
+      "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/hazy-glass-native-1.7.2.zip",
+      "sha256": "61e029b1d906592820f8770a9bf3340dac99e29eab5380f1b5da0837ddbf9549",
+      "permissions": [
+        "player.read",
+        "audio.analyze"
+      ],
+      "minAmpify": "1.8.8"
+    },
+    {
       "id": "hello-extension",
       "name": "Hello, example for creators",
       "version": "1.0.0",
