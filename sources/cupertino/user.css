@@ -26,6 +26,10 @@
 @import "ampify:floating-panels";
 
 @setting bar-position = Bottom {
+    :root {
+        --song-halo: artwork contain;
+    }
+
     @import "ampify:bottom-bar";
 }
 
@@ -36,6 +40,8 @@
         --bar-height: 84;
         --bar-room: calc(84 + 10 * 2);
         --transport-lift: 16;
+        --song-halo: none;
+        --song-halo-left: artwork contain;
         --song-width-centred: 440;
         --song-width-centred-medium: 380;
         /* The line runs on under the ends of the song's words and of the toggles, in the free row at the capsule's foot:
@@ -406,7 +412,8 @@ ContentControl#PaneHeaderContentBorder Button {
     }
 
     /* The song lies on the capsule, no box of its own: the artwork, the title over the artist, the line under them. The
-       glow of Artwork colours, over the display, greyed the glass of the capsule: it keeps its own. Apple's rounded
+       glow of Artwork colours, painted on the display, drew a box on the glass: it lies on the glass instead, as
+       --song-halo and --bar-halo, and leaves the display no rim. Apple's rounded
        corners drew nothing then, but clipped what reaches past the display's edge: the foot of the line's thumb. */
     .lcd {
         background: transparent !important;
@@ -415,6 +422,8 @@ ContentControl#PaneHeaderContentBorder Button {
     }
 
     :root {
+        --bar-halo: artwork cover;
+        --song-rim: 0;
         --artwork-size: 50;
         --sidebar-top: var(--topbar-room, var(--gap));
     }

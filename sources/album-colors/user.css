@@ -17,17 +17,18 @@
     }
 }
 
-/* The strength setting: a fainter wash under the header. It comes before the Page reach, which keeps its own colours:
-   a faint wash under light text would not read on a light theme. */
-@setting strength = Medium {
-    .list-page {
-        background: linear-gradient(to bottom, #D9var(--page-art-3-hex, 000000) 0%, #99var(--page-art-3-hex, 000000) 35%, #00var(--page-art-3-hex, 000000) 75%);
+/* The strength setting: a fainter wash under the header, with Fade only (it painted the pages with the reach on Off). */
+@setting reach = Fade {
+    @setting strength = Medium {
+        .list-page {
+            background: linear-gradient(to bottom, #D9var(--page-art-3-hex, 000000) 0%, #99var(--page-art-3-hex, 000000) 35%, #00var(--page-art-3-hex, 000000) 75%);
+        }
     }
-}
 
-@setting strength = Soft {
-    .list-page {
-        background: linear-gradient(to bottom, #B3var(--page-art-3-hex, 000000) 0%, #73var(--page-art-3-hex, 000000) 35%, #00var(--page-art-3-hex, 000000) 75%);
+    @setting strength = Soft {
+        .list-page {
+            background: linear-gradient(to bottom, #B3var(--page-art-3-hex, 000000) 0%, #73var(--page-art-3-hex, 000000) 35%, #00var(--page-art-3-hex, 000000) 75%);
+        }
     }
 }
 
@@ -87,7 +88,7 @@
 @setting glow = Display {
     .lcd {
         background: linear-gradient(to right, #A6var(--art-2-hex, 5A5A64) 0%, #4Dvar(--art-1-hex, 5A5A64) 40%, #1Avar(--art-3-hex, 5A5A64) 100%);
-        border-width: 1px;
+        border-width: var(--song-rim, 1px);
         border-color: #33var(--art-2-hex, FFFFFF);
         corner-radius: var(--lcd-radius, 8px);
     }
@@ -147,6 +148,54 @@
         .playbar {
             background: linear-gradient(to top, #B3var(--art-2-hex, 5A5A64) 0%, #80var(--art-1-hex, 5A5A64) 55%, #26var(--art-1-hex, 5A5A64) 100%);
             border-width: 0;
+        }
+    }
+}
+
+/* Over a player of glass (Cupertino's capsule), a colour in the glass's place would show the songs scrolling under it.
+   The theme keeps its glass and names what glows on it: --song-halo and --bar-halo. The cover itself, blurred, lies on
+   the glass, darker the lighter the cover, for the white words over it. Both are `none` on the other themes.
+
+   Display: a square of the cover behind the artwork, in a layer far wider than it, so its blur fades out into nothing.
+   Behind the song's column it follows the song. With the song at the bar's left end and the line under the whole bar,
+   that column covers the elapsed time: the layer is the bar's own then (--song-halo-left). */
+@setting glow = Display {
+    .now-playing::before,
+    .playbar::before {
+        filter: blur(35px) saturate(1.4) brightness(calc(0.95 - 0.5 * var(--art-luma, 0.5)));
+        opacity: 0.9;
+        width: 900;
+        horizontal-alignment: left;
+        vertical-alignment: stretch;
+        margin: -150 0 -150 -300;
+    }
+
+    .now-playing::before {
+        content: var(--song-halo, none);
+    }
+
+    .playbar::before {
+        content: var(--song-halo-left, none);
+    }
+}
+
+@setting glow = Bar {
+    .playbar::before {
+        content: var(--bar-halo, none);
+        filter: blur(35px) saturate(1.4) brightness(calc(0.95 - 0.5 * var(--art-luma, 0.5)));
+        opacity: 0.85;
+        horizontal-alignment: stretch;
+        vertical-alignment: stretch;
+    }
+}
+
+/* Dark words on a light scheme: a pale tint of the cover. */
+@setting glow != Off {
+    @media (prefers-color-scheme: light) {
+        .now-playing::before,
+        .playbar::before {
+            filter: blur(35px) saturate(1.6);
+            opacity: 0.35;
         }
     }
 }

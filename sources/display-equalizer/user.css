@@ -109,6 +109,9 @@
         horizontal-alignment: stretch;
         vertical-alignment: stretch;
         margin: 6 12 6 12;
+        /* The bar's layer is also the glow of Artwork colours over Cupertino's glass: its blur is not the bars'. */
+        filter: none;
+        width: auto;
         opacity: calc(0.2 * var(--setting-opacity, 100) / 100);
     }
 }
