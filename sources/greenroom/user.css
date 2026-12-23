@@ -9,13 +9,13 @@
 :root {
     --window-background: #000000;
     --panel-background: #121212;
-    --panel-radius: var(--setting-panel-radius);
-    --gap: var(--setting-gap);
+    --panel-radius: 8;
+    --gap: 8;
     --raised: #1F1F1F;
     --hover: #2A2A2A;
     --band-background: #181818;
     --bar-height: var(--setting-bar-height);
-    --bar-room: calc(var(--setting-bar-height) + var(--setting-gap) * 2);
+    --bar-room: calc(var(--setting-bar-height) + var(--gap) * 2);
 }
 
 @import "ampify:floating-panels";

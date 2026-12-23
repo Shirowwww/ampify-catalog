@@ -112,6 +112,7 @@
         --capsule-start: 150;
         --capsule-end: 150;  /* the window's three buttons, and a gap */
         --capsule-start-narrow: var(--gap);
+        --sidebar-top: var(--gap);
         --capsule-content-top: calc(var(--bar-height) + var(--gap) * 2);
     }
 }
@@ -136,15 +137,14 @@
         box-shadow: 24px;
     }
 
-    /* The sidebar no longer has a bar under it: it runs down to the window's bottom edge, and starts a gap from the
-       top rather than under the window's buttons (the back arrow and the folded menu button follow). */
+    /* The sidebar no longer has a bar under it: it runs down to the window's bottom edge. It starts level with the
+       pages; with the bar at the top it stands beside it, a gap from the window's edge. */
     .sidebar {
-        margin: var(--sidebar-top) calc(var(--gap) * -1) var(--gap) var(--gap);
+        margin: var(--sidebar-top, var(--caption-room, 40)) calc(var(--gap) * -1) var(--gap) var(--gap);
     }
 
     /* The song keeps a clear space before the buttons centred in the capsule. */
     :root {
-        --sidebar-top: var(--gap);
         --song-width: 330;
         --song-width-medium: 330;
         --song-width-centred: 340;

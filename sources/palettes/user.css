@@ -7,15 +7,15 @@
 :root {
     --window-background: $SolidBackgroundFillColorBaseBrush;
     --panel-background: $ApplicationPageBackgroundThemeBrush;
-    --panel-radius: var(--setting-panel-radius);
-    --gap: var(--setting-gap);
+    --panel-radius: 16;
+    --gap: 10;
     --band-background: $CardBackgroundFillColorDefaultBrush;
     /* Inner corners, in step with the panels'. */
-    --radius-box: calc(var(--setting-panel-radius) * 0.75);
-    --radius-small: calc(var(--setting-panel-radius) * 0.5);
-    --radius-play: calc(var(--setting-panel-radius) * 1.5);
+    --radius-box: calc(var(--panel-radius) * 0.75);
+    --radius-small: calc(var(--panel-radius) * 0.5);
+    --radius-play: calc(var(--panel-radius) * 1.5);
     --bar-height: var(--setting-bar-height);
-    --bar-room: calc(var(--setting-bar-height) + var(--setting-gap) * 2);
+    --bar-room: calc(var(--setting-bar-height) + var(--gap) * 2);
 }
 
 @import "ampify:floating-panels";

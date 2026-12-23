@@ -1,5 +1,5 @@
 /* Artwork on the beat: the cover grows on each beat and falls back, and rests while the song is paused. `on-beat` runs
-   the keyframes with the music (Ampify 1.8.7), here for as long as Smoothness says; `alternate` makes them go from one
+   the keyframes with the music (Ampify 1.8.8), here for as long as Smoothness says; `alternate` makes them go from one
    side to the other. They take the place of an animation the theme gives the same element: to keep a drift behind the
    window, a theme writes both itself. With Spinning artwork on too, only one of the two shows. */
 
@@ -28,6 +28,11 @@
     animation: artwork-beat-small on-beat var(--artwork-beat-length);
 }
 
+/* In the Song panel, the cover grows into the panel's margin, which the strongest beats would pass. */
+.panel-artwork {
+    animation: artwork-beat-panel on-beat var(--artwork-beat-length);
+}
+
 /* Apple moves the full-screen artwork itself: the grid inside it, which holds the cover, takes the beat. With it, the
    cover a theme puts behind the window; without one, nothing to move. */
 .fullscreen-artwork > AspectRatioGrid,
@@ -38,6 +43,11 @@
 @setting sway {
     .lcd-artwork {
         animation: artwork-beat-small on-beat var(--artwork-beat-length),
+                   artwork-sway on-beat var(--artwork-sway-length) alternate;
+    }
+
+    .panel-artwork {
+        animation: artwork-beat-panel on-beat var(--artwork-beat-length),
                    artwork-sway on-beat var(--artwork-sway-length) alternate;
     }
 
@@ -54,6 +64,10 @@
 
 @keyframes artwork-beat {
     to { transform: scale(calc(1 + var(--setting-strength, 4) / 100)); }
+}
+
+@keyframes artwork-beat-panel {
+    to { transform: scale(calc(1 + min(var(--setting-strength, 4), 6) / 100)); }
 }
 
 @keyframes artwork-beat-small {

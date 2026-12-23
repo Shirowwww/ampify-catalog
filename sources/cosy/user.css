@@ -9,9 +9,9 @@
     --window-background: var(--page);
     --panel-background: var(--page);
     --band-background: $CardBackgroundFillColorDefaultBrush;
-    --panel-radius: var(--setting-panel-radius);
-    --radius-box: calc(var(--setting-panel-radius) * 0.75);
-    --radius-small: calc(var(--setting-panel-radius) * 0.5);
+    --panel-radius: 14;
+    --radius-box: calc(var(--panel-radius) * 0.75);
+    --radius-small: calc(var(--panel-radius) * 0.5);
     --gap: 10;
     --raised: $CardBackgroundFillColorDefaultBrush;
     --hover: $SubtleFillColorSecondaryBrush;
@@ -267,7 +267,7 @@
 
 .album-play-button,
 .album-shuffle-button {
-    corner-radius: calc(var(--setting-panel-radius) * 0.6);
+    corner-radius: calc(var(--panel-radius) * 0.6);
 }
 
 .fullscreen-artwork {

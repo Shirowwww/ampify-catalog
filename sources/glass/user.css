@@ -10,16 +10,24 @@
     --font-title: "Segoe UI Variable Display";
     --font-body: "Segoe UI Variable Text";
     --window-background: #0B0D12;
-    --panel-radius: var(--setting-panel-radius);
-    --gap: var(--setting-gap);
+    --panel-radius: 20;
+    --gap: 12;
     /* A capsule as high as Fluent's bar, so the buttons centre on it with the line under them. */
     --bar-height: 84;
-    --bar-room: calc(84 + var(--setting-gap) * 2);
+    --bar-room: calc(84 + var(--gap) * 2);
     --bar-radius: 42;
     --lcd-radius: 24;
-    --radius-small: calc(var(--setting-panel-radius) * 0.5);
+    --radius-small: calc(var(--panel-radius) * 0.5);
     /* The pane: the artwork's dark colour behind frosted acrylic, so the music colours the glass. */
     --glass: acrylic(var(--art-3, #FF141822), var(--setting-frost));
+    --pane-glass: var(--glass);
+    --bar-glass: var(--glass);
+    --rim-width: 1px;
+    /* The light scheme's panes: white frost, never so clear that the text sinks. */
+    --light-frost: calc(var(--setting-frost) * 0.3 + 0.65);
+    --light-glass: acrylic(#FFF4F8FF, var(--light-frost));
+    --light-pane: var(--light-glass);
+    --light-bar: var(--light-glass);
     /* The rim: a specular light, bright at the top left corner, gone along the middle, back at the bottom right, as
        light catches the two edges of a pane of glass. */
     --rim: linear-gradient(135deg, #CCFFFFFF 0%, #4DFFFFFF 8%, #14FFFFFF 30%, #0AFFFFFF 55%, #26FFFFFF 80%, #80FFFFFF 100%);
@@ -71,20 +79,33 @@
 @setting tint = Neutral {
     :root {
         --glass: acrylic(#FF14161C, var(--setting-frost));
+        --pane-glass: var(--glass);
+        --bar-glass: var(--glass);
     }
 }
 
-/* Liquid glass: a clearer pane than acrylic, what lies behind blurred less and its colours more vivid, with a sheen
-   along its top edge (Ampify's liquid-glass). It eases in when a pane appears. */
+/* Liquid glass: a clearer pane than acrylic, what lies behind blurred less and its colours more vivid (Ampify's
+   liquid-glass). Given the pane's corners, it draws its own edge: the light runs along the outline, in place of the
+   rim. It eases in when a pane appears. */
 @setting liquid {
     :root {
-        --glass: liquid-glass(var(--art-3, #FF141822), var(--setting-frost));
+        --glass-tint: var(--art-3, #FF141822);
+        --rim-width: 0;
     }
 
     @setting tint = Neutral {
         :root {
-            --glass: liquid-glass(#FF14161C, var(--setting-frost));
+            --glass-tint: #FF14161C;
         }
+    }
+
+    :root {
+        --glass: liquid-glass(var(--glass-tint), var(--setting-frost));
+        --pane-glass: liquid-glass(var(--glass-tint), var(--setting-frost), 12px, 1.8, var(--panel-radius));
+        --bar-glass: liquid-glass(var(--glass-tint), var(--setting-frost), 12px, 1.8, var(--bar-radius));
+        --light-glass: liquid-glass(#FFF4F8FF, var(--light-frost), 20px);
+        --light-pane: liquid-glass(#FFF4F8FF, var(--light-frost), 20px, 1.8, var(--panel-radius));
+        --light-bar: liquid-glass(#FFF4F8FF, var(--light-frost), 20px, 1.8, var(--bar-radius));
     }
 }
 
@@ -120,9 +141,9 @@
 .sidebar,
 .content,
 .lyrics-panel {
-    backdrop: var(--glass);
+    backdrop: var(--pane-glass);
     border-color: var(--rim);
-    border-width: 1px;
+    border-width: var(--rim-width);
     box-shadow: 28px;
 }
 
@@ -130,9 +151,9 @@
    through them as a ghost panel. */
 @media (max-width: 1324px) {
     .sidebar-column {
-        backdrop: var(--glass);
+        backdrop: var(--pane-glass);
         border-color: var(--rim);
-        border-width: 1px;
+        border-width: var(--rim-width);
     }
 
     .sidebar {
@@ -175,9 +196,9 @@
 /* ---- The playback bar: a capsule floating over the bottom of the window ------------------------------------------- */
 
 .playbar {
-    backdrop: var(--glass);
+    backdrop: var(--bar-glass);
     border-color: var(--rim);
-    border-width: 1px;
+    border-width: var(--rim-width);
     corner-radius: var(--bar-radius);
     box-shadow: 32px;
 }
@@ -279,7 +300,7 @@
 
 /* The toggles are wider than high: a radius of 50 turned their hover into an oval. */
 .playbar-toggles ToggleButton {
-    corner-radius: calc(var(--setting-panel-radius) * 0.3);
+    corner-radius: calc(var(--panel-radius) * 0.3);
 }
 
 @setting hover-grow {
@@ -381,7 +402,7 @@
 /* Play is wider than high: rounded, not a pill, which read as an oval beside the round buttons. */
 .album-play-button {
     padding: 10 22;
-    corner-radius: calc(var(--setting-panel-radius) * 0.4);
+    corner-radius: calc(var(--panel-radius) * 0.4);
 }
 
 @setting hover-grow {
@@ -419,11 +440,17 @@
     }
 
     .content,
-    .lyrics-panel,
+    .lyrics-panel {
+        backdrop: var(--light-pane);
+    }
+
     .search-header,
-    .list-header,
+    .list-header {
+        backdrop: var(--light-glass);
+    }
+
     .playbar {
-        backdrop: acrylic(#FFF4F8FF, calc(var(--setting-frost) * 0.3 + 0.65));
+        backdrop: var(--light-bar);
     }
 
     .volume-slider,
@@ -442,12 +469,12 @@
 
 @media (prefers-color-scheme: light) and (min-width: 1325px) {
     .sidebar {
-        backdrop: acrylic(#FFF4F8FF, calc(var(--setting-frost) * 0.3 + 0.65));
+        backdrop: var(--light-pane);
     }
 }
 
 @media (prefers-color-scheme: light) and (max-width: 1324px) {
     .sidebar-column {
-        backdrop: acrylic(#FFF4F8FF, calc(var(--setting-frost) * 0.3 + 0.65));
+        backdrop: var(--light-pane);
     }
 }

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "glass",
   "name": "Glass",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "kind": "theme",
   "author": "Shirowwww",
   "description": "Apple's Liquid Glass: the song's artwork fills the window, and the sidebar, the pages and a floating capsule for the playback bar are clear panes over it, tinted by the music, with a bright rim of light.",
@@ -12,10 +12,8 @@
       "description": "Le Liquid Glass d'Apple : la pochette du morceau remplit la fenêtre, et la barre latérale, les pages et une capsule flottante pour la lecture sont des vitres claires posées dessus, teintées par la musique, avec un liseré de lumière.",
       "settings": {
         "tint": "Teinte du verre",
-        "panel-radius": "Arrondi des vitres",
         "frost": "Opacité du verre (0,2 à 0,9)",
         "hover-grow": "Boutons et cartes qui se soulèvent au survol",
-        "gap": "Espace autour des panneaux",
         "liquid": "Verre liquide : plus clair, couleurs plus vives"
       },
       "options": {
@@ -24,9 +22,7 @@
       },
       "groups": {
         "Colours": "Couleurs",
-        "Details": "Détails",
-        "Layout": "Disposition",
-        "Shapes": "Formes"
+        "Details": "Détails"
       }
     },
     "de": {
@@ -34,10 +30,8 @@
       "description": "Apples Liquid Glass: Das Cover des Titels füllt das Fenster, Seitenleiste, Seiten und eine schwebende Kapsel für die Wiedergabe sind klare Scheiben darüber, von der Musik getönt, mit einem hellen Lichtrand.",
       "settings": {
         "tint": "Tönung des Glases",
-        "panel-radius": "Ecken der Scheiben",
         "frost": "Deckkraft des Glases (0,2 bis 0,9)",
         "hover-grow": "Tasten und Karten heben sich beim Darüberfahren",
-        "gap": "Abstand um die Panels",
         "liquid": "Flüssiges Glas: klarer, kräftigere Farben"
       },
       "options": {
@@ -46,9 +40,7 @@
       },
       "groups": {
         "Colours": "Farben",
-        "Details": "Details",
-        "Layout": "Layout",
-        "Shapes": "Formen"
+        "Details": "Details"
       }
     },
     "es": {
@@ -56,10 +48,8 @@
       "description": "El Liquid Glass de Apple: la portada de la canción llena la ventana, y la barra lateral, las páginas y una cápsula flotante para la reproducción son cristales claros encima, teñidos por la música, con un borde de luz.",
       "settings": {
         "tint": "Tono del cristal",
-        "panel-radius": "Esquinas de los cristales",
         "frost": "Opacidad del cristal (0,2 a 0,9)",
         "hover-grow": "Botones y tarjetas que se elevan al pasar el puntero",
-        "gap": "Espacio alrededor de los paneles",
         "liquid": "Cristal líquido: más claro, colores más vivos"
       },
       "options": {
@@ -68,9 +58,7 @@
       },
       "groups": {
         "Colours": "Colores",
-        "Details": "Detalles",
-        "Layout": "Disposición",
-        "Shapes": "Formas"
+        "Details": "Detalles"
       }
     },
     "pt": {
@@ -78,10 +66,8 @@
       "description": "O Liquid Glass da Apple: a capa da música enche a janela, e a barra lateral, as páginas e uma cápsula flutuante para a reprodução são vidros claros por cima, tingidos pela música, com uma borda de luz.",
       "settings": {
         "tint": "Tom do vidro",
-        "panel-radius": "Cantos dos vidros",
         "frost": "Opacidade do vidro (0,2 a 0,9)",
         "hover-grow": "Botões e cartões que se erguem ao passar o ponteiro",
-        "gap": "Espaço ao redor dos painéis",
         "liquid": "Vidro líquido: mais claro, cores mais vivas"
       },
       "options": {
@@ -90,9 +76,7 @@
       },
       "groups": {
         "Colours": "Cores",
-        "Details": "Detalhes",
-        "Layout": "Layout",
-        "Shapes": "Formas"
+        "Details": "Detalhes"
       }
     },
     "ru": {
@@ -100,10 +84,8 @@
       "description": "Liquid Glass от Apple: обложка песни заполняет окно, а боковая панель, страницы и плавающая капсула воспроизведения — прозрачные стёкла поверх неё, окрашенные музыкой, со светлой кромкой.",
       "settings": {
         "tint": "Оттенок стекла",
-        "panel-radius": "Скругление стёкол",
         "frost": "Непрозрачность стекла (от 0,2 до 0,9)",
         "hover-grow": "Кнопки и карточки приподнимаются при наведении",
-        "gap": "Отступы вокруг панелей",
         "liquid": "Жидкое стекло: прозрачнее, цвета ярче"
       },
       "options": {
@@ -112,9 +94,7 @@
       },
       "groups": {
         "Colours": "Цвета",
-        "Details": "Детали",
-        "Layout": "Раскладка",
-        "Shapes": "Формы"
+        "Details": "Детали"
       }
     },
     "ja": {
@@ -122,10 +102,8 @@
       "description": "Apple の Liquid Glass：曲のアートワークがウインドウを満たし、サイドバー、ページ、再生用の浮かぶカプセルが、音楽の色に染まった透明なガラスとして重なり、光の縁が輝きます。",
       "settings": {
         "tint": "ガラスの色合い",
-        "panel-radius": "ガラスの角丸",
         "frost": "ガラスの不透明度（0.2〜0.9）",
         "hover-grow": "ポインターを合わせたボタンとカードが浮き上がる",
-        "gap": "パネルの周りの余白",
         "liquid": "リキッドグラス：より透明で鮮やかな色"
       },
       "options": {
@@ -134,9 +112,7 @@
       },
       "groups": {
         "Colours": "色",
-        "Details": "細部",
-        "Layout": "レイアウト",
-        "Shapes": "形"
+        "Details": "細部"
       }
     },
     "zh": {
@@ -144,10 +120,8 @@
       "description": "Apple 的 Liquid Glass：歌曲封面铺满窗口，侧边栏、页面和悬浮的播放胶囊是覆盖其上的透明玻璃，随音乐着色，并带有明亮的光边。",
       "settings": {
         "tint": "玻璃色调",
-        "panel-radius": "玻璃圆角",
         "frost": "玻璃不透明度（0.2 至 0.9）",
         "hover-grow": "鼠标悬停时按钮和卡片浮起",
-        "gap": "面板周围的间距",
         "liquid": "液态玻璃：更通透，色彩更鲜艳"
       },
       "options": {
@@ -156,9 +130,7 @@
       },
       "groups": {
         "Colours": "颜色",
-        "Details": "细节",
-        "Layout": "布局",
-        "Shapes": "形状"
+        "Details": "细节"
       }
     },
     "it": {
@@ -166,10 +138,8 @@
       "description": "Il Liquid Glass di Apple: la copertina del brano riempie la finestra, e la barra laterale, le pagine e una capsula fluttuante per la riproduzione sono vetri chiari posati sopra, tinti dalla musica, con un bordo di luce.",
       "settings": {
         "tint": "Tinta del vetro",
-        "panel-radius": "Angoli dei vetri",
         "frost": "Opacità del vetro (da 0,2 a 0,9)",
         "hover-grow": "Pulsanti e schede che si sollevano al passaggio",
-        "gap": "Spazio attorno ai pannelli",
         "liquid": "Vetro liquido: più chiaro, colori più vivi"
       },
       "options": {
@@ -178,8 +148,7 @@
       },
       "groups": {
         "Colours": "Colori",
-        "Details": "Dettagli",
-        "Shapes": "Forme"
+        "Details": "Dettagli"
       }
     },
     "ko": {
@@ -187,10 +156,8 @@
       "description": "Apple의 Liquid Glass입니다. 곡의 커버가 창을 가득 채우고, 사이드바, 페이지, 재생용 떠 있는 캡슐이 그 위에 놓인 투명한 유리판이 되어 음악의 색으로 물들며 빛나는 테두리를 가집니다.",
       "settings": {
         "tint": "유리 색조",
-        "panel-radius": "유리판 모서리",
         "frost": "유리 불투명도(0.2~0.9)",
         "hover-grow": "포인터를 올리면 버튼과 카드가 떠오름",
-        "gap": "패널 사이 간격",
         "liquid": "리퀴드 글래스: 더 투명하고 색이 더 선명하게"
       },
       "options": {
@@ -199,13 +166,12 @@
       },
       "groups": {
         "Colours": "색상",
-        "Details": "세부 사항",
-        "Shapes": "모양"
+        "Details": "세부 사항"
       }
     }
   },
   "kitApi": "1.0",
-  "minAmpify": "1.3.0",
+  "minAmpify": "1.8.8",
   "colors": "colors.ini",
   "defaultScheme": "Dark",
   "playbar": "bottom",
@@ -230,15 +196,6 @@
       "group": "Colours"
     },
     {
-      "key": "panel-radius",
-      "label": "Pane corners",
-      "type": "number",
-      "min": 8,
-      "max": 36,
-      "default": 20,
-      "group": "Shapes"
-    },
-    {
       "key": "frost",
       "label": "Glass opacity (0.2 to 0.9)",
       "type": "number",
@@ -253,15 +210,6 @@
       "type": "toggle",
       "default": true,
       "group": "Details"
-    },
-    {
-      "key": "gap",
-      "label": "Space around the panes",
-      "type": "number",
-      "min": 0,
-      "max": 24,
-      "default": 12,
-      "group": "Shapes"
     },
     {
       "key": "liquid",

@@ -1,5 +1,5 @@
 // Animated cover: the album's animated cover, which Apple only shows on album pages, plays over the artwork of the
-// play bar, of Apple's full-screen player and of its mini player. The video comes from Apple's catalog, as the web
+// play bar, of Apple's full-screen player, of its mini player and of the Song panel. The video comes from Apple's catalog, as the web
 // player finds it; Ampify plays it muted and looping inside the artwork's own frame.
 
 const WEB_PLAYER = "https://music.apple.com";
@@ -18,6 +18,7 @@ const places = {
   playbar: Ampify.config.get("playbar") === true,
   fullscreen: Ampify.config.get("fullscreen") === true,
   mini: Ampify.config.get("mini") === true,
+  panel: Ampify.config.get("panel") === true,  // Ampify 1.8.8
 };
 
 // The song's album video, by catalog id of the song: the MP4 file's address, or "" when its album has none.
@@ -166,7 +167,7 @@ function followSong() {
   lookUp(catalogId || "");
 }
 
-if (places.playbar || places.fullscreen || places.mini) {
+if (Object.values(places).some(Boolean)) {
   followSong();
   Ampify.player.on("trackchange", followSong);
   Ampify.player.on("progress", followSong);
