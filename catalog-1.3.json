@@ -793,6 +793,27 @@
           "sha256": "f62706ce112f4ff26f62d3326e842e6997ed307bb8982ace77f066ec94506ee8",
           "permissions": [],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "cinema",
+          "name": "Cinema",
+          "version": "1.4.2",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "A dark room with one screen: deep black, the pages in a centred column with wide margins, and the playback bar as a floating capsule under it, tinted by the artwork of the song.",
+          "kitApi": "1.0",
+          "tags": [
+            "dark",
+            "layout",
+            "artwork",
+            "minimal",
+            "black"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cinema-1.4.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cinema-1.4.2.zip",
+          "sha256": "b57b57b8609f2a8118faf4122e91fb50abe8a863f5a91c783500897b7b2f9645",
+          "permissions": [],
+          "minAmpify": "1.3.0"
         }
       ]
     },
