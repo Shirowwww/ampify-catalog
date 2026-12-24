@@ -2,7 +2,7 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "cupertino",
   "name": "Cupertino",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "kind": "theme",
   "author": "Shirowwww",
   "description": "Apple Music as it looks on a Mac: a floating glass sidebar, the pages straight on the window, and the player as a capsule floating over the bottom of the pages. Light and dark.",
@@ -152,7 +152,7 @@
       "key": "capsule-width",
       "label": "Player width",
       "type": "number",
-      "min": 600,
+      "min": 880,
       "max": 1800,
       "default": 1000,
       "group": "Layout"

@@ -19,6 +19,7 @@
     --window-material: mica;
     --window-background: transparent;
     --panel-background: var(--spice-layer);
+    --artist-foot: $SolidBackgroundFillColorBaseBrush;
     --band-background: var(--spice-band);
     --panel-radius: 8px;
     --radius-box: 4px;
@@ -52,7 +53,7 @@
 
 @setting accent = Artwork {
     :root {
-        --accent: var(--art-2, $AccentFillColorDefaultBrush);
+        --accent: var(--art-accent, var(--art-2, $AccentFillColorDefaultBrush));
     }
 }
 

@@ -207,6 +207,12 @@
             background: own(1, dark, $mac-window);
         }
 
+        /* Apple paints an artist's page itself, under the picture, in half that light: the same, or the page lay as a
+           dark block in a lighter window. */
+        Grid:has(ArtistPageBackgroundView) > #SidebarTintPanel {
+            background: own(0.5, dark, #FF000000);
+        }
+
         .list-page > .page-background {
             opacity: 0;
         }
@@ -362,9 +368,10 @@ ContentControl#PaneHeaderContentBorder Button {
     corner-radius: 14;
 }
 
-/* Apple's lyrics and queue pane: a rounded card of the page band's colour, as the song panel's column. */
+/* Lyrics, Up Next and Ampify's song panel, which wears the same: the sidebar's glass, so they take an album's colour
+   with it. */
 .lyrics-panel {
-    background: $mac-band;
+    backdrop: var(--glass);
     border-color: $mac-rim;
     border-width: 1px;
 }

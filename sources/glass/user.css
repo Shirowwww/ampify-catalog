@@ -22,6 +22,7 @@
     --glass: acrylic(var(--art-3, #FF141822), var(--setting-frost));
     --pane-glass: var(--glass);
     --bar-glass: var(--glass);
+    --artist-foot: var(--art-3, #FF141822);
     --rim-width: 1px;
     /* The light scheme's panes: white frost, never so clear that the text sinks. */
     --light-frost: calc(var(--setting-frost) * 0.3 + 0.65);
@@ -81,6 +82,7 @@
         --glass: acrylic(#FF14161C, var(--setting-frost));
         --pane-glass: var(--glass);
         --bar-glass: var(--glass);
+        --artist-foot: #FF14161C;
     }
 }
 
@@ -355,7 +357,7 @@
 }
 
 .album-artist {
-    color: var(--art-2, $AccentFillColorDefaultBrush);
+    color: var(--art-accent, var(--art-2, $AccentFillColorDefaultBrush));
 }
 
 .card {

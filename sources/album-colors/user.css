@@ -234,8 +234,7 @@
         opacity: var(--setting-background-strength, 0.4);
     }
 
-    /* Apple's layers between the window and its pages, see-through as a theme's floating panels makes them. The
-       sidebar keeps its own background. */
+    /* Apple's layers between the window and its pages, see-through as a theme's floating panels makes them. */
     .navigation,
     .main-column,
     .page,
@@ -249,15 +248,23 @@
     }
 
     /* The pages are glass over it: the moving artwork shows behind the lists, blurred, and the text keeps its
-       contrast. A theme's own glass keeps its tint (--glass-light, then --glass, as Artwork and Glass name it). */
-    .content {
+       contrast. A theme's own glass keeps its tint (--glass-light, then --glass, as Artwork and Glass name it). The
+       sidebar and the lyrics are the same glass: in the theme's flat colour, they stood out of the picture. */
+    .content,
+    .sidebar,
+    .sidebar-column,
+    .lyrics-panel {
         backdrop: var(--glass-light, var(--glass, acrylic(#FF101014, 0.55)));
     }
 
-    /* A light scheme writes dark text: its glass is light, or the page was dark under dark text (Fluent, light). */
+    /* A light scheme writes dark text: its glass is light, or the page was dark under dark text (Fluent, light). Glass
+       names its light one apart (--light-pane). */
     @media (prefers-color-scheme: light) {
-        .content {
-            backdrop: var(--glass-light, var(--glass, acrylic(#FFF3F3F5, 0.6)));
+        .content,
+        .sidebar,
+        .sidebar-column,
+        .lyrics-panel {
+            backdrop: var(--light-pane, var(--glass-light, var(--glass, acrylic(#FFF3F3F5, 0.6))));
         }
     }
 
@@ -271,7 +278,7 @@
            (Paper light's artist line nearly vanished). */
         @media (prefers-color-scheme: light) {
             .playbar {
-                backdrop: var(--glass-light, var(--glass, acrylic(#FFF3F3F5, 0.6)));
+                backdrop: var(--light-pane, var(--glass-light, var(--glass, acrylic(#FFF3F3F5, 0.6))));
             }
         }
     }

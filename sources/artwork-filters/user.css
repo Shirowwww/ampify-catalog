@@ -1,7 +1,8 @@
-/* Artwork filters: the artwork of the song playing, in the playback bar, at the top of its album and in the full-screen
-   player, printed in two inks of the theme's accent, in black and white, in sepia, or more vivid. Under the pointer the
-   playback bar's artwork takes its own colours back. Every change fades on the compositor, so it stays smooth.
-   Only these few artworks: a filter draws its element again each frame it changes, too much for every card. */
+/* Artwork filters: the artwork of the song playing, in the playback bar, at the top of its album, in the Song panel and
+   in the full-screen player, printed in two inks of the theme's accent, in black and white, in sepia, or more vivid.
+   Under the pointer the playback bar's artwork takes its own colours back. Every change fades on the compositor, so it
+   stays smooth. Only these few artworks: a filter draws its element again each frame it changes, too much for every
+   card. */
 
 :root {
     --look: duotone(#FF14101E, var(--accent, #FFFA2D48));
@@ -27,6 +28,7 @@
 
 .lcd-artwork-image,
 .album-header .artwork,
+.panel-artwork,
 .fullscreen-artwork {
     filter: var(--look);
     transition: filter 400ms;

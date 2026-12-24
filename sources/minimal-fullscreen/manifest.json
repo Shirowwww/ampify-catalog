@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/manifest.schema.json",
   "id": "minimal-fullscreen",
   "name": "Minimal full screen",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "kind": "snippet",
   "author": "Shirowwww",
   "description": "Apple's full-screen player with less around the artwork: hide the title and artist, the times or the lyrics, and show the buttons only under the pointer, on top of any theme.",

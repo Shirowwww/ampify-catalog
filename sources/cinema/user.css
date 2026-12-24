@@ -7,7 +7,7 @@
 :root {
     --window-background: $SolidBackgroundFillColorBaseBrush;
     --panel-background: $ApplicationPageBackgroundThemeBrush;
-    --band-background: $CardBackgroundFillColorDefaultBrush;
+    --band-background: transparent;
     --panel-radius: 14px;
     --radius-box: 10px;
     --radius-small: 6px;
@@ -51,8 +51,14 @@
 }
 
 .content,
-.sidebar {
+.sidebar,
+.sidebar-column {
     background: transparent;
+}
+
+/* Lyrics, Up Next and Ampify's song panel, which wears the same: cards of the room, not black holes in its light. */
+.lyrics-panel {
+    background: $CardBackgroundFillColorDefaultBrush;
 }
 
 /* ---- The screen: the pages in a centred column ------------------------------------------------------------------ */
@@ -62,6 +68,32 @@
 .content-frame {
     max-width: var(--setting-column-width);
     horizontal-alignment: stretch;
+}
+
+/* An album's page keeps the column for its songs, not for its background: a colour laid under them (Album colours) goes
+   across the screen, where it was a box in the middle. */
+.content-frame:has(Grid#FixedListPageContent),
+.content-frame:has(ContentPresenter#PageBackground > Grid) {
+    max-width: 10000;
+}
+
+.list-page > ListView > Border > ScrollViewer ItemsPresenter {
+    max-width: var(--setting-column-width);
+    horizontal-alignment: stretch;
+}
+
+.list-page-shelves {
+    background: transparent !important;
+}
+
+/* An artist's page is a picture: it takes the whole screen and goes dark towards its edges. Kept in the column, it was a
+   hard-edged box in the middle of the black. The layout already darkens its foot. */
+.content-frame:has(ArtistPageBackgroundView) {
+    max-width: 10000;
+}
+
+.page-background:has(ArtistPageBackgroundView) + ListView > Border {
+    background: linear-gradient(90deg, #FF000000 0%, #00000000 14%, #00000000 86%, #FF000000 100%);
 }
 
 .page-title {
@@ -259,7 +291,7 @@
 
 /* The played part of the song in the artwork's vivid colour. */
 .scrubber {
-    color: var(--art-2, $AccentFillColorDefaultBrush);
+    color: var(--art-accent, var(--art-2, $AccentFillColorDefaultBrush));
     background: #33FFFFFF;
 }
 
@@ -268,7 +300,7 @@
 }
 
 .volume-slider {
-    color: var(--art-2, $AccentFillColorDefaultBrush);
+    color: var(--art-accent, var(--art-2, $AccentFillColorDefaultBrush));
     background: $ControlFillColorDefaultBrush;
 }
 
@@ -295,7 +327,7 @@
 /* ---- Pages ------------------------------------------------------------------------------------------------------ */
 
 .now-playing-indicator {
-    color: var(--art-2, $AccentFillColorDefaultBrush);
+    color: var(--art-accent, var(--art-2, $AccentFillColorDefaultBrush));
 }
 
 .album-artist {

@@ -7,8 +7,8 @@
    Before Ampify 1.3, bars() and the settings are unknown: the animated GIF shows at the right end instead. */
 
 :root {
-    --equalizer-colour: var(--art-2, #FFFA2D48);
-    --equalizer-fade: linear-gradient(to top, var(--art-2, #FFFA2D48) 0%, #00FFFFFF 55%);
+    --equalizer-colour: var(--art-accent, var(--art-2, #FFFA2D48));
+    --equalizer-fade: linear-gradient(to top, var(--art-accent, var(--art-2, #FFFA2D48)) 0%, #00FFFFFF 55%);
 }
 
 @setting colour = Accent {
@@ -97,14 +97,15 @@
     }
 }
 
-/* Along the whole playback bar, from one end to the other, faint, behind every button. */
+/* Along the whole playback bar, from one end to the other, faint, behind every button. More bars than on the display:
+   ten over this width stood far apart. */
 @setting position = "Whole playback bar" {
     .lcd::before {
         visibility: collapsed;
     }
 
     .playbar::before {
-        content: bars(var(--setting-bars, 10), var(--setting-shape, bars), var(--setting-height, 100)%, var(--setting-thickness, Thin));
+        content: bars(calc(min(var(--setting-bars, 10) + 14, 32)), var(--setting-shape, bars), var(--setting-height, 100)%, var(--setting-thickness, Thin));
         color: var(--equalizer-colour);
         horizontal-alignment: stretch;
         vertical-alignment: stretch;
@@ -123,7 +124,7 @@
     }
 
     .content-background::before {
-        content: bars(var(--setting-bars, 10), var(--setting-shape, bars), var(--setting-height, 100)%, var(--setting-thickness, Thin));
+        content: bars(calc(min(var(--setting-bars, 10) + 14, 32)), var(--setting-shape, bars), var(--setting-height, 100)%, var(--setting-thickness, Thin));
         color: var(--equalizer-colour);
         height: 180px;
         horizontal-alignment: stretch;

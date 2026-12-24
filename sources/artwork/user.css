@@ -25,6 +25,7 @@
     /* The pages' veil is a setting: a light artwork needs more of it for the lists to stay readable. */
     --glass: acrylic(var(--tint), 0.74);
     --glass-light: acrylic(var(--tint), var(--setting-veil));
+    --artist-foot: var(--tint);
     --panel-radius: 18;
     --gap: 10;
     /* The bar at the top: 64 high, a gap from the window's top, then a gap before the pages, as every floating panel
@@ -69,7 +70,8 @@
 }
 
 /* The pages: lighter glass, so the artwork shows through. */
-.content {
+.content,
+.lyrics-panel {
     backdrop: var(--glass-light);
 }
 

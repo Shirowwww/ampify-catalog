@@ -3,9 +3,13 @@
    has no such cards: what can go is the song's title and artist, the times, the lyrics column, and the buttons, which
    can come back only under the pointer. */
 
+/* The explicit mark and the format go with them: alone under the artwork, they were left hanging. */
 @setting title {
     .fullscreen-title,
-    .fullscreen-artist {
+    .fullscreen-artist,
+    .fullscreen-audio-badge,
+    FullScreenPlayerView Grid:has(> TickerTapeControl#TrackTitleTickerTape),
+    FullScreenPlayerView StackPanel:has(> TickerTapeControl#TrackTitleTickerTape) {
         visibility: collapsed;
     }
 }
