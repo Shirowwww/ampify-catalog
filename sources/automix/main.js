@@ -1305,6 +1305,16 @@ function keyOf(state) {
   return `${state.current.name}\n${state.next.name}\n${nextAtmos.atmos}`;
 }
 
+// A song that repeats is its own next song, so the key stays the same round after round: back near its start, it has
+// started over, and the next round is decided anew.
+const STARTED_OVER_S = 5;
+let lastTime = 0;
+function startedOver(state) {
+  const back = state.current.name === state.next.name && state.current.time < lastTime - STARTED_OVER_S;
+  lastTime = state.current.time;
+  return back;
+}
+
 function minutes(time) {
   const whole = Math.max(0, Math.round(time));
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
@@ -1384,12 +1394,6 @@ async function analyses(state, key) {
 }
 
 async function decide(state, key) {
-  // "Repeat one" queues the same song again: it starts over in full, as asked.
-  if (state.next.name === state.current.name) {
-    Ampify.log("No mix: the song repeats");
-    decision = { plan: null };
-    return;
-  }
   if (state.next.id === "0") {
     Ampify.log("No mix into the next song: it is not from Apple Music's catalog");
     decision = { plan: null };
@@ -1426,6 +1430,7 @@ function check() {
   askStereo();
   const state = Ampify.automix.state();
   if (!state.available || !state.current || !state.next || !state.playing) return;
+  if (startedOver(state)) decidedFor = "";
   if (learnAtmos(state.current)) decidedFor = "";  // what was decided for the next song may no longer hold
   if (ACTIVE.includes(state.mix.phase)) return;
   const key = keyOf(state);
