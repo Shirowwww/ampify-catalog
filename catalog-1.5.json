@@ -2483,6 +2483,63 @@
             "network:music.apple.com"
           ],
           "minAmpify": "1.5.8"
+        },
+        {
+          "id": "automix",
+          "name": "AutoMix (Beta)",
+          "version": "1.5.2",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Mixes each song into the next like a DJ: Apple's analysis of both songs picks the bar where the next one comes in, and Ampify keeps the two in step to the millisecond while their volumes cross.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "AutoMix (bêta)",
+              "description": "Enchaîne chaque morceau dans le suivant comme un DJ : l'analyse d'Apple choisit la mesure où le suivant entre, et Ampify garde les deux calés à la milliseconde pendant que leurs volumes se croisent."
+            },
+            "de": {
+              "name": "AutoMix (Beta)",
+              "description": "Mischt jeden Titel wie ein DJ in den nächsten: Apples Analyse beider Titel wählt den Takt, in dem der nächste einsetzt, und Ampify hält beide auf die Millisekunde im Takt, während sich ihre Lautstärken kreuzen."
+            },
+            "es": {
+              "name": "AutoMix (beta)",
+              "description": "Mezcla cada canción con la siguiente como un DJ: el análisis de Apple de ambas elige el compás en que entra la siguiente, y Ampify las mantiene a tempo al milisegundo mientras sus volúmenes se cruzan."
+            },
+            "pt": {
+              "name": "AutoMix (beta)",
+              "description": "Mistura cada música na seguinte como um DJ: a análise da Apple das duas escolhe o compasso em que a seguinte entra, e o Ampify mantém as duas no tempo ao milissegundo enquanto os volumes se cruzam."
+            },
+            "ru": {
+              "name": "AutoMix (бета)",
+              "description": "Сводит каждую песню со следующей, как диджей: анализ Apple обеих песен выбирает такт, в котором вступает следующая, а Ampify держит их в такт с точностью до миллисекунды, пока громкости перекрещиваются."
+            },
+            "ja": {
+              "name": "AutoMix（ベータ版）",
+              "description": "DJ のように曲を次の曲へつなぎます。Apple による両曲の解析が次の曲の入る小節を選び、Ampify が音量を交差させながら 2 曲をミリ秒単位で拍に合わせます。"
+            },
+            "zh": {
+              "name": "AutoMix（测试版）",
+              "description": "像 DJ 一样把每首歌混入下一首：Apple 对两首歌的分析选出下一首进入的小节，Ampify 在音量交叉时让两首歌精确到毫秒地对齐节拍。"
+            },
+            "it": {
+              "name": "AutoMix (beta)",
+              "description": "Mixa ogni brano nel successivo come un DJ: l'analisi di Apple dei due brani sceglie la battuta in cui entra il successivo, e Ampify li tiene a tempo al millisecondo mentre i volumi si incrociano."
+            },
+            "ko": {
+              "name": "AutoMix (베타)",
+              "description": "DJ처럼 각 곡을 다음 곡으로 이어 줍니다. Apple의 두 곡 분석이 다음 곡이 들어올 마디를 고르고, Ampify가 볼륨을 교차시키는 동안 두 곡을 밀리초 단위로 박자에 맞춥니다."
+            }
+          },
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/automix-1.5.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/automix-1.5.2.zip",
+          "sha256": "42068a4d473b69332cc492a1d250168df0b5503deef6153f59c9789ae300c234",
+          "permissions": [
+            "audio.mix",
+            "storage",
+            "network:amp-api.music.apple.com",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "1.5.8"
         }
       ]
     },
