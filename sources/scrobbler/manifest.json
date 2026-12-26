@@ -2,7 +2,7 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "scrobbler",
   "name": "Last.fm scrobbler",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "kind": "extension",
   "author": "Shirowwww",
   "description": "Sends the tracks you listen to to Last.fm (scrobbling). Turn it on, allow Ampify on the Last.fm page that opens, and you are done. Plays that could not be sent wait in storage.",
@@ -13,7 +13,7 @@
   "preview": "preview.jpg",
   "main": "main.js",
   "processes": ["engine"],
-  "permissions": ["player.read", "storage", "notifications", "network:ws.audioscrobbler.com", "network:www.last.fm"],
+  "permissions": ["player.read", "storage", "notifications", "network:ws.audioscrobbler.com", "network:www.last.fm", "network:itunes.apple.com"],
   "settings": [
     {"key": "connect", "label": "Use my Last.fm account", "type": "toggle", "default": true}
   ]

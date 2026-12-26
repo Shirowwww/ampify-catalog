@@ -4,10 +4,12 @@
 // Connecting: with "Use my Last.fm account" on (the default), the extension opens Last.fm's page in the browser
 // and, once you allow Ampify there, keeps the session in its storage. Turning the setting off signs out; turning it
 // on again opens the page again. A play that could not be sent (network down) waits in storage and is sent later.
+// A song by several artists goes to the first one, as Last.fm expects one artist per play.
 // Another Last.fm application can be used: ampify config extensions.scrobbler.apiKey <key> (and apiSecret).
 
 const API = "https://ws.audioscrobbler.com/2.0/";
 const AUTH_PAGE = "https://www.last.fm/api/auth/";
+const LOOKUP = "https://itunes.apple.com/lookup?id=";
 // Ampify's Last.fm application. Its secret only signs requests: Last.fm's desktop sign-in works this way.
 const AMPIFY_KEY = "3dcec5a7a5f89cc4b567ca855ce247fc";
 const AMPIFY_SECRET = "af71824024b619932e15d96ca43190e5";
@@ -201,6 +203,32 @@ function waitForSession(token) {
   }, POLL_MS);
 }
 
+// The store of the Windows region ("fr-FR" -> "fr").
+const storefront = () => (/[-_]([A-Za-z]{2})$/.exec(Ampify.locale || "") || ["", "us"])[1].toLowerCase();
+
+async function lookUp(id) {
+  const answer = await Ampify.http.get(LOOKUP + encodeURIComponent(id) + "&country=" + storefront());
+  return answer.status === 200 ? (parsed(answer).results || [])[0] || {} : {};
+}
+
+const mainArtists = new Map();  // catalog id: the first artist
+
+// The first artist of "A, B & C", asked from Apple: cutting the text would break "Earth, Wind & Fire".
+// The credit stays whole when Apple cannot tell.
+async function mainArtist(credit, catalogId) {
+  if (!catalogId || !/[,&\u3001]/.test(credit)) return credit;
+  if (mainArtists.has(catalogId)) return mainArtists.get(catalogId);
+  try {
+    const { artistId } = await lookUp(catalogId);
+    const name = artistId ? (await lookUp(artistId)).artistName : "";
+    if (!name || !credit.toLowerCase().startsWith(name.toLowerCase())) return credit;
+    mainArtists.set(catalogId, name);
+    return name;
+  } catch {
+    return credit;
+  }
+}
+
 let current = null;  // the current track: title, length, time played
 let sending = false;
 
@@ -217,6 +245,7 @@ function check(now) {
   const pending = Ampify.storage.get("pending", []);
   pending.push({
     artist: current.artist,
+    catalogId: current.catalogId,
     track: current.title,
     album: current.album,
     timestamp: Math.floor(current.startedAt / 1000),
@@ -242,7 +271,8 @@ function flush() {
   const pending = Ampify.storage.get("pending", []);
   if (pending.length === 0) return;
   sending = true;
-  call("track.scrobble", pending[0]).then(
+  const { catalogId, ...play } = pending[0];
+  mainArtist(play.artist, catalogId).then((artist) => call("track.scrobble", { ...play, artist })).then(
     (answer) => {
       sending = false;
       if (parsed(answer).error === BAD_SESSION) {
@@ -278,12 +308,19 @@ function onTrack(state) {
   listenTo(state, now);
 }
 
+async function announce(track) {
+  const artist = await mainArtist(track.artist, track.catalogId);
+  if (!current || current.id !== track.id) return;  // the song changed meanwhile
+  await call("track.updateNowPlaying", { artist, track: track.title, album: track.album });
+}
+
 function listenTo(state, now) {
   const track = state.track;
   current = {
     id: track.id,
     title: track.title,
     artist: track.artist,
+    catalogId: track.catalogId,
     album: track.album,
     durationMs: state.durationMs,
     positionMs: state.positionMs || 0,
@@ -292,7 +329,7 @@ function listenTo(state, now) {
     since: state.playing ? now : null,
     done: false,
   };
-  if (ready() && state.playing) call("track.updateNowPlaying", { artist: track.artist, track: track.title, album: track.album });
+  if (ready() && state.playing) announce(track).catch((error) => Ampify.log("Last.fm was not told the song: " + error));
 }
 
 function onState(state) {
