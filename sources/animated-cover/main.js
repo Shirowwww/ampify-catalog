@@ -20,6 +20,7 @@ const places = {
   mini: Ampify.config.get("mini") === true,
   panel: Ampify.config.get("panel") === true,  // Ampify 1.8.8
 };
+const always = Ampify.config.get("always") === true;  // with Windows' animation effects off too, Ampify 1.9.3
 
 // The song's album video, by catalog id of the song: the MP4 file's address, or "" when its album has none.
 const motions = new Map();
@@ -111,7 +112,7 @@ function show(catalogId, file) {
   const video = file || null;
   if (video === shown) return;
   shown = video;
-  Ampify.ui.animatedCover.set(video ? { video, ...places } : null);
+  Ampify.ui.animatedCover.set(video ? { video, ...places, always } : null);
 }
 
 // The catalog id of the song playing: the player's own (Ampify 1.6), else the queue's once it names the song. "" for a
