@@ -24,6 +24,12 @@ const FADED_DB = 8;               // a song fading out by itself is as good as g
                                   // a second of near silence, 24/11)...
 const QUIET_INTRO_S = 2;          // ...where a next song in full this long after its first sound brings its drop in
 const QUIET_BELOW_DB = 18;        // this far below the song's loudness: silence or a fade, not the music
+const MAX_CROSSFADE_S = 12;       // the setting's own bound: Ampify 1.9.3 hands over a longer one kept from an older AutoMix
+// In a crossfade the current song's singer is turned down (the kernel's "voice-out") when sung over this share of it or
+// more: over this part of it, down to this much of the voice.
+const VOICE_OUT_SUNG = 0.1;
+const VOICE_OUT_PART = 1 / 3;
+const VOICE_OUT_KEEP = 0.3;
 const FADE_SWEEP = 0.4;           // in a crossfade the next song comes in muffled (4 kHz), the current one leaves thin
                                   // (125 Hz)
 // What the planner of macOS 27 answers, read from its plans and its log for 715 pairs of songs and about
@@ -92,7 +98,19 @@ const LEFT_OUT_GENRES = new Set((
   "1282 1283 1288 1291 1293 1295 1296 1297 1298 1299 1300 100021 100022 100023 100029 100032 100082 100083 " +
   "100084 100103 50000061 50000063").split(" "));
 const TOKEN_MAX_AGE_MS = 5 * 24 * 3600 * 1000;
-const NO_MIX_GENRES = ["Classical", "Opera", "Spoken Word", "Audiobooks", "Comedy"];
+// Never mixed: classical music and opera, by their number in most stores, and speech and comedy, which Apple only names, in
+// the store's language (read from 36 stores, 27/12/2026; most use the English names).
+const CLASSICAL = "5";
+const NO_MIX_GENRES = new Set([
+  "Classical", "Opera", "Música clássica", "Классика",
+  "Spoken Word", "En paroles", "Hörspiele", "Parlato", "Recitación", "Texto hablado", "Tal", "Разговорный жанр",
+  "スポークンワード", "낭송", "诵读", "誦讀",
+  "Audiobooks", "Livres audio", "Hörbücher", "Audiolibri", "Audiolibros", "Audiolivros", "Audioboeken", "Ljudböcker",
+  "Аудиокниги", "オーディオブック", "오디오북", "有聲書",
+  "Comedy", "Standup Comedy", "Humour", "Comédie", "Comedia", "Monólogos cómicos", "Comédia", "Comédia stand-up", "Komedie",
+  "Solo-entertainers", "Komedi", "Ståuppkomedier", "Parodia musicale", "Monologhi comici e satirici", "Музыка из комедий",
+  "Эстрадная комедия", "コメディ", "スタンダップコメディ", "코미디", "스탠드 업 코미디", "喜剧", "喜劇作品", "喜劇音樂", "脫口秀",
+]);
 const ACTIVE = ["waiting", "preparing", "aligning", "ready", "taking over", "mixing", "recovering"];
 
 // ---- the plan: pure functions of Apple's analysis (tools/test_automix.mjs runs them)
@@ -157,6 +175,13 @@ function sungSpans(song) {
   if (!Array.isArray(spans)) return [];
   return spans.filter((span) => span.strength === "high" || span.strength === "very-high")
     .map((span) => [span.startInMilliseconds / 1000, span.endInMilliseconds / 1000]);
+}
+
+// How much of a stretch of the song is sung, from 0 to 1.
+function vocalShare(song, from, to) {
+  let sung = 0;
+  for (const [x, y] of sungSpans(song)) sung += Math.max(0, Math.min(to, y) - Math.max(from, x));
+  return sung / (to - from);
 }
 
 // Where the song's music is first in full: Apple's loudness curve within DROP_DB of the song's loudness there and,
@@ -656,6 +681,7 @@ function smartMix(a, b, options) {
   const ending = fallStart(a, partsA, curveA);
   if (!ending) return null;
   const { at, soundS } = ending;
+  if (a.duration - endRoom(options) - at > LONGEST_S) return null;
   const into = introStart(partsB, curveB, Math.max(SMART_LEAST_S, a.duration - at));
   const latest = a.duration - endRoom(options);
   if (!into || !(at > options.earliest) || !(into.bStart + latest - at < b.duration)) return null;
@@ -689,19 +715,24 @@ function ringMix(a, b, options) {
   return { kind: "ring", bars: 0, plan: { bStart, keys } };
 }
 
+// Whether two songs have an artist in common: a guest changes the name of one song of an album ("A", "A & B").
+function shareArtist(x, y) {
+  if (x === y) return true;
+  const names = (artist) => (artist ?? "").toLowerCase().split(/\s*(?:,|&|\bfeat\.|\bft\.)\s*/).filter(Boolean);
+  const others = names(y);
+  return names(x).some((name) => others.includes(name));
+}
+
 function sameAlbumInOrder(a, b) {
   const x = a.attributes ?? {};
   const y = b.attributes ?? {};
-  return Boolean(x.albumName) && x.albumName === y.albumName && x.artistName === y.artistName &&
+  return Boolean(x.albumName) && x.albumName === y.albumName && shareArtist(x.artistName, y.artistName) &&
     (y.discNumber ?? 1) === (x.discNumber ?? 1) && y.trackNumber === (x.trackNumber ?? -1) + 1;
 }
 
-function hasGenre(song, matches) {
-  return (song.attributes?.genreNames ?? []).some(matches);
-}
-
 function noMixGenre(song) {
-  return hasGenre(song, (genre) => NO_MIX_GENRES.includes(genre));
+  return (song.attributes?.genres ?? []).some(([id]) => id === CLASSICAL) ||
+    (song.attributes?.genreNames ?? []).some((genre) => NO_MIX_GENRES.has(genre));
 }
 
 // Seconds of the current song a mix must leave after it: the kernel's second player, ahead of what is heard, is paused
@@ -719,7 +750,7 @@ function crossfade(a, b, spanA, spanB, options) {
   const aEnd = Math.min(a.duration - endRoom(options), spanA.silent);
   const fade = aEnd - spanA.end;
   const wanted = fade > 0.5 ? fade + 1 : CROSSFADE_S;
-  const length = Math.min(options.maxSeconds, Math.max(MIN_CROSSFADE_S, wanted));
+  const length = Math.min(options.maxSeconds, MAX_CROSSFADE_S, Math.max(MIN_CROSSFADE_S, wanted));
   const aStart = aEnd - length;
   const bStart = fadeEntry(a, b, spanA, spanB, aStart, aEnd);
   if (!(aStart > options.earliest) || !(bStart + length < b.duration)) return null;
@@ -729,7 +760,10 @@ function crossfade(a, b, spanA, spanB, options) {
   const keys = fade > 0.5 && spanA.end - aStart >= 1
     ? [key(aStart, 1, 0, 0, 1), key(spanA.end, 1, OVER_FADE_GAIN, 0.5, 0), key(aEnd, 0, 1, 1, 0)]
     : [key(aStart, 1, 0, 0, 1), key(aEnd, 0, 1, 1, 0)];
-  return { kind: "crossfade", bars: 0, plan: { bStart, keys } };
+  // Sing's light filter turns the voice down on a stereo stream: a song in Dolby Atmos is left as it is.
+  const turned = options.can.has("voice-out") && !options.atmosA && vocalShare(a, aStart, aEnd) >= VOICE_OUT_SUNG;
+  const voiceOut = { from: aStart, to: aStart + length * VOICE_OUT_PART, keep: VOICE_OUT_KEEP };
+  return { kind: "crossfade", bars: 0, plan: { bStart, keys, ...(turned ? { voiceOut } : {}) } };
 }
 
 // Where a crossfade starts the next song: where it is first heard, or, for a quiet intro (24/11: seven seconds 17 dB
@@ -918,12 +952,13 @@ function keyOf(state) {
   return `${state.current.name}\n${state.next.name}\n${nextAtmos.atmos}`;
 }
 
-// A song that repeats is its own next song, so the key stays the same round after round: back near its start, it has
-// started over, and the next round is decided anew.
-const STARTED_OVER_S = 5;
+// A song taken back is decided anew: there may be room again for a mix it was too late for. So is the next round of one
+// that repeats, its own next song, whose key stays the same.
+const WENT_BACK_S = 5;
 let lastTime = 0;
-function startedOver(state) {
-  const back = state.current.name === state.next.name && state.current.time < lastTime - STARTED_OVER_S;
+function wentBack(state) {
+  if (!(state.current.time > 0)) return false;  // also what the kernel gives while Apple's player has no clock
+  const back = state.current.time < lastTime - WENT_BACK_S;
   lastTime = state.current.time;
   return back;
 }
@@ -1000,7 +1035,10 @@ async function decide(state, key) {
   const [infoA, infoB] = await analyses(state, key);
   if (key !== decidedFor) return;  // the queue moved on meanwhile
   const now = Ampify.automix.state();  // the time and lengths as they are after the wait
-  if (!now.current || !now.next || keyOf(now) !== key) return;
+  if (!now.current || !now.next || keyOf(now) !== key) {
+    decidedFor = "";  // the same two songs may be back at the next look
+    return;
+  }
   const song = (played, info) => ({ id: played.id || played.name, duration: played.duration, analysis: info?.analysis,
                                     structure: info?.structure, attributes: info?.attributes, atmos: played.atmos });
   const a = song(now.current, infoA);
@@ -1028,7 +1066,7 @@ function check() {
   askStereo();
   const state = Ampify.automix.state();
   if (!state.available || !state.current || !state.next || !state.playing) return;
-  if (startedOver(state)) decidedFor = "";
+  if (wentBack(state)) decidedFor = "";
   if (learnAtmos(state.current)) decidedFor = "";  // what was decided for the next song may no longer hold
   if (ACTIVE.includes(state.mix.phase)) return;
   const key = keyOf(state);
