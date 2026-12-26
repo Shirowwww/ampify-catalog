@@ -1034,6 +1034,70 @@
             "network:mvod.itunes.apple.com"
           ],
           "minAmpify": "1.6.2"
+        },
+        {
+          "id": "animated-cover",
+          "name": "Animated cover",
+          "version": "1.2.0",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "The album's animated cover, which Apple only shows on album pages, plays over the artwork of the play bar, of the full-screen player, of the mini player and of the Song panel. Each place can be turned off.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Pochette animée",
+              "description": "La pochette animée de l'album, qu'Apple ne montre que sur les pages d'album, se joue sur la pochette de la barre de lecture, du lecteur plein écran, du mini-lecteur et du panneau du morceau. Chaque endroit peut être désactivé."
+            },
+            "de": {
+              "name": "Animiertes Cover",
+              "description": "Das animierte Albumcover, das Apple nur auf Albumseiten zeigt, läuft auf dem Cover der Wiedergabeleiste, des Vollbild-Players, des Miniplayers und des Titelpanels. Jeder Ort lässt sich abschalten."
+            },
+            "es": {
+              "name": "Portada animada",
+              "description": "La portada animada del álbum, que Apple solo muestra en las páginas de álbum, se reproduce sobre la carátula de la barra de reproducción, del reproductor a pantalla completa, del minirreproductor y del panel de la canción. Cada lugar se puede desactivar."
+            },
+            "pt": {
+              "name": "Capa animada",
+              "description": "A capa animada do álbum, que a Apple só mostra nas páginas de álbum, toca sobre a capa da barra de reprodução, do reprodutor em tela cheia, do minirreprodutor e do painel da música. Cada lugar pode ser desativado."
+            },
+            "ru": {
+              "name": "Анимированная обложка",
+              "description": "Анимированная обложка альбома, которую Apple показывает только на страницах альбомов, играет на обложке в панели воспроизведения, в полноэкранном плеере, в мини-плеере и в панели песни. Каждое место можно отключить."
+            },
+            "ja": {
+              "name": "アニメーションカバー",
+              "description": "Apple がアルバムページでしか見せないアルバムのアニメーションアートワークを、再生バー、フルスクリーンプレーヤー、ミニプレーヤー、曲のパネルのアートワークで再生します。場所ごとにオフにできます。"
+            },
+            "zh": {
+              "name": "动态封面",
+              "description": "Apple 只在专辑页面显示的专辑动态封面，会在播放栏、全屏播放器、迷你播放器和歌曲面板的封面上播放。每个位置都可以单独关闭。"
+            },
+            "it": {
+              "name": "Copertina animata",
+              "description": "La copertina animata dell'album, che Apple mostra solo nelle pagine degli album, scorre sulla copertina della barra di riproduzione, del player a schermo intero, del mini player e del pannello del brano. Ogni posto si può disattivare."
+            },
+            "ko": {
+              "name": "움직이는 커버",
+              "description": "Apple이 앨범 페이지에서만 보여 주는 앨범의 움직이는 아트워크를 재생 바, 전체 화면 플레이어, 미니 플레이어, 곡 패널의 커버에서 재생합니다. 위치마다 끌 수 있습니다."
+            }
+          },
+          "tags": [
+            "artwork",
+            "animation"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/animated-cover-1.2.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/animated-cover-1.2.0.zip",
+          "sha256": "482171244b82e9d6f4bb96ba9b6807d7cedd5603112dc1b5a42d1f9e65f7e101",
+          "permissions": [
+            "player.read",
+            "storage",
+            "ui.playbar",
+            "ui.fullscreen",
+            "network:music.apple.com",
+            "network:amp-api.music.apple.com",
+            "network:mvod.itunes.apple.com"
+          ],
+          "minAmpify": "1.6.2"
         }
       ]
     },
@@ -2703,6 +2767,63 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/automix-1.5.2.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/automix-1.5.2.zip",
           "sha256": "42068a4d473b69332cc492a1d250168df0b5503deef6153f59c9789ae300c234",
+          "permissions": [
+            "audio.mix",
+            "storage",
+            "network:amp-api.music.apple.com",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "1.5.8"
+        },
+        {
+          "id": "automix",
+          "name": "AutoMix",
+          "version": "1.6.0",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Mixes each song into the next like a DJ: Apple's analysis of both songs picks the bar where the next one comes in, and Ampify keeps the two in step to the millisecond while their volumes cross.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "AutoMix",
+              "description": "Enchaîne chaque morceau dans le suivant comme un DJ : l'analyse d'Apple choisit la mesure où le suivant entre, et Ampify garde les deux calés à la milliseconde pendant que leurs volumes se croisent."
+            },
+            "de": {
+              "name": "AutoMix",
+              "description": "Mischt jeden Titel wie ein DJ in den nächsten: Apples Analyse beider Titel wählt den Takt, in dem der nächste einsetzt, und Ampify hält beide auf die Millisekunde im Takt, während sich ihre Lautstärken kreuzen."
+            },
+            "es": {
+              "name": "AutoMix",
+              "description": "Mezcla cada canción con la siguiente como un DJ: el análisis de Apple de ambas elige el compás en que entra la siguiente, y Ampify las mantiene a tempo al milisegundo mientras sus volúmenes se cruzan."
+            },
+            "pt": {
+              "name": "AutoMix",
+              "description": "Mistura cada música na seguinte como um DJ: a análise da Apple das duas escolhe o compasso em que a seguinte entra, e o Ampify mantém as duas no tempo ao milissegundo enquanto os volumes se cruzam."
+            },
+            "ru": {
+              "name": "AutoMix",
+              "description": "Сводит каждую песню со следующей, как диджей: анализ Apple обеих песен выбирает такт, в котором вступает следующая, а Ampify держит их в такт с точностью до миллисекунды, пока громкости перекрещиваются."
+            },
+            "ja": {
+              "name": "AutoMix",
+              "description": "DJ のように曲を次の曲へつなぎます。Apple による両曲の解析が次の曲の入る小節を選び、Ampify が音量を交差させながら 2 曲をミリ秒単位で拍に合わせます。"
+            },
+            "zh": {
+              "name": "AutoMix",
+              "description": "像 DJ 一样把每首歌混入下一首：Apple 对两首歌的分析选出下一首进入的小节，Ampify 在音量交叉时让两首歌精确到毫秒地对齐节拍。"
+            },
+            "it": {
+              "name": "AutoMix",
+              "description": "Mixa ogni brano nel successivo come un DJ: l'analisi di Apple dei due brani sceglie la battuta in cui entra il successivo, e Ampify li tiene a tempo al millisecondo mentre i volumi si incrociano."
+            },
+            "ko": {
+              "name": "AutoMix",
+              "description": "DJ처럼 각 곡을 다음 곡으로 이어 줍니다. Apple의 두 곡 분석이 다음 곡이 들어올 마디를 고르고, Ampify가 볼륨을 교차시키는 동안 두 곡을 밀리초 단위로 박자에 맞춥니다."
+            }
+          },
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/automix-1.6.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/automix-1.6.0.zip",
+          "sha256": "9f2d35fd97f397bdda54ec4edf31b1437fcbead38bf9e6f4cdb87d972e243c78",
           "permissions": [
             "audio.mix",
             "storage",
