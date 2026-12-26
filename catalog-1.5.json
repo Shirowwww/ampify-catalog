@@ -9397,6 +9397,69 @@
             "network:www.last.fm"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "scrobbler",
+          "name": "Last.fm scrobbler",
+          "version": "1.0.4",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Sends the tracks you listen to to Last.fm (scrobbling). Turn it on, allow Ampify on the Last.fm page that opens, and you are done. Plays that could not be sent wait in storage.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Scrobbler Last.fm",
+              "description": "Envoie à Last.fm les morceaux que vous écoutez (scrobbling). Activez-le, autorisez Ampify sur la page Last.fm qui s'ouvre, et c'est tout. Les écoutes qui n'ont pas pu partir attendent dans le stockage."
+            },
+            "de": {
+              "name": "Last.fm-Scrobbler",
+              "description": "Sendet die Titel, die Sie hören, an Last.fm (Scrobbeln). Einschalten, Ampify auf der geöffneten Last.fm-Seite erlauben, fertig. Wiedergaben, die nicht gesendet werden konnten, warten im Speicher."
+            },
+            "es": {
+              "name": "Scrobbler de Last.fm",
+              "description": "Envía a Last.fm las canciones que escuchas (scrobbling). Actívala, permite Ampify en la página de Last.fm que se abre y listo. Las reproducciones que no se pudieron enviar esperan guardadas."
+            },
+            "pt": {
+              "name": "Scrobbler do Last.fm",
+              "description": "Envia ao Last.fm as músicas que você ouve (scrobbling). Ative, autorize o Ampify na página do Last.fm que se abre e pronto. As reproduções que não puderam ser enviadas ficam guardadas."
+            },
+            "ru": {
+              "name": "Скробблер Last.fm",
+              "description": "Отправляет в Last.fm треки, которые вы слушаете (скробблинг). Включите расширение, разрешите Ampify на открывшейся странице Last.fm, и всё. Прослушивания, которые не удалось отправить, ждут в хранилище."
+            },
+            "ja": {
+              "name": "Last.fm スクロブラー",
+              "description": "聴いた曲を Last.fm に送信します（スクロブル）。オンにして、開いた Last.fm のページで Ampify を許可すれば完了です。送信できなかった再生履歴は保存され、あとで送られます。"
+            },
+            "zh": {
+              "name": "Last.fm 播放记录同步",
+              "description": "把你听的歌曲发送到 Last.fm（Scrobble）。打开它，在弹出的 Last.fm 页面中允许 Ampify 即可。未能发送的播放记录会先保存起来。"
+            },
+            "it": {
+              "name": "Scrobbler Last.fm",
+              "description": "Invia a Last.fm i brani che ascolti (scrobbling). Attivalo, autorizza Ampify sulla pagina di Last.fm che si apre, e hai finito. Gli ascolti che non è stato possibile inviare restano in attesa nell'archivio."
+            },
+            "ko": {
+              "name": "Last.fm 스크로블러",
+              "description": "듣고 있는 곡을 Last.fm에 보냅니다(스크로블링). 켠 다음 열리는 Last.fm 페이지에서 Ampify를 허용하면 끝입니다. 보내지 못한 재생 기록은 저장소에서 기다립니다."
+            }
+          },
+          "tags": [
+            "lastfm",
+            "scrobble"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.4.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.4.zip",
+          "sha256": "1709268ea746ba90cb026c9c2c69257afe1487ef73d95a3eea034ef98c5922cb",
+          "permissions": [
+            "player.read",
+            "storage",
+            "notifications",
+            "network:ws.audioscrobbler.com",
+            "network:www.last.fm",
+            "network:itunes.apple.com"
+          ],
+          "minAmpify": "1.3.0"
         }
       ]
     },
