@@ -4,7 +4,8 @@
 // Connecting: with "Use my Last.fm account" on (the default), the extension opens Last.fm's page in the browser
 // and, once you allow Ampify there, keeps the session in its storage. Turning the setting off signs out; turning it
 // on again opens the page again. A play that could not be sent (network down) waits in storage and is sent later.
-// A song by several artists goes to the first one, as Last.fm expects one artist per play.
+// A song by several artists goes to the first one, as Last.fm expects one artist per play. The " - Single" and " - EP"
+// Apple adds to an album's name stay out.
 // Another Last.fm application can be used: ampify config extensions.scrobbler.apiKey <key> (and apiSecret).
 
 const API = "https://ws.audioscrobbler.com/2.0/";
@@ -279,7 +280,7 @@ function flush() {
   if (pending.length === 0) return;
   sending = true;
   const { catalogId, ...play } = pending[0];  // an empty id, left by version 1.0.4
-  mainArtist(play.artist, play.track).then((artist) => call("track.scrobble", { ...play, artist })).then(
+  mainArtist(play.artist, play.track).then((artist) => call("track.scrobble", { ...play, artist, album: albumName(play.album) })).then(
     (answer) => {
       sending = false;
       if (parsed(answer).error === BAD_SESSION) {
@@ -315,10 +316,13 @@ function onTrack(state) {
   listenTo(state, now);
 }
 
+// Last.fm would list "Legends Never Die - Single" as another album than "Legends Never Die".
+const albumName = (album) => String(album || "").replace(/\s+-\s+(Single|EP)$/i, "");
+
 async function announce(track) {
   const artist = await mainArtist(track.artist, track.title);
   if (!current || current.id !== track.id) return;  // the song changed meanwhile
-  await call("track.updateNowPlaying", { artist, track: track.title, album: track.album });
+  await call("track.updateNowPlaying", { artist, track: track.title, album: albumName(track.album) });
 }
 
 function listenTo(state, now) {

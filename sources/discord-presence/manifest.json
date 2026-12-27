@@ -2,7 +2,7 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "discord-presence",
   "name": "Discord presence",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "kind": "extension",
   "author": "Shirowwww",
   "description": "Your Discord status shows what you listen to: cover, artist, album, progress bar, links and buttons. Turn it on with Discord open. Covers and links come from Apple Music's catalog; a cover it lacks (your own files) goes to a free host that deletes it after a few months, which can be turned off.",
@@ -257,7 +257,7 @@
   "preview": "preview.jpg",
   "main": "main.js",
   "processes": ["engine"],
-  "permissions": ["player.read", "storage", "ipc.discord", "network:music.apple.com", "network:amp-api.music.apple.com", "network:mvod.itunes.apple.com", "network:itunes.apple.com", "network:api.deezer.com", "network:envs.sh", "network:x0.at", "network:litterbox.catbox.moe"],
+  "permissions": ["player.read", "storage", "ipc.discord", "network:music.apple.com", "network:amp-api.music.apple.com", "network:mvod.itunes.apple.com", "network:itunes.apple.com", "network:api.deezer.com", "network:envs.sh", "network:pomf.lain.la", "network:pomf2.lain.la", "network:x0.at", "network:litterbox.catbox.moe"],
   "settings": [
     {"key": "status-line", "label": "Name shown in the member list", "type": "choice", "options": ["Artist", "Title", "App name"], "default": "Artist"},
     {"key": "show-cover", "label": "Show the song's cover", "type": "toggle", "default": true},

@@ -51,10 +51,20 @@ const HOSTS = [
     checked: true,
   },
   {
+    url: "https://pomf.lain.la/upload.php",
+    fields: (file) => ({ "files[]": file }),
+    link: (text) => JSON.parse(text).files[0].url,
+    domain: "pomf2.lain.la",
+    keepsMs: 60 * DAY_MS,
+    checked: true,
+    animatedOnly: true,  // never deletes a file: for Apple's own artwork, not for the covers of your files
+  },
+  {
     url: "https://x0.at/",
     fields: (file) => ({ file, id_length: "16" }),
     link: (text) => text.trim(),
     domain: "x0.at",
+    maxBytes: 1024 * 1024,
     keepsMs: 60 * DAY_MS,
     checked: true,
   },
@@ -129,7 +139,9 @@ const options = {
 // --- Where a track's cover and links come from ---------------------------------------------------------------------
 
 // "lookups" held, before 1.0, a day of "not found" for every explicit song: dropped, they are asked again.
-const LOOKUPS_KEY = "lookups.1";
+// "lookups.1" held covers of another edition of the album: dropped, they are looked up again.
+const LOOKUPS_KEY = "lookups.2";
+Ampify.storage.remove("lookups.1");
 Ampify.storage.remove("lookups");
 const lookups = new Map(Object.entries(Ampify.storage.get(LOOKUPS_KEY, {})));
 const asking = new Set();
@@ -157,10 +169,13 @@ function sameName(a, b) {
   return x !== "" && y !== "" && (x === y || x.startsWith(y + " ") || y.startsWith(x + " "));
 }
 
-// The result that is this track: same title and artist; the exact title first (not a remix), then the same album.
+// The result that is this track: same title and artist; the exact title first (not a remix), then the exact album, then
+// one whose name goes on ("Listen Again" for "Listen"): another edition often has another cover.
 function bestMatch(results, track) {
   const songs = results.filter((r) => sameName(r.trackName, track.title) && sameName(r.artistName, track.artist));
-  const score = (r) => (plain(r.trackName) === plain(track.title) ? 2 : 0) + (sameName(r.collectionName, track.album) ? 1 : 0);
+  const album = plain(track.album);
+  const score = (r) => (plain(r.trackName) === plain(track.title) ? 4 : 0) +
+    (album && plain(r.collectionName) === album ? 2 : 0) + (sameName(r.collectionName, track.album) ? 1 : 0);
   return songs.sort((a, b) => score(b) - score(a))[0] || null;
 }
 
@@ -403,13 +418,17 @@ function check(url, forget) {
     });
 }
 
-// Sends the file to HOSTS[index], or to the next host when that one fails.
+const bytesOf = (file) => file.base64.length * 3 / 4;
+const takes = (host, file) => (!host.animatedOnly || file.type === "image/gif") && bytesOf(file) <= (host.maxBytes || Infinity);
+
+// Sends the file to HOSTS[index], or to the next host when that one fails or would not take it.
 function sendTo(index, file) {
   const host = HOSTS[index];
   if (!host) {
     Ampify.log("cover: no host took the cover");
     return Promise.resolve(undefined);
   }
+  if (!takes(host, file)) return sendTo(index + 1, file);
   return Ampify.http.postForm(host.url, host.fields(file)).then((answer) => {
     let url = "";
     try {
@@ -418,7 +437,8 @@ function sendTo(index, file) {
       url = "";
     }
     if (!onDomain(url, host.domain)) {
-      Ampify.log("cover: " + host.domain + " did not take the cover (" + answer.status + ")");
+      const reason = answer.status || answer.text || "no answer";  // without a status, the text says what failed
+      Ampify.log("cover: " + host.domain + " did not take the cover (" + reason + ")");
       return sendTo(index + 1, file);
     }
     return answers(url).then((ok) => {
