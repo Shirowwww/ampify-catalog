@@ -9,7 +9,7 @@
 
 const API = "https://ws.audioscrobbler.com/2.0/";
 const AUTH_PAGE = "https://www.last.fm/api/auth/";
-const LOOKUP = "https://itunes.apple.com/lookup?id=";
+const CATALOG = "https://itunes.apple.com/";
 // Ampify's Last.fm application. Its secret only signs requests: Last.fm's desktop sign-in works this way.
 const AMPIFY_KEY = "3dcec5a7a5f89cc4b567ca855ce247fc";
 const AMPIFY_SECRET = "af71824024b619932e15d96ca43190e5";
@@ -206,23 +206,30 @@ function waitForSession(token) {
 // The store of the Windows region ("fr-FR" -> "fr").
 const storefront = () => (/[-_]([A-Za-z]{2})$/.exec(Ampify.locale || "") || ["", "us"])[1].toLowerCase();
 
-async function lookUp(id) {
-  const answer = await Ampify.http.get(LOOKUP + encodeURIComponent(id) + "&country=" + storefront());
-  return answer.status === 200 ? (parsed(answer).results || [])[0] || {} : {};
+async function askApple(query) {
+  const answer = await Ampify.http.get(CATALOG + query + "&country=" + storefront());
+  return answer.status === 200 ? parsed(answer).results || [] : [];
 }
 
-const mainArtists = new Map();  // catalog id: the first artist
+const plain = (text) => String(text || "").trim().toLowerCase();
+const mainArtists = new Map();  // credit: its first artist
 
-// The first artist of "A, B & C", asked from Apple: cutting the text would break "Earth, Wind & Fire".
-// The credit stays whole when Apple cannot tell.
-async function mainArtist(credit, catalogId) {
-  if (!catalogId || !/[,&\u3001]/.test(credit)) return credit;
-  if (mainArtists.has(catalogId)) return mainArtists.get(catalogId);
+// The first artist of "A, B & C", asked from Apple: cutting the text would break "Earth, Wind & Fire". The song is
+// searched, as a track has no catalog id in this process. The credit stays whole when Apple cannot tell.
+async function mainArtist(credit, title) {
+  if (!/[,&\u3001]/.test(credit)) return credit;
+  if (mainArtists.has(credit)) return mainArtists.get(credit);
   try {
-    const { artistId } = await lookUp(catalogId);
-    const name = artistId ? (await lookUp(artistId)).artistName : "";
-    if (!name || !credit.toLowerCase().startsWith(name.toLowerCase())) return credit;
-    mainArtists.set(catalogId, name);
+    const songs = await askApple("search?entity=song&limit=50&term=" + encodeURIComponent(credit + " " + title));
+    const { artistId } = songs.find((song) => plain(song.artistName) === plain(credit)) || {};
+    if (!artistId) return credit;
+    // The artist, then its songs: in Japan only the songs have the artist's name as Apple Music shows it.
+    const [name] = (await askApple("lookup?entity=song&limit=50&id=" + encodeURIComponent(artistId)))
+      .filter((entry) => entry.artistId === artistId && entry.artistName && plain(credit).startsWith(plain(entry.artistName)))
+      .map((entry) => entry.artistName)
+      .sort((a, b) => a.length - b.length);
+    if (!name) return credit;
+    mainArtists.set(credit, name);
     return name;
   } catch {
     return credit;
@@ -245,7 +252,6 @@ function check(now) {
   const pending = Ampify.storage.get("pending", []);
   pending.push({
     artist: current.artist,
-    catalogId: current.catalogId,
     track: current.title,
     album: current.album,
     timestamp: Math.floor(current.startedAt / 1000),
@@ -271,8 +277,8 @@ function flush() {
   const pending = Ampify.storage.get("pending", []);
   if (pending.length === 0) return;
   sending = true;
-  const { catalogId, ...play } = pending[0];
-  mainArtist(play.artist, catalogId).then((artist) => call("track.scrobble", { ...play, artist })).then(
+  const { catalogId, ...play } = pending[0];  // an empty id, left by version 1.0.4
+  mainArtist(play.artist, play.track).then((artist) => call("track.scrobble", { ...play, artist })).then(
     (answer) => {
       sending = false;
       if (parsed(answer).error === BAD_SESSION) {
@@ -309,7 +315,7 @@ function onTrack(state) {
 }
 
 async function announce(track) {
-  const artist = await mainArtist(track.artist, track.catalogId);
+  const artist = await mainArtist(track.artist, track.title);
   if (!current || current.id !== track.id) return;  // the song changed meanwhile
   await call("track.updateNowPlaying", { artist, track: track.title, album: track.album });
 }
@@ -320,7 +326,6 @@ function listenTo(state, now) {
     id: track.id,
     title: track.title,
     artist: track.artist,
-    catalogId: track.catalogId,
     album: track.album,
     durationMs: state.durationMs,
     positionMs: state.positionMs || 0,
