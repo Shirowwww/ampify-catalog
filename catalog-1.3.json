@@ -1323,6 +1323,38 @@
             "network:litterbox.catbox.moe"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "discord-presence",
+          "name": "Discord presence",
+          "version": "1.2.2",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Your Discord status shows what you listen to: cover, artist, album, progress bar, links and buttons. Turn it on with Discord open. Covers and links come from Apple Music's catalog; a cover it lacks (your own files) goes to a free host that deletes it after a few months, which can be turned off.",
+          "kitApi": "1.0",
+          "tags": [
+            "discord",
+            "status"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/discord-presence-1.2.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/discord-presence-1.2.2.zip",
+          "sha256": "b378523971f1c3c374aa36cf3fe9d0370245cc4ff594f04adf830207ae004bf7",
+          "permissions": [
+            "player.read",
+            "storage",
+            "ipc.discord",
+            "network:music.apple.com",
+            "network:amp-api.music.apple.com",
+            "network:mvod.itunes.apple.com",
+            "network:itunes.apple.com",
+            "network:api.deezer.com",
+            "network:envs.sh",
+            "network:pomf.lain.la",
+            "network:pomf2.lain.la",
+            "network:x0.at",
+            "network:litterbox.catbox.moe"
+          ],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -2685,6 +2717,31 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.6.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.6.zip",
           "sha256": "5935f222fc08a1fc01d730cebda25b9271e10c5bd681d9252a73188ca25f90da",
+          "permissions": [
+            "player.read",
+            "storage",
+            "notifications",
+            "network:ws.audioscrobbler.com",
+            "network:www.last.fm",
+            "network:itunes.apple.com"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "scrobbler",
+          "name": "Last.fm scrobbler",
+          "version": "1.0.7",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Sends the tracks you listen to to Last.fm (scrobbling). Turn it on, allow Ampify on the Last.fm page that opens, and you are done. Plays that could not be sent wait in storage.",
+          "kitApi": "1.0",
+          "tags": [
+            "lastfm",
+            "scrobble"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.7.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.7.zip",
+          "sha256": "1b98402f33614e030185b72ea63d2f273ecd14e2784b372b737c35ed61f8ff32",
           "permissions": [
             "player.read",
             "storage",
