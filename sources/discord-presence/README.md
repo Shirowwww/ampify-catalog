@@ -9,7 +9,7 @@ cover, title and artist.
 
 - **Name shown in the member list**: what follows "Listening to": the artist, the title, or the application's name.
 - **Show the song's cover**: the cover from Apple's catalog, or from Deezer's for the explicit songs that Apple's
-  public search leaves out; without it, the Apple Music logo.
+  public search leaves out; without it, Ampify's logo.
 - **Animated covers, for the few albums that have one** (off at first): an album with a motion artwork in Apple Music
   shows it moving in Discord, as Music Presence does. Discord shows no video, so Ampify makes the video a GIF on your
   PC (200 pixels, 15 frames a second, lighter for a busy video; about a second of work) and puts it on the same free
@@ -19,6 +19,8 @@ cover, title and artist.
 - **Put your own files' covers online**: a song neither catalog has (a file of your own) has its cover sent to a free
   host that deletes it later (envs.sh, 70 days; Ampify sends it again after 60).
 - **Show the album when the cover is hovered**: the album's name as the cover's tooltip, and as a third line.
+- **Small Apple Music logo on the cover's corner** (off at first): it covers a bit of the picture. The pause badge takes
+  its place while paused.
 - **Show the time elapsed**: Discord's progress bar.
 - **Title, artist and cover open Apple Music**: each one links to its page on music.apple.com (a song found on Deezer
   only: Apple Music's search for it).

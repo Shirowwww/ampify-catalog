@@ -22,6 +22,9 @@
 const DEFAULT_CLIENT_ID = "1566762712413904957";
 const LOGO_IMAGE = "ampify";
 const PAUSED_IMAGE = "paused";
+// Apple Music's icon, from its page in the App Store: "ampify" above is Ampify's own.
+const APPLE_MUSIC_IMAGE = "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ef/cf/1e/" +
+  "efcf1ef2-c20a-0363-c9eb-4f1de6bad7ec/musicValkyrie-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.jpg";
 const SEARCH = "https://itunes.apple.com/search";
 const DEEZER_SEARCH = "https://api.deezer.com/search";
 // A light page of Apple Music's web player (about 340 KB), which names its script; the script holds the token.
@@ -111,6 +114,7 @@ const options = {
   showAlbum: setting("show-album", true),
   showProgress: setting("show-progress", true),
   showCover: setting("show-cover", true),
+  showLogo: setting("show-logo", false),
   // An Ampify older than 1.0 cannot make GIFs: the setting does nothing there.
   animatedCovers: setting("animated-covers", false) && typeof Ampify.http.gifFromVideo === "function",
   shareCovers: setting("share-covers", true),
@@ -608,6 +612,11 @@ function activityFor(state) {
   } else if (!state.playing) {
     activity.smallImage = PAUSED_IMAGE;
     activity.smallText = t("paused");
+  }
+  // On a cover only. The pause badge takes the same corner.
+  if (options.showLogo && !activity.smallImage && activity.largeImage !== LOGO_IMAGE) {
+    activity.smallImage = APPLE_MUSIC_IMAGE;
+    activity.smallText = "Apple Music";
   }
   return activity;
 }
