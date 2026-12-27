@@ -13,8 +13,8 @@
 // (read again every few weeks), since Apple's public iTunes Search API leaves out explicit songs. Without that token,
 // the iTunes search; a song Apple's search misses is looked up on Deezer's public API: its cover, and a song.link
 // page for the other platforms. A track none knows (a file of your own) has its cover read from Windows and, if
-// "Share covers the catalog does not know" is on, sent to a free host that deletes it later (x0.at, about 100 days for
-// a cover; else uguu.se, 3 hours; else litterbox.catbox.moe, 3 days): Discord only shows an image that is on the web.
+// "Share covers the catalog does not know" is on, sent to a free host that deletes it later (envs.sh, 70 days; else
+// x0.at, about 100 days for a cover; else litterbox.catbox.moe, 3 days): Discord only shows an image that is on the web.
 // With "Animated covers" on, an album's motion artwork (a video on Apple's host) is made a GIF on the PC
 // (Ampify.http.gifFromVideo) and goes to the same hosts, once per album.
 
@@ -35,10 +35,18 @@ const RETRY_MS = 10 * 60 * 1000;  // after a failed search or upload
 const TOKEN_KEPT_MS = 7 * DAY_MS;  // the web player's token lasts a few months: read again weekly, or when refused
 const MAX_LINK = 512;  // bytes of a button link, for Discord
 // Free hosts for a cover, tried in turn. keepsMs: a little less than the host keeps it, so it is sent again in time.
-// domain: the link must be on it or on one of its subdomains (uguu.se moved its files from h.uguu.se to d.uguu.se).
-// litterbox came first until its firewall refused every request (11/2026): x0.at keeps a small file 100 days.
+// domain: the link must be on it or on one of its subdomains (litterbox.catbox.moe gives links on litter.catbox.moe).
+// envs.sh comes first: it takes 10 MB, where x0.at refuses most animated covers (over 1 MB, seen 12/2026).
 // checked: its links are asked for before Discord gets them (the manifest declares the host they are on).
 const HOSTS = [
+  {
+    url: "https://envs.sh/",
+    fields: (file) => ({ file, secret: "", expires: "1680" }),  // a link nobody can guess, for 70 days (in hours)
+    link: (text) => text.trim(),
+    domain: "envs.sh",
+    keepsMs: 60 * DAY_MS,
+    checked: true,
+  },
   {
     url: "https://x0.at/",
     fields: (file) => ({ file, id_length: "16" }),
@@ -46,13 +54,6 @@ const HOSTS = [
     domain: "x0.at",
     keepsMs: 60 * DAY_MS,
     checked: true,
-  },
-  {
-    url: "https://uguu.se/upload",
-    fields: (file) => ({ "files[]": file }),
-    link: (text) => JSON.parse(text).files[0].url,
-    domain: "uguu.se",
-    keepsMs: 2.5 * HOUR_MS,
   },
   {
     url: "https://litterbox.catbox.moe/resources/internals/api.php",
@@ -357,12 +358,19 @@ const checking = new Set();
 const isChecked = (url) => HOSTS.some((host) => host.checked && onDomain(url, host.domain));
 const usable = (url) => (!isChecked(url) || answered.has(url) ? url : "");
 
+// Whether a GIF's link answers. Read by the script, a GIF over 2 MB takes all its memory: the GIF maker downloads it
+// outside, refuses it as it is no video, and says so when the link did not answer.
+function gifAnswers(url) {
+  return Ampify.http.gifFromVideo(url).then(() => true, (error) => !/answered \d|network/.test(String(error)));
+}
+
 function answers(url) {
   if (!isChecked(url)) return Promise.resolve(true);
-  return Ampify.http.get(url).then((answer) => {
-    if (answer.status === 200) answered.set(url, Date.now());
+  const asked = url.endsWith(".gif") ? gifAnswers(url) : Ampify.http.get(url).then((answer) => answer.status === 200);
+  return asked.then((ok) => {
+    if (ok) answered.set(url, Date.now());
     else answered.delete(url);
-    return answer.status === 200;
+    return ok;
   });
 }
 
@@ -376,7 +384,10 @@ function check(url, forget) {
       Ampify.log("cover: a link no longer answers, the cover is sent again");
       forget();
     })
-    .catch((error) => Ampify.log("cover: a link could not be checked, " + error))
+    .catch((error) => {  // not asked at all (too many requests at once): trusted meanwhile, asked again later
+      Ampify.log("cover: a link could not be checked, " + error);
+      answered.set(url, Date.now() - CHECK_MS + RETRY_MS);
+    })
     .finally(() => {
       checking.delete(url);
       show(Ampify.player.state());
@@ -577,7 +588,7 @@ function activityFor(state) {
     largeImage: (options.showCover &&
       (usable(https((animation(found) || {}).cover)) || https(track.artwork) ||
         (found && usable(https(found.cover))))) || LOGO_IMAGE,
-    largeText: options.showAlbum && track.album ? track.album : "Apple Music",
+    largeText: (options.showAlbum && track.album) || undefined,  // Discord also writes it as a third line
     buttons: buttonsFor(track, found),
   };
   if (options.clickable && found && found.songId) {

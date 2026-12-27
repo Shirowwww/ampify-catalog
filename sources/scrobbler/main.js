@@ -214,20 +214,21 @@ async function askApple(query) {
 const plain = (text) => String(text || "").trim().toLowerCase();
 const mainArtists = new Map();  // credit: its first artist
 
-// The first artist of "A, B & C", asked from Apple: cutting the text would break "Earth, Wind & Fire". The song is
-// searched, as a track has no catalog id in this process. The credit stays whole when Apple cannot tell.
+// The first artist of "A, B & C" or "A X B", asked from Apple: cutting the text would break "Earth, Wind & Fire". Any
+// name of more than one word is asked, as Apple joins artists in many ways. The song is searched, as a track has no
+// catalog id in this process. The credit stays whole when Apple cannot tell.
 async function mainArtist(credit, title) {
-  if (!/[,&\u3001]/.test(credit)) return credit;
+  if (/^[\p{L}\p{N}]*$/u.test(credit)) return credit;
   if (mainArtists.has(credit)) return mainArtists.get(credit);
   try {
     const songs = await askApple("search?entity=song&limit=50&term=" + encodeURIComponent(credit + " " + title));
     const { artistId } = songs.find((song) => plain(song.artistName) === plain(credit)) || {};
     if (!artistId) return credit;
     // The artist, then its songs: in Japan only the songs have the artist's name as Apple Music shows it.
-    const [name] = (await askApple("lookup?entity=song&limit=50&id=" + encodeURIComponent(artistId)))
+    const entries = (await askApple("lookup?entity=song&limit=50&id=" + encodeURIComponent(artistId)))
       .filter((entry) => entry.artistId === artistId && entry.artistName && plain(credit).startsWith(plain(entry.artistName)))
-      .map((entry) => entry.artistName)
-      .sort((a, b) => a.length - b.length);
+      .sort((a, b) => a.artistName.length - b.artistName.length);
+    const { artistName: name } = entries.find((entry) => entry.wrapperType === "artist") || entries[0] || {};
     if (!name) return credit;
     mainArtists.set(credit, name);
     return name;
