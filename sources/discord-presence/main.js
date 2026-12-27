@@ -362,16 +362,21 @@ const checking = new Set();
 const isChecked = (url) => HOSTS.some((host) => host.checked && onDomain(url, host.domain));
 const usable = (url) => (!isChecked(url) || answered.has(url) ? url : "");
 
-// Whether a GIF's link answers. Read by the script, a GIF over 2 MB takes all its memory: the GIF maker downloads it
-// outside, refuses it as it is no video, and says so when the link did not answer.
-function gifAnswers(url) {
-  return Ampify.http.gifFromVideo(url).then(() => true, (error) => !/answered \d|network/.test(String(error)));
+// Whether a cover's link answers. Read by the script, an image over 2 MB takes all its memory: the GIF maker downloads
+// it outside, refuses it as it is no video, and says so when the link did not answer.
+function linkAnswers(url) {
+  if (typeof Ampify.http.gifFromVideo !== "function") {
+    return Ampify.http.get(url).then((answer) => answer.status === 200);
+  }
+  return Ampify.http.gifFromVideo(url).then(() => true, (error) => {
+    if (!String(error).includes("http.gifFromVideo:")) throw error;  // refused before it was asked for
+    return !/answered \d|network/.test(String(error));
+  });
 }
 
 function answers(url) {
   if (!isChecked(url)) return Promise.resolve(true);
-  const asked = url.endsWith(".gif") ? gifAnswers(url) : Ampify.http.get(url).then((answer) => answer.status === 200);
-  return asked.then((ok) => {
+  return linkAnswers(url).then((ok) => {
     if (ok) answered.set(url, Date.now());
     else answered.delete(url);
     return ok;
