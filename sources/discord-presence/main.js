@@ -16,7 +16,7 @@
 // "Share covers the catalog does not know" is on, sent to a free host that deletes it later (envs.sh, 70 days; else
 // x0.at, about 100 days for a cover; else litterbox.catbox.moe, 3 days): Discord only shows an image that is on the web.
 // With "Animated covers" on, an album's motion artwork (a video on Apple's host) is made a GIF on the PC
-// (Ampify.http.gifFromVideo) and goes to the same hosts, once per album.
+// (Ampify.http.gifFromVideo) and goes to the same hosts, once per album, or to pomf.lain.la, which keeps it for good.
 
 // The Discord application: its id is public, Discord only uses it to name the status and find its images.
 const DEFAULT_CLIENT_ID = "1566762712413904957";
@@ -57,7 +57,7 @@ const HOSTS = [
     domain: "pomf2.lain.la",
     keepsMs: 60 * DAY_MS,
     checked: true,
-    animatedOnly: true,  // never deletes a file: for Apple's own artwork, not for the covers of your files
+    keepsForGood: true,  // for Apple's own artwork, never for the covers of your files
   },
   {
     url: "https://x0.at/",
@@ -360,7 +360,8 @@ function upload(track) {
       const now = Ampify.player.state().track;
       if (!now || now.id !== track.id) return undefined;  // the cover read may already be the next track's
       const extension = cover.type === "image/png" ? "png" : "jpg";
-      return sendTo(0, { filename: "cover." + extension, type: cover.type, base64: cover.base64 });
+      const file = { filename: "cover." + extension, type: cover.type, base64: cover.base64 };
+      return sendTo(HOSTS.filter((host) => !host.keepsForGood), file);
     });
 }
 
@@ -419,16 +420,14 @@ function check(url, forget) {
 }
 
 const bytesOf = (file) => file.base64.length * 3 / 4;
-const takes = (host, file) => (!host.animatedOnly || file.type === "image/gif") && bytesOf(file) <= (host.maxBytes || Infinity);
 
-// Sends the file to HOSTS[index], or to the next host when that one fails or would not take it.
-function sendTo(index, file) {
-  const host = HOSTS[index];
+// Sends the file to the first of the hosts, or to the next one when that one fails or would not take it.
+function sendTo([host, ...others], file) {
   if (!host) {
     Ampify.log("cover: no host took the cover");
     return Promise.resolve(undefined);
   }
-  if (!takes(host, file)) return sendTo(index + 1, file);
+  if (bytesOf(file) > (host.maxBytes || Infinity)) return sendTo(others, file);
   return Ampify.http.postForm(host.url, host.fields(file)).then((answer) => {
     let url = "";
     try {
@@ -439,12 +438,12 @@ function sendTo(index, file) {
     if (!onDomain(url, host.domain)) {
       const reason = answer.status || answer.text || "no answer";  // without a status, the text says what failed
       Ampify.log("cover: " + host.domain + " did not take the cover (" + reason + ")");
-      return sendTo(index + 1, file);
+      return sendTo(others, file);
     }
     return answers(url).then((ok) => {
       if (ok) return { cover: url, keptUntil: Date.now() + host.keepsMs };
       Ampify.log("cover: " + host.domain + " took the cover but does not show it");
-      return sendTo(index + 1, file);
+      return sendTo(others, file);
     });
   });
 }
@@ -548,7 +547,7 @@ function animate(motion) {
         return null;
       }
       return gifOf(video)
-        .then((gif) => sendTo(0, { filename: "cover.gif", type: gif.type, base64: gif.base64 }));
+        .then((gif) => sendTo(HOSTS, { filename: "cover.gif", type: gif.type, base64: gif.base64 }));
     })
     .catch((error) => {
       Ampify.log("cover: no animated cover, " + error);
