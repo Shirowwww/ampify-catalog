@@ -1098,6 +1098,70 @@
             "network:mvod.itunes.apple.com"
           ],
           "minAmpify": "1.6.2"
+        },
+        {
+          "id": "animated-cover",
+          "name": "Animated cover",
+          "version": "1.2.1",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "The album's animated cover, which Apple only shows on album pages, plays over the artwork of the play bar, of the full-screen player, of the mini player and of the Song panel. Each place can be turned off.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Pochette animée",
+              "description": "La pochette animée de l'album, qu'Apple ne montre que sur les pages d'album, se joue sur la pochette de la barre de lecture, du lecteur plein écran, du mini-lecteur et du panneau du morceau. Chaque endroit peut être désactivé."
+            },
+            "de": {
+              "name": "Animiertes Cover",
+              "description": "Das animierte Albumcover, das Apple nur auf Albumseiten zeigt, läuft auf dem Cover der Wiedergabeleiste, des Vollbild-Players, des Miniplayers und des Titelpanels. Jeder Ort lässt sich abschalten."
+            },
+            "es": {
+              "name": "Portada animada",
+              "description": "La portada animada del álbum, que Apple solo muestra en las páginas de álbum, se reproduce sobre la carátula de la barra de reproducción, del reproductor a pantalla completa, del minirreproductor y del panel de la canción. Cada lugar se puede desactivar."
+            },
+            "pt": {
+              "name": "Capa animada",
+              "description": "A capa animada do álbum, que a Apple só mostra nas páginas de álbum, toca sobre a capa da barra de reprodução, do reprodutor em tela cheia, do minirreprodutor e do painel da música. Cada lugar pode ser desativado."
+            },
+            "ru": {
+              "name": "Анимированная обложка",
+              "description": "Анимированная обложка альбома, которую Apple показывает только на страницах альбомов, играет на обложке в панели воспроизведения, в полноэкранном плеере, в мини-плеере и в панели песни. Каждое место можно отключить."
+            },
+            "ja": {
+              "name": "アニメーションカバー",
+              "description": "Apple がアルバムページでしか見せないアルバムのアニメーションアートワークを、再生バー、フルスクリーンプレーヤー、ミニプレーヤー、曲のパネルのアートワークで再生します。場所ごとにオフにできます。"
+            },
+            "zh": {
+              "name": "动态封面",
+              "description": "Apple 只在专辑页面显示的专辑动态封面，会在播放栏、全屏播放器、迷你播放器和歌曲面板的封面上播放。每个位置都可以单独关闭。"
+            },
+            "it": {
+              "name": "Copertina animata",
+              "description": "La copertina animata dell'album, che Apple mostra solo nelle pagine degli album, scorre sulla copertina della barra di riproduzione, del player a schermo intero, del mini player e del pannello del brano. Ogni posto si può disattivare."
+            },
+            "ko": {
+              "name": "움직이는 커버",
+              "description": "Apple이 앨범 페이지에서만 보여 주는 앨범의 움직이는 아트워크를 재생 바, 전체 화면 플레이어, 미니 플레이어, 곡 패널의 커버에서 재생합니다. 위치마다 끌 수 있습니다."
+            }
+          },
+          "tags": [
+            "artwork",
+            "animation"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/animated-cover-1.2.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/animated-cover-1.2.1.zip",
+          "sha256": "3b1024ad3c0129e2236f4cfc9dc73350f109b174d16fd89eced26e3882634333",
+          "permissions": [
+            "player.read",
+            "storage",
+            "ui.playbar",
+            "ui.fullscreen",
+            "network:music.apple.com",
+            "network:amp-api.music.apple.com",
+            "network:mvod.itunes.apple.com"
+          ],
+          "minAmpify": "1.6.2"
         }
       ]
     },
@@ -2945,6 +3009,63 @@
             "network:music.apple.com"
           ],
           "minAmpify": "1.9.3"
+        },
+        {
+          "id": "automix",
+          "name": "AutoMix",
+          "version": "1.6.3",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Mixes each song into the next like a DJ: Apple's analysis of both songs picks the bar where the next one comes in, and Ampify keeps the two in step to the millisecond while their volumes cross.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "AutoMix",
+              "description": "Enchaîne chaque morceau dans le suivant comme un DJ : l'analyse d'Apple choisit la mesure où le suivant entre, et Ampify garde les deux calés à la milliseconde pendant que leurs volumes se croisent."
+            },
+            "de": {
+              "name": "AutoMix",
+              "description": "Mischt jeden Titel wie ein DJ in den nächsten: Apples Analyse beider Titel wählt den Takt, in dem der nächste einsetzt, und Ampify hält beide auf die Millisekunde im Takt, während sich ihre Lautstärken kreuzen."
+            },
+            "es": {
+              "name": "AutoMix",
+              "description": "Mezcla cada canción con la siguiente como un DJ: el análisis de Apple de ambas elige el compás en que entra la siguiente, y Ampify las mantiene a tempo al milisegundo mientras sus volúmenes se cruzan."
+            },
+            "pt": {
+              "name": "AutoMix",
+              "description": "Mistura cada música na seguinte como um DJ: a análise da Apple das duas escolhe o compasso em que a seguinte entra, e o Ampify mantém as duas no tempo ao milissegundo enquanto os volumes se cruzam."
+            },
+            "ru": {
+              "name": "AutoMix",
+              "description": "Сводит каждую песню со следующей, как диджей: анализ Apple обеих песен выбирает такт, в котором вступает следующая, а Ampify держит их в такт с точностью до миллисекунды, пока громкости перекрещиваются."
+            },
+            "ja": {
+              "name": "AutoMix",
+              "description": "DJ のように曲を次の曲へつなぎます。Apple による両曲の解析が次の曲の入る小節を選び、Ampify が音量を交差させながら 2 曲をミリ秒単位で拍に合わせます。"
+            },
+            "zh": {
+              "name": "AutoMix",
+              "description": "像 DJ 一样把每首歌混入下一首：Apple 对两首歌的分析选出下一首进入的小节，Ampify 在音量交叉时让两首歌精确到毫秒地对齐节拍。"
+            },
+            "it": {
+              "name": "AutoMix",
+              "description": "Mixa ogni brano nel successivo come un DJ: l'analisi di Apple dei due brani sceglie la battuta in cui entra il successivo, e Ampify li tiene a tempo al millisecondo mentre i volumi si incrociano."
+            },
+            "ko": {
+              "name": "AutoMix",
+              "description": "DJ처럼 각 곡을 다음 곡으로 이어 줍니다. Apple의 두 곡 분석이 다음 곡이 들어올 마디를 고르고, Ampify가 볼륨을 교차시키는 동안 두 곡을 밀리초 단위로 박자에 맞춥니다."
+            }
+          },
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/automix-1.6.3.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/automix-1.6.3.zip",
+          "sha256": "581857388d80bdc85a3bea8ff56aa218d936254b400fe5ef4f5324b7baaba697",
+          "permissions": [
+            "audio.mix",
+            "storage",
+            "network:amp-api.music.apple.com",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "1.9.3"
         }
       ]
     },
@@ -3120,6 +3241,70 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/bookmarks-1.0.2.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/bookmarks-1.0.2.zip",
           "sha256": "8ae2ef56b99482bc357c997831f4bc630960928909ec516e9a95dfa2f6b67896",
+          "permissions": [
+            "player.read",
+            "player.control",
+            "storage",
+            "ui.menu",
+            "ui.playbar",
+            "ui.popup",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "bookmarks",
+          "name": "Bookmarks",
+          "version": "1.0.3",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Save songs, albums, artists and playlists from the context menu, or the exact moment of the song playing from the playback bar, like Spicetify's bookmark.js. Come back to them from the main menu.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Signets",
+              "description": "Gardez des morceaux, albums, artistes et playlists depuis le menu contextuel, ou l'instant exact du morceau en cours depuis la barre de lecture, comme bookmark.js sur Spicetify. Retrouvez-les depuis le menu principal."
+            },
+            "de": {
+              "name": "Lesezeichen",
+              "description": "Titel, Alben, Künstler und Playlists über das Kontextmenü merken oder per Wiedergabeleiste die genaue Stelle des laufenden Titels, wie bookmark.js in Spicetify. Im Hauptmenü wieder aufrufen."
+            },
+            "es": {
+              "name": "Marcadores",
+              "description": "Guarda canciones, álbumes, artistas y listas desde el menú contextual, o el momento exacto de la canción que suena desde la barra de reproducción, como bookmark.js en Spicetify. Vuelve a ellos desde el menú principal."
+            },
+            "pt": {
+              "name": "Marcadores",
+              "description": "Guarde músicas, álbuns, artistas e playlists pelo menu de contexto, ou o momento exato da música que toca pela barra de reprodução, como o bookmark.js no Spicetify. Volte a eles pelo menu principal."
+            },
+            "ru": {
+              "name": "Закладки",
+              "description": "Сохраняйте треки, альбомы, исполнителей и плейлисты из контекстного меню, а точный момент играющего трека — с панели воспроизведения, как bookmark.js в Spicetify. Возвращайтесь к ним из главного меню."
+            },
+            "ja": {
+              "name": "ブックマーク",
+              "description": "Spicetify の bookmark.js のように、曲・アルバム・アーティスト・プレイリストをコンテキストメニューから、再生中の曲の正確な位置を再生バーから保存できます。メインメニューからいつでも開けます。"
+            },
+            "zh": {
+              "name": "书签",
+              "description": "像 Spicetify 的 bookmark.js 一样，可从右键菜单收藏歌曲、专辑、艺术家和播放列表，也可从播放栏记下当前歌曲的确切时刻。之后在主菜单中回到它们。"
+            },
+            "it": {
+              "name": "Segnalibri",
+              "description": "Salva brani, album, artisti e playlist dal menu contestuale, o l'istante esatto del brano in riproduzione dalla barra di riproduzione, come bookmark.js di Spicetify. Ritrovali dal menu principale."
+            },
+            "ko": {
+              "name": "북마크",
+              "description": "Spicetify의 bookmark.js처럼 컨텍스트 메뉴에서 곡, 앨범, 아티스트, 플레이리스트를 저장하거나, 재생 바에서 재생 중인 곡의 정확한 시점을 저장합니다. 저장한 항목은 메인 메뉴에서 다시 열 수 있습니다."
+            }
+          },
+          "tags": [
+            "bookmark",
+            "library"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/bookmarks-1.0.3.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/bookmarks-1.0.3.zip",
+          "sha256": "116e9196d1aabe62c67c17bcf23d3eec7ee3aed73ead6d1ec29565e0e6765ec3",
           "permissions": [
             "player.read",
             "player.control",
@@ -3717,7 +3902,71 @@
         "ui.keyboard",
         "ui.menu"
       ],
-      "minAmpify": "1.3.0"
+      "minAmpify": "1.3.0",
+      "newer": [
+        {
+          "id": "copy-link",
+          "name": "Copy link",
+          "version": "1.0.2",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Copies the Apple Music link of a song, an album or a playlist from its menu, and what plays now with Ctrl+Alt+C.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Copier le lien",
+              "description": "Copie le lien Apple Music d'un morceau, d'un album ou d'une playlist depuis son menu, et ce qui joue avec Ctrl+Alt+C."
+            },
+            "de": {
+              "name": "Link kopieren",
+              "description": "Kopiert den Apple-Music-Link eines Titels, Albums oder einer Playlist aus ihrem Menü, und das gerade Laufende mit Strg+Alt+C."
+            },
+            "es": {
+              "name": "Copiar enlace",
+              "description": "Copia el enlace de Apple Music de una canción, un álbum o una playlist desde su menú, y lo que suena con Ctrl+Alt+C."
+            },
+            "pt": {
+              "name": "Copiar link",
+              "description": "Copia o link do Apple Music de uma faixa, um álbum ou uma playlist pelo menu, e o que está tocando com Ctrl+Alt+C."
+            },
+            "ru": {
+              "name": "Копировать ссылку",
+              "description": "Копирует ссылку Apple Music на трек, альбом или плейлист из его меню, а текущий трек — по Ctrl+Alt+C."
+            },
+            "ja": {
+              "name": "リンクをコピー",
+              "description": "曲、アルバム、プレイリストの Apple Music リンクをメニューからコピーし、再生中の曲を Ctrl+Alt+C でコピーします。"
+            },
+            "zh": {
+              "name": "复制链接",
+              "description": "从菜单复制歌曲、专辑或播放列表的 Apple Music 链接，按 Ctrl+Alt+C 复制正在播放的内容。"
+            },
+            "it": {
+              "name": "Copia link",
+              "description": "Copia il link Apple Music di un brano, di un album o di una playlist dal suo menu, e di ciò che è in riproduzione con Ctrl+Alt+C."
+            },
+            "ko": {
+              "name": "링크 복사",
+              "description": "곡, 앨범, 플레이리스트의 Apple Music 링크를 메뉴에서 복사하고, 지금 재생 중인 항목은 Ctrl+Alt+C로 복사합니다."
+            }
+          },
+          "tags": [
+            "clipboard",
+            "menu",
+            "keyboard"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/copy-link-1.0.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/copy-link-1.0.2.zip",
+          "sha256": "550c01b6480316b57f909d10576e15cacb237bf8c96472e5fd38234bafa860b1",
+          "permissions": [
+            "clipboard.write",
+            "player.read",
+            "ui.keyboard",
+            "ui.menu"
+          ],
+          "minAmpify": "1.3.0"
+        }
+      ]
     },
     {
       "id": "cosy",
@@ -5292,6 +5541,76 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/discord-presence-1.2.3.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/discord-presence-1.2.3.zip",
           "sha256": "ae7c29ea623c19b238c4da29ae91ea91ffea06f49c811496fb5b04cc205ba42f",
+          "permissions": [
+            "player.read",
+            "storage",
+            "ipc.discord",
+            "network:music.apple.com",
+            "network:amp-api.music.apple.com",
+            "network:mvod.itunes.apple.com",
+            "network:itunes.apple.com",
+            "network:api.deezer.com",
+            "network:envs.sh",
+            "network:pomf.lain.la",
+            "network:pomf2.lain.la",
+            "network:x0.at",
+            "network:litterbox.catbox.moe"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "discord-presence",
+          "name": "Discord presence",
+          "version": "1.2.4",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Your Discord status shows what you listen to: cover, artist, album, progress bar, links and buttons. Turn it on with Discord open. Covers and links come from Apple Music's catalog; a cover it lacks (your own files) goes to a free host that deletes it after a few months, which can be turned off.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Présence Discord",
+              "description": "Votre statut Discord montre ce que vous écoutez : pochette, artiste, album, progression, liens et boutons. Activez-le avec Discord ouvert. Pochettes et liens viennent du catalogue d'Apple Music ; celle de vos fichiers passe par un hébergeur gratuit qui l'efface après quelques mois (désactivable)."
+            },
+            "de": {
+              "name": "Discord-Status",
+              "description": "Ihr Discord-Status zeigt, was Sie hören: Cover, Künstler, Album, Fortschrittsbalken, Links und Schaltflächen. Bei geöffnetem Discord einschalten. Cover und Links kommen aus dem Apple-Music-Katalog; das Cover eigener Dateien geht an einen Gratis-Host, der es nach einigen Monaten löscht (abschaltbar)."
+            },
+            "es": {
+              "name": "Presencia en Discord",
+              "description": "Tu estado de Discord muestra lo que escuchas: carátula, artista, álbum, progreso, enlaces y botones. Actívala con Discord abierto. Carátulas y enlaces vienen del catálogo de Apple Music; la de tus archivos pasa por un alojamiento gratuito que la borra al cabo de unos meses (desactivable)."
+            },
+            "pt": {
+              "name": "Presença no Discord",
+              "description": "Seu status do Discord mostra o que você ouve: capa, artista, álbum, barra de progresso, links e botões. Ative com o Discord aberto. Capas e links vêm do catálogo do Apple Music; a dos seus arquivos vai para um serviço gratuito que a apaga após alguns meses; dá para desativar."
+            },
+            "ru": {
+              "name": "Присутствие в Discord",
+              "description": "Ваш статус в Discord показывает, что вы слушаете: обложку, исполнителя, альбом, прогресс, ссылки и кнопки. Включайте при открытом Discord. Обложки и ссылки берутся из каталога Apple Music; обложка ваших файлов уходит на бесплатный хостинг, который удаляет её через несколько месяцев (отключаемо)."
+            },
+            "ja": {
+              "name": "Discord プレゼンス",
+              "description": "Discord のステータスに、聴いている曲のアートワーク、アーティスト、アルバム、進行状況、リンク、ボタンを表示します。Discord を開いた状態でオンにします。アートワークとリンクは Apple Music のカタログから。ないもの(自分のファイル)は 数か月後に削除される無料ホストに送られます(オフにできます)。"
+            },
+            "zh": {
+              "name": "Discord 状态",
+              "description": "在 Discord 状态中显示你正在听的内容:封面、艺人、专辑、进度条、链接和按钮。请在 Discord 打开时启用。封面和链接来自 Apple Music 目录;目录中没有的封面(你自己的文件)会上传到几个月后删除的免费图床,可关闭。"
+            },
+            "it": {
+              "name": "Presenza Discord",
+              "description": "Il tuo stato Discord mostra cosa ascolti: copertina, artista, album, barra di avanzamento, link e pulsanti. Attivala con Discord aperto. Copertine e link arrivano dal catalogo di Apple Music; quella dei tuoi file passa da un host gratuito che la elimina dopo qualche mese (disattivabile)."
+            },
+            "ko": {
+              "name": "Discord 프레즌스",
+              "description": "Discord 상태에 지금 듣는 곡이 표시됩니다. 커버, 아티스트, 앨범, 진행 막대, 링크, 버튼이 나옵니다. Discord를 연 상태에서 켜세요. 커버와 링크는 Apple Music 카탈로그에서 가져오며, 없는 커버(내 파일)는 몇 달 뒤 삭제하는 무료 호스트를 거칩니다(끌 수 있습니다)."
+            }
+          },
+          "tags": [
+            "discord",
+            "status"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/discord-presence-1.2.4.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/discord-presence-1.2.4.zip",
+          "sha256": "fa2f964dab9c97f492a6ad6721a1b8e0cbd65a2b3a28ebed7e479898ba3a807e",
           "permissions": [
             "player.read",
             "storage",
@@ -7545,6 +7864,65 @@
             "ui.keyboard"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "keyboard-skip",
+          "name": "Skip tracks from the keyboard",
+          "version": "1.0.2",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Global shortcuts: Ctrl+Alt+Right for the next track, Ctrl+Alt+Left for the previous one.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Changer de morceau au clavier",
+              "description": "Raccourcis globaux : Ctrl+Alt+Droite pour le morceau suivant, Ctrl+Alt+Gauche pour le précédent."
+            },
+            "de": {
+              "name": "Titel per Tastatur wechseln",
+              "description": "Globale Tastenkürzel: Strg+Alt+Rechts für den nächsten Titel, Strg+Alt+Links für den vorherigen."
+            },
+            "es": {
+              "name": "Cambiar de canción con el teclado",
+              "description": "Atajos globales: Ctrl+Alt+Derecha para la canción siguiente, Ctrl+Alt+Izquierda para la anterior."
+            },
+            "pt": {
+              "name": "Trocar de faixa pelo teclado",
+              "description": "Atalhos globais: Ctrl+Alt+Direita para a próxima faixa, Ctrl+Alt+Esquerda para a anterior."
+            },
+            "ru": {
+              "name": "Переключение треков с клавиатуры",
+              "description": "Глобальные сочетания клавиш: Ctrl+Alt+Вправо — следующий трек, Ctrl+Alt+Влево — предыдущий."
+            },
+            "ja": {
+              "name": "キーボードで曲をスキップ",
+              "description": "グローバルショートカット：Ctrl+Alt+→ で次の曲、Ctrl+Alt+← で前の曲。"
+            },
+            "zh": {
+              "name": "用键盘切换歌曲",
+              "description": "全局快捷键：Ctrl+Alt+向右键切换到下一首，Ctrl+Alt+向左键切换到上一首。"
+            },
+            "it": {
+              "name": "Cambia brano con la tastiera",
+              "description": "Scorciatoie globali: Ctrl+Alt+Destra per il brano successivo, Ctrl+Alt+Sinistra per il precedente."
+            },
+            "ko": {
+              "name": "키보드로 곡 넘기기",
+              "description": "전역 단축키입니다. Ctrl+Alt+오른쪽은 다음 곡, Ctrl+Alt+왼쪽은 이전 곡입니다."
+            }
+          },
+          "tags": [
+            "keyboard",
+            "shortcuts"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/keyboard-skip-1.0.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/keyboard-skip-1.0.2.zip",
+          "sha256": "eb6326e37d1e679f1788e8168aa691830e71cbddec762bb33b22a829d637c3c9",
+          "permissions": [
+            "player.control",
+            "ui.keyboard"
+          ],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -7944,6 +8322,70 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/listening-stats-1.1.2.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/listening-stats-1.1.2.zip",
           "sha256": "783688591dac84d32b0184f1480279a977e1fb5ed75d014a5ae7ed043cf0520a",
+          "permissions": [
+            "player.read",
+            "library.read",
+            "storage",
+            "ui.page",
+            "ui.sidebar",
+            "network:itunes.apple.com",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "listening-stats",
+          "name": "Listening stats",
+          "version": "1.1.3",
+          "kind": "app",
+          "author": "Shirowwww",
+          "description": "Your top artists and songs and your listening time, like Spicetify's Stats. By default from Apple Music's own play counts, all your devices included; the last 7 days, the last 4 weeks and since the start count what plays on this PC.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Statistiques d'écoute",
+              "description": "Vos artistes et morceaux les plus écoutés et votre temps d'écoute, comme Stats sur Spicetify. Par défaut, les compteurs d'Apple Music, tous vos appareils compris ; 7 jours, 4 semaines et depuis le début comptent ce qui joue sur ce PC."
+            },
+            "de": {
+              "name": "Hörstatistik",
+              "description": "Ihre meistgehörten Künstler und Titel und Ihre Hörzeit, wie Stats bei Spicetify. Standardmäßig aus den Wiedergabezählern von Apple Music, alle Geräte zusammen; 7 Tage, 4 Wochen und seit Beginn zählen, was auf diesem PC läuft."
+            },
+            "es": {
+              "name": "Estadísticas de escucha",
+              "description": "Tus artistas y canciones más escuchados y tu tiempo de escucha, como Stats en Spicetify. Por defecto, los contadores de Apple Music, con todos tus dispositivos; 7 días, 4 semanas y desde el inicio cuentan lo que suena en este PC."
+            },
+            "pt": {
+              "name": "Estatísticas de audição",
+              "description": "Seus artistas e músicas mais ouvidos e seu tempo de audição, como o Stats do Spicetify. Por padrão, os contadores do Apple Music, com todos os seus aparelhos; 7 dias, 4 semanas e desde o início contam o que toca neste PC."
+            },
+            "ru": {
+              "name": "Статистика прослушиваний",
+              "description": "Ваши самые прослушиваемые исполнители и треки и время прослушивания, как Stats в Spicetify. По умолчанию счётчики Apple Music со всех ваших устройств; 7 дней, 4 недели и всё время считают то, что играет на этом ПК."
+            },
+            "ja": {
+              "name": "再生統計",
+              "description": "よく聴くアーティストと曲、再生時間を表示します（Spicetify の Stats のように）。標準では Apple Music の再生回数（すべてのデバイスを含む）を使い、7日間・4週間・最初からは、この PC で再生した分を数えます。"
+            },
+            "zh": {
+              "name": "收听统计",
+              "description": "你最常听的艺人和歌曲以及收听时长，类似 Spicetify 的 Stats。默认使用 Apple Music 自己的播放次数（包括你的所有设备）；7 天、4 周和从头开始的统计只计算在这台电脑上播放的内容。"
+            },
+            "it": {
+              "name": "Statistiche di ascolto",
+              "description": "I tuoi artisti e brani più ascoltati e il tuo tempo di ascolto, come Stats di Spicetify. Di base dai contatori di Apple Music, tutti i tuoi dispositivi inclusi; gli ultimi 7 giorni, le ultime 4 settimane e dall'inizio contano ciò che si ascolta su questo PC."
+            },
+            "ko": {
+              "name": "감상 통계",
+              "description": "Spicetify의 Stats처럼 가장 많이 들은 아티스트와 곡, 그리고 감상 시간을 보여 줍니다. 기본값은 모든 기기를 포함한 Apple Music 자체 재생 횟수이며, 최근 7일, 최근 4주, 처음부터는 이 PC에서 재생한 것을 셉니다."
+            }
+          },
+          "tags": [
+            "stats",
+            "history"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/listening-stats-1.1.3.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/listening-stats-1.1.3.zip",
+          "sha256": "f4b07c660584cdb607f67bf1c2a785f244365506694cdf4281ce8a7bff8c4b22",
           "permissions": [
             "player.read",
             "library.read",
@@ -8659,6 +9101,69 @@
             "network:music.apple.com"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "new-releases",
+          "name": "New releases",
+          "version": "1.0.3",
+          "kind": "app",
+          "author": "Shirowwww",
+          "description": "Recent albums, EPs and singles from the artists you listen to, like Spicetify's New Releases. Checked once a day in Apple's public catalog; click a release to open it in Apple Music.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Nouveautés",
+              "description": "Les albums, EP et singles récents des artistes que vous écoutez, comme New Releases sur Spicetify. Vérifiés une fois par jour dans le catalogue public d'Apple ; un clic ouvre la sortie dans Apple Music."
+            },
+            "de": {
+              "name": "Neuerscheinungen",
+              "description": "Neue Alben, EPs und Singles der Künstler, die Sie hören, wie New Releases in Spicetify. Einmal täglich im öffentlichen Apple-Katalog geprüft; ein Klick öffnet die Veröffentlichung in Apple Music."
+            },
+            "es": {
+              "name": "Novedades",
+              "description": "Álbumes, EP y sencillos recientes de los artistas que escuchas, como New Releases en Spicetify. Se revisan una vez al día en el catálogo público de Apple; un clic abre la novedad en Apple Music."
+            },
+            "pt": {
+              "name": "Lançamentos",
+              "description": "Álbuns, EPs e singles recentes dos artistas que você ouve, como o New Releases do Spicetify. Verificados uma vez por dia no catálogo público da Apple; um clique abre o lançamento no Apple Music."
+            },
+            "ru": {
+              "name": "Новинки",
+              "description": "Свежие альбомы, EP и синглы исполнителей, которых вы слушаете, как New Releases в Spicetify. Проверяются раз в день в открытом каталоге Apple; щелчок открывает релиз в Apple Music."
+            },
+            "ja": {
+              "name": "新作リリース",
+              "description": "Spicetify の New Releases のように、よく聴くアーティストの最近のアルバム、EP、シングルを一覧にします。Apple の公開カタログを1日1回確認し、クリックすると Apple Music で開きます。"
+            },
+            "zh": {
+              "name": "新发行",
+              "description": "像 Spicetify 的 New Releases 一样，列出你常听艺术家最近的专辑、EP 和单曲。每天在 Apple 公开目录中检查一次，点击即可在 Apple Music 中打开。"
+            },
+            "it": {
+              "name": "Novità",
+              "description": "Album, EP e singoli recenti degli artisti che ascolti, come New Releases di Spicetify. Controllati una volta al giorno nel catalogo pubblico di Apple; un clic apre l'uscita in Apple Music."
+            },
+            "ko": {
+              "name": "신규 발매",
+              "description": "Spicetify의 New Releases처럼 내가 듣는 아티스트의 최신 앨범, EP, 싱글을 보여 줍니다. Apple의 공개 카탈로그에서 하루에 한 번 확인하며, 항목을 누르면 Apple Music에서 열립니다."
+            }
+          },
+          "tags": [
+            "releases",
+            "discovery"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/new-releases-1.0.3.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/new-releases-1.0.3.zip",
+          "sha256": "a1061795e2d9f690035fb2acb054c57a1da4f4989d2bfde0a3d8d9bd2f39f1aa",
+          "permissions": [
+            "player.read",
+            "storage",
+            "ui.page",
+            "ui.sidebar",
+            "network:itunes.apple.com",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -9120,7 +9625,73 @@
         "network:amp-api.music.apple.com",
         "network:itunes.apple.com"
       ],
-      "minAmpify": "1.3.0"
+      "minAmpify": "1.3.0",
+      "newer": [
+        {
+          "id": "play-history",
+          "name": "Play history",
+          "version": "1.0.1",
+          "kind": "app",
+          "author": "Shirowwww",
+          "description": "Every song played on this PC, newest first, stations such as Discovery included: Apple Music shows no history for them. Each line opens the song in Apple Music.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Historique d'écoute",
+              "description": "Tous les morceaux écoutés sur ce PC, du plus récent au plus ancien, stations comme Discovery comprises : Apple Music n'en garde aucun historique. Chaque ligne ouvre le morceau dans Apple Music."
+            },
+            "de": {
+              "name": "Wiedergabeverlauf",
+              "description": "Alle Titel, die auf diesem PC liefen, die neuesten zuerst, auch aus Sendern wie Discovery, für die Apple Music keinen Verlauf zeigt. Jede Zeile öffnet den Titel in Apple Music."
+            },
+            "es": {
+              "name": "Historial de reproducción",
+              "description": "Todas las canciones que sonaron en este PC, de la más reciente a la más antigua, incluidas emisoras como Discovery, de las que Apple Music no muestra historial. Cada línea abre la canción en Apple Music."
+            },
+            "pt": {
+              "name": "Histórico de reprodução",
+              "description": "Todas as músicas tocadas neste PC, da mais recente à mais antiga, incluindo estações como Discovery, das quais o Apple Music não mostra histórico. Cada linha abre a música no Apple Music."
+            },
+            "ru": {
+              "name": "История прослушивания",
+              "description": "Все треки, сыгранные на этом ПК, от новых к старым, включая станции вроде Discovery, для которых Apple Music не показывает историю. Каждая строка открывает трек в Apple Music."
+            },
+            "ja": {
+              "name": "再生履歴",
+              "description": "この PC で再生したすべての曲を新しい順に表示します。Apple Music が履歴を残さない Discovery などのステーションも含みます。各行から曲を Apple Music で開けます。"
+            },
+            "zh": {
+              "name": "播放历史",
+              "description": "在这台电脑上播放过的所有歌曲，从新到旧，包括 Apple Music 不显示历史的 Discovery 等电台。点击任一行即可在 Apple Music 中打开该歌曲。"
+            },
+            "it": {
+              "name": "Cronologia di ascolto",
+              "description": "Tutti i brani ascoltati su questo PC, dal più recente, incluse le stazioni come Discovery, di cui Apple Music non mostra la cronologia. Ogni riga apre il brano in Apple Music."
+            },
+            "ko": {
+              "name": "재생 기록",
+              "description": "이 PC에서 재생한 모든 곡을 최신순으로 보여 줍니다. Apple Music이 기록을 남기지 않는 Discovery 같은 스테이션도 포함됩니다. 각 줄을 누르면 Apple Music에서 곡이 열립니다."
+            }
+          },
+          "tags": [
+            "history",
+            "stations"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/play-history-1.0.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/play-history-1.0.1.zip",
+          "sha256": "4028d8109441af9d4c6fdc514ce1e38ca424f7c4f5de08df801bff1eb209918a",
+          "permissions": [
+            "player.read",
+            "storage",
+            "ui.page",
+            "ui.sidebar",
+            "network:music.apple.com",
+            "network:amp-api.music.apple.com",
+            "network:itunes.apple.com"
+          ],
+          "minAmpify": "1.3.0"
+        }
+      ]
     },
     {
       "id": "playback-speed",
@@ -9466,7 +10037,66 @@
         "ui.playbar",
         "notifications"
       ],
-      "minAmpify": "1.6.0"
+      "minAmpify": "1.6.0",
+      "newer": [
+        {
+          "id": "queue-flow",
+          "name": "Queue flow",
+          "version": "1.0.1",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "A button of the playback bar that sorts the songs to come so that each one leads into the next, from Apple's own analysis of every song: close tempos, keys that sit together, no jump in energy or loudness. A second click puts the queue back.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "File fluide",
+              "description": "Un bouton de la barre de lecture qui trie les morceaux à venir pour que chacun mène au suivant, d'après l'analyse qu'Apple fait de chaque morceau : tempos proches, tonalités qui vont ensemble, pas de saut d'énergie ni de volume. Un second clic remet la file comme avant."
+            },
+            "de": {
+              "name": "Fließende Warteschlange",
+              "description": "Eine Taste der Wiedergabeleiste, die die kommenden Titel so sortiert, dass jeder in den nächsten führt, nach Apples eigener Analyse jedes Titels: ähnliche Tempi, passende Tonarten, keine Sprünge bei Energie oder Lautstärke. Ein zweiter Klick stellt die Warteschlange wieder her."
+            },
+            "es": {
+              "name": "Cola fluida",
+              "description": "Un botón de la barra de reproducción que ordena las próximas canciones para que cada una lleve a la siguiente, según el análisis de Apple de cada canción: tempos cercanos, tonalidades que encajan, sin saltos de energía ni de volumen. Un segundo clic restaura la cola."
+            },
+            "pt": {
+              "name": "Fila fluida",
+              "description": "Um botão da barra de reprodução que ordena as próximas músicas para que cada uma leve à seguinte, segundo a análise da Apple de cada música: andamentos próximos, tons que combinam, sem saltos de energia ou volume. Um segundo clique restaura a fila."
+            },
+            "ru": {
+              "name": "Плавная очередь",
+              "description": "Кнопка панели воспроизведения, которая упорядочивает следующие песни так, чтобы каждая вела к следующей, по собственному анализу Apple: близкие темпы, сочетающиеся тональности, без скачков энергии и громкости. Повторное нажатие возвращает очередь."
+            },
+            "ja": {
+              "name": "なめらかキュー",
+              "description": "Apple による各曲の解析をもとに、次に再生する曲が自然につながるように並べ替える再生バーのボタンです。近いテンポ、合うキー、エネルギーや音量の急な変化なし。もう一度押すと元の順に戻ります。"
+            },
+            "zh": {
+              "name": "流畅队列",
+              "description": "播放栏上的一个按钮，根据 Apple 对每首歌的分析排列接下来的歌曲，让每首自然衔接下一首：速度相近、调性相合、能量和音量不突变。再点一次即可恢复队列。"
+            },
+            "it": {
+              "name": "Coda fluida",
+              "description": "Un pulsante della barra di riproduzione che ordina i prossimi brani perché ognuno porti al successivo, secondo l'analisi di Apple di ogni brano: tempi vicini, tonalità che si accordano, nessun salto di energia o di volume. Un secondo clic ripristina la coda."
+            },
+            "ko": {
+              "name": "매끄러운 대기열",
+              "description": "Apple의 곡 분석을 바탕으로 다음 곡들이 자연스럽게 이어지도록 정렬하는 재생 막대 버튼입니다. 비슷한 템포, 어울리는 조성, 에너지와 볼륨의 급변 없음. 한 번 더 누르면 대기열이 원래대로 돌아갑니다."
+            }
+          },
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/queue-flow-1.0.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/queue-flow-1.0.1.zip",
+          "sha256": "49d184f9e985dffa107a48ed4c0514bacc7ece5aadc5a45a8d60ee3110365a51",
+          "permissions": [
+            "player.read",
+            "player.control",
+            "ui.playbar",
+            "notifications"
+          ],
+          "minAmpify": "1.6.0"
+        }
+      ]
     },
     {
       "id": "react-panel",
@@ -10228,6 +10858,69 @@
             "network:itunes.apple.com"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "scrobbler",
+          "name": "Last.fm scrobbler",
+          "version": "1.0.8",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Sends the tracks you listen to to Last.fm (scrobbling). Turn it on, allow Ampify on the Last.fm page that opens, and you are done. Plays that could not be sent wait in storage.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Scrobbler Last.fm",
+              "description": "Envoie à Last.fm les morceaux que vous écoutez (scrobbling). Activez-le, autorisez Ampify sur la page Last.fm qui s'ouvre, et c'est tout. Les écoutes qui n'ont pas pu partir attendent dans le stockage."
+            },
+            "de": {
+              "name": "Last.fm-Scrobbler",
+              "description": "Sendet die Titel, die Sie hören, an Last.fm (Scrobbeln). Einschalten, Ampify auf der geöffneten Last.fm-Seite erlauben, fertig. Wiedergaben, die nicht gesendet werden konnten, warten im Speicher."
+            },
+            "es": {
+              "name": "Scrobbler de Last.fm",
+              "description": "Envía a Last.fm las canciones que escuchas (scrobbling). Actívala, permite Ampify en la página de Last.fm que se abre y listo. Las reproducciones que no se pudieron enviar esperan guardadas."
+            },
+            "pt": {
+              "name": "Scrobbler do Last.fm",
+              "description": "Envia ao Last.fm as músicas que você ouve (scrobbling). Ative, autorize o Ampify na página do Last.fm que se abre e pronto. As reproduções que não puderam ser enviadas ficam guardadas."
+            },
+            "ru": {
+              "name": "Скробблер Last.fm",
+              "description": "Отправляет в Last.fm треки, которые вы слушаете (скробблинг). Включите расширение, разрешите Ampify на открывшейся странице Last.fm, и всё. Прослушивания, которые не удалось отправить, ждут в хранилище."
+            },
+            "ja": {
+              "name": "Last.fm スクロブラー",
+              "description": "聴いた曲を Last.fm に送信します（スクロブル）。オンにして、開いた Last.fm のページで Ampify を許可すれば完了です。送信できなかった再生履歴は保存され、あとで送られます。"
+            },
+            "zh": {
+              "name": "Last.fm 播放记录同步",
+              "description": "把你听的歌曲发送到 Last.fm（Scrobble）。打开它，在弹出的 Last.fm 页面中允许 Ampify 即可。未能发送的播放记录会先保存起来。"
+            },
+            "it": {
+              "name": "Scrobbler Last.fm",
+              "description": "Invia a Last.fm i brani che ascolti (scrobbling). Attivalo, autorizza Ampify sulla pagina di Last.fm che si apre, e hai finito. Gli ascolti che non è stato possibile inviare restano in attesa nell'archivio."
+            },
+            "ko": {
+              "name": "Last.fm 스크로블러",
+              "description": "듣고 있는 곡을 Last.fm에 보냅니다(스크로블링). 켠 다음 열리는 Last.fm 페이지에서 Ampify를 허용하면 끝입니다. 보내지 못한 재생 기록은 저장소에서 기다립니다."
+            }
+          },
+          "tags": [
+            "lastfm",
+            "scrobble"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.8.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.8.zip",
+          "sha256": "da367220fb0127a095a0c76be10c7255e665d182aad6e1dd0dac38d4f90a62dc",
+          "permissions": [
+            "player.read",
+            "storage",
+            "notifications",
+            "network:ws.audioscrobbler.com",
+            "network:www.last.fm",
+            "network:itunes.apple.com"
+          ],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -10745,6 +11438,63 @@
             "ui.popup"
           ],
           "minAmpify": "1.8.8"
+        },
+        {
+          "id": "sing",
+          "name": "Sing",
+          "version": "1.2.1",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "A karaoke mode: a microphone button on the playback bar turns the singer's voice down, or all the way off, while the music plays on, with a Light quality and a Studio quality that uses the graphics card.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Chanter",
+              "description": "Un mode karaoké : un bouton micro sur la barre de lecture baisse la voix du chanteur, ou la coupe, pendant que la musique continue, en qualité Léger ou Studio sur la carte graphique."
+            },
+            "de": {
+              "name": "Singen",
+              "description": "Ein Karaoke-Modus: Ein Mikrofon-Knopf in der Wiedergabeleiste senkt die Stimme des Sängers oder blendet sie ganz aus, während die Musik weiterspielt, in Leicht oder in Studio-Qualität auf der Grafikkarte."
+            },
+            "es": {
+              "name": "Cantar",
+              "description": "Un modo karaoke: un botón de micrófono en la barra de reproducción baja la voz del cantante, o la quita, mientras la música sigue, con calidad Ligero o Estudio en la tarjeta gráfica."
+            },
+            "pt": {
+              "name": "Cantar",
+              "description": "Um modo karaokê: um botão de microfone na barra de reprodução baixa a voz do cantor, ou a tira, enquanto a música continua, com qualidade Leve ou Estúdio na placa de vídeo."
+            },
+            "ru": {
+              "name": "Петь",
+              "description": "Режим караоке: кнопка микрофона на панели воспроизведения приглушает или убирает голос певца, пока музыка играет, в качестве «Лёгкий» или «Студия» на видеокарте."
+            },
+            "ja": {
+              "name": "歌う",
+              "description": "カラオケモードです。再生バーのマイクボタンで、音楽はそのままに歌手の声を小さく、または消せます。ライト品質と、グラフィックスカードを使うスタジオ品質があります。"
+            },
+            "zh": {
+              "name": "演唱",
+              "description": "卡拉 OK 模式：播放栏上的麦克风按钮可在音乐继续播放时调低或去掉歌手的人声，提供轻量和使用显卡的录音室两种质量。"
+            },
+            "it": {
+              "name": "Canta",
+              "description": "Una modalità karaoke: un pulsante microfono sulla barra di riproduzione abbassa o toglie la voce del cantante mentre la musica continua, in qualità Leggero o Studio sulla scheda grafica."
+            },
+            "ko": {
+              "name": "노래하기",
+              "description": "노래방 모드입니다. 재생 막대의 마이크 버튼으로 음악은 그대로 두고 가수의 목소리를 줄이거나 없앱니다. 라이트 품질과 그래픽 카드를 쓰는 스튜디오 품질이 있습니다."
+            }
+          },
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/sing-1.2.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/sing-1.2.1.zip",
+          "sha256": "51808bb49b655124a5ac35eb4ed45a5636e589b729132627b8eafa1a9ee86b3f",
+          "permissions": [
+            "audio.sing",
+            "storage",
+            "ui.playbar",
+            "ui.popup"
+          ],
+          "minAmpify": "1.8.8"
         }
       ]
     },
@@ -10918,6 +11668,69 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/skip-list-1.1.2.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/skip-list-1.1.2.zip",
           "sha256": "d43f747eadcfedd183bf1dfe8c36bb9d6c446ba763d57cc4a1b0f0de61b2e210",
+          "permissions": [
+            "player.read",
+            "player.control",
+            "storage",
+            "ui.menu",
+            "ui.playbar",
+            "ui.popup"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "skip-list",
+          "name": "Skip list",
+          "version": "1.1.3",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Never hear a song, album or artist again, like Spicetify's Trash Bin and Auto Skip. Add from the context menu or the playback bar, manage the list from the main menu, optionally skip live versions, remixes and intros, and export or import the list as JSON.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Liste d'exclusion",
+              "description": "Ne plus jamais entendre un morceau, un album ou un artiste, comme Trash Bin et Auto Skip sur Spicetify. Ajoutez depuis le menu contextuel ou la barre de lecture, gérez la liste depuis le menu principal, passez au choix les versions live, remix et intros, et exportez ou importez la liste en JSON."
+            },
+            "de": {
+              "name": "Überspringliste",
+              "description": "Einen Titel, ein Album oder einen Künstler nie wieder hören, wie Trash Bin und Auto Skip in Spicetify. Hinzufügen per Kontextmenü oder Wiedergabeleiste, Liste im Hauptmenü verwalten, auf Wunsch Live-Versionen, Remixe und Intros überspringen und die Liste als JSON exportieren oder importieren."
+            },
+            "es": {
+              "name": "Lista de omitidos",
+              "description": "Nunca más escuchar una canción, un álbum o un artista, como Trash Bin y Auto Skip en Spicetify. Añade desde el menú contextual o la barra de reproducción, gestiona la lista en el menú principal, salta versiones en directo, remixes e intros, y exporta o importa la lista en JSON."
+            },
+            "pt": {
+              "name": "Lista de ignorados",
+              "description": "Nunca mais ouvir uma música, um álbum ou um artista, como Trash Bin e Auto Skip no Spicetify. Adicione pelo menu de contexto ou pela barra de reprodução, gerencie a lista pelo menu principal e, se quiser, pule versões ao vivo, remixes e intros, e exporte ou importe a lista em JSON."
+            },
+            "ru": {
+              "name": "Список пропуска",
+              "description": "Больше никогда не слушать трек, альбом или исполнителя, как Trash Bin и Auto Skip в Spicetify. Добавляйте через контекстное меню или панель воспроизведения, управляйте списком в главном меню, пропускайте концертные версии, ремиксы и интро, экспортируйте и импортируйте список в JSON."
+            },
+            "ja": {
+              "name": "スキップリスト",
+              "description": "Spicetify の Trash Bin と Auto Skip のように、曲・アルバム・アーティストを二度と再生しません。コンテキストメニューや再生バーから追加し、メインメニューでリストを管理できます。ライブ版、リミックス、イントロのスキップも選べ、リストは JSON でエクスポート／インポートできます。"
+            },
+            "zh": {
+              "name": "跳过列表",
+              "description": "像 Spicetify 的 Trash Bin 和 Auto Skip 一样，不再播放某首歌、某张专辑或某位艺术家。可从右键菜单或播放栏添加，在主菜单中管理列表，还可选择跳过现场版、混音版和前奏，并以 JSON 导出或导入列表。"
+            },
+            "it": {
+              "name": "Lista di esclusione",
+              "description": "Non sentire mai più un brano, un album o un artista, come Trash Bin e Auto Skip di Spicetify. Aggiungi dal menu contestuale o dalla barra di riproduzione, gestisci la lista dal menu principale, salta a scelta versioni live, remix e intro, ed esporta o importa la lista in JSON."
+            },
+            "ko": {
+              "name": "건너뛰기 목록",
+              "description": "Spicetify의 Trash Bin과 Auto Skip처럼 곡, 앨범, 아티스트를 다시는 듣지 않습니다. 컨텍스트 메뉴나 재생 바에서 추가하고, 메인 메뉴에서 목록을 관리하며, 원하면 라이브 버전, 리믹스, 인트로를 건너뛰고, 목록을 JSON으로 내보내거나 가져올 수 있습니다."
+            }
+          },
+          "tags": [
+            "skip",
+            "filter"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/skip-list-1.1.3.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/skip-list-1.1.3.zip",
+          "sha256": "82c1db44c0c4953a9bb96158db0e1d0fb4a648daf19a99451b1625728cc883ff",
           "permissions": [
             "player.read",
             "player.control",
@@ -11330,6 +12143,66 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.0.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.0.zip",
           "sha256": "1031f497184a5cf302dae64a9bbdccdb0802ffe969194b4adfa5fb2c54ab226f",
+          "permissions": [
+            "ui.panel",
+            "ui.playbar",
+            "ui.window",
+            "player.read",
+            "player.control",
+            "library.read",
+            "storage"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "song-panel",
+          "name": "Song panel",
+          "version": "1.5.1",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "A button of the playback bar that slides in a column about the song playing: a large cover, the lyrics lit word by word, its tempo, key and mood, the album with its year and genre, the artist, the credits and what comes next.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Panneau du morceau",
+              "description": "Un bouton de la barre de lecture qui fait glisser une colonne sur le morceau en cours : une grande pochette, les paroles qui s'allument mot par mot, son tempo, sa tonalité et son humeur, l'album avec son année et son genre, l'artiste, les crédits et la suite de la file."
+            },
+            "de": {
+              "name": "Titelleiste",
+              "description": "Eine Taste in der Wiedergabeleiste, die eine Spalte zum laufenden Titel hereinschiebt: großes Cover, Songtext Wort für Wort, das Album mit Jahr und Genre, der Künstler, die Mitwirkenden und was als Nächstes kommt."
+            },
+            "es": {
+              "name": "Panel de la canción",
+              "description": "Un botón de la barra de reproducción que desliza una columna sobre la canción que suena: una portada grande, la letra iluminada palabra por palabra, el álbum con su año y género, el artista, los créditos y lo que viene después."
+            },
+            "pt": {
+              "name": "Painel da música",
+              "description": "Um botão da barra de reprodução que desliza uma coluna sobre a música que está tocando: capa grande, letra acesa palavra por palavra, o álbum com ano e gênero, o artista, os créditos e o que vem a seguir."
+            },
+            "ru": {
+              "name": "Панель песни",
+              "description": "Кнопка на панели воспроизведения выдвигает колонку о текущей песне: большая обложка, текст, подсвечиваемый по словам, альбом с годом и жанром, исполнитель, авторы и что будет дальше."
+            },
+            "ja": {
+              "name": "曲パネル",
+              "description": "再生バーのボタンで、再生中の曲の列がスライドして開きます。大きなアートワーク、単語ごとに光る歌詞、年とジャンル付きのアルバム、アーティスト、クレジット、次に再生される曲。"
+            },
+            "zh": {
+              "name": "歌曲面板",
+              "description": "播放栏上的一个按钮，滑出一列显示正在播放的歌曲：大封面、逐字点亮的歌词、带年份和流派的专辑、艺人、制作人员以及接下来播放的内容。"
+            },
+            "it": {
+              "name": "Pannello del brano",
+              "description": "Un pulsante della barra di riproduzione che fa scorrere una colonna sul brano in riproduzione: una grande copertina, i testi illuminati parola per parola, l'album con anno e genere, l'artista, i crediti e cosa viene dopo."
+            },
+            "ko": {
+              "name": "곡 패널",
+              "description": "재생 바의 버튼으로, 재생 중인 곡에 대한 열을 옆에서 밀어 넣습니다. 큰 커버, 단어별로 밝아지는 가사, 연도와 장르가 있는 앨범, 아티스트, 크레딧, 다음 곡이 나옵니다."
+            }
+          },
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.1.zip",
+          "sha256": "3c4d7699ede4402acf8ff02bfe74a6534396f0ae15fb77fb471e554a41291e35",
           "permissions": [
             "ui.panel",
             "ui.playbar",

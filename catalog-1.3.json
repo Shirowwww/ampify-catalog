@@ -699,6 +699,32 @@
             "network:music.apple.com"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "bookmarks",
+          "name": "Bookmarks",
+          "version": "1.0.3",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Save songs, albums, artists and playlists from the context menu, or the exact moment of the song playing from the playback bar, like Spicetify's bookmark.js. Come back to them from the main menu.",
+          "kitApi": "1.0",
+          "tags": [
+            "bookmark",
+            "library"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/bookmarks-1.0.3.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/bookmarks-1.0.3.zip",
+          "sha256": "116e9196d1aabe62c67c17bcf23d3eec7ee3aed73ead6d1ec29565e0e6765ec3",
+          "permissions": [
+            "player.read",
+            "player.control",
+            "storage",
+            "ui.menu",
+            "ui.playbar",
+            "ui.popup",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -914,7 +940,33 @@
         "ui.keyboard",
         "ui.menu"
       ],
-      "minAmpify": "1.3.0"
+      "minAmpify": "1.3.0",
+      "newer": [
+        {
+          "id": "copy-link",
+          "name": "Copy link",
+          "version": "1.0.2",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Copies the Apple Music link of a song, an album or a playlist from its menu, and what plays now with Ctrl+Alt+C.",
+          "kitApi": "1.0",
+          "tags": [
+            "clipboard",
+            "menu",
+            "keyboard"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/copy-link-1.0.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/copy-link-1.0.2.zip",
+          "sha256": "550c01b6480316b57f909d10576e15cacb237bf8c96472e5fd38234bafa860b1",
+          "permissions": [
+            "clipboard.write",
+            "player.read",
+            "ui.keyboard",
+            "ui.menu"
+          ],
+          "minAmpify": "1.3.0"
+        }
+      ]
     },
     {
       "id": "cosy",
@@ -1371,6 +1423,38 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/discord-presence-1.2.3.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/discord-presence-1.2.3.zip",
           "sha256": "ae7c29ea623c19b238c4da29ae91ea91ffea06f49c811496fb5b04cc205ba42f",
+          "permissions": [
+            "player.read",
+            "storage",
+            "ipc.discord",
+            "network:music.apple.com",
+            "network:amp-api.music.apple.com",
+            "network:mvod.itunes.apple.com",
+            "network:itunes.apple.com",
+            "network:api.deezer.com",
+            "network:envs.sh",
+            "network:pomf.lain.la",
+            "network:pomf2.lain.la",
+            "network:x0.at",
+            "network:litterbox.catbox.moe"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "discord-presence",
+          "name": "Discord presence",
+          "version": "1.2.4",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Your Discord status shows what you listen to: cover, artist, album, progress bar, links and buttons. Turn it on with Discord open. Covers and links come from Apple Music's catalog; a cover it lacks (your own files) goes to a free host that deletes it after a few months, which can be turned off.",
+          "kitApi": "1.0",
+          "tags": [
+            "discord",
+            "status"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/discord-presence-1.2.4.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/discord-presence-1.2.4.zip",
+          "sha256": "fa2f964dab9c97f492a6ad6721a1b8e0cbd65a2b3a28ebed7e479898ba3a807e",
           "permissions": [
             "player.read",
             "storage",
@@ -1955,6 +2039,27 @@
             "ui.keyboard"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "keyboard-skip",
+          "name": "Skip tracks from the keyboard",
+          "version": "1.0.2",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Global shortcuts: Ctrl+Alt+Right for the next track, Ctrl+Alt+Left for the previous one.",
+          "kitApi": "1.0",
+          "tags": [
+            "keyboard",
+            "shortcuts"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/keyboard-skip-1.0.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/keyboard-skip-1.0.2.zip",
+          "sha256": "eb6326e37d1e679f1788e8168aa691830e71cbddec762bb33b22a829d637c3c9",
+          "permissions": [
+            "player.control",
+            "ui.keyboard"
+          ],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -2104,6 +2209,32 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/listening-stats-1.1.2.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/listening-stats-1.1.2.zip",
           "sha256": "783688591dac84d32b0184f1480279a977e1fb5ed75d014a5ae7ed043cf0520a",
+          "permissions": [
+            "player.read",
+            "library.read",
+            "storage",
+            "ui.page",
+            "ui.sidebar",
+            "network:itunes.apple.com",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "listening-stats",
+          "name": "Listening stats",
+          "version": "1.1.3",
+          "kind": "app",
+          "author": "Shirowwww",
+          "description": "Your top artists and songs and your listening time, like Spicetify's Stats. By default from Apple Music's own play counts, all your devices included; the last 7 days, the last 4 weeks and since the start count what plays on this PC.",
+          "kitApi": "1.0",
+          "tags": [
+            "stats",
+            "history"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/listening-stats-1.1.3.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/listening-stats-1.1.3.zip",
+          "sha256": "f4b07c660584cdb607f67bf1c2a785f244365506694cdf4281ce8a7bff8c4b22",
           "permissions": [
             "player.read",
             "library.read",
@@ -2306,6 +2437,31 @@
             "network:music.apple.com"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "new-releases",
+          "name": "New releases",
+          "version": "1.0.3",
+          "kind": "app",
+          "author": "Shirowwww",
+          "description": "Recent albums, EPs and singles from the artists you listen to, like Spicetify's New Releases. Checked once a day in Apple's public catalog; click a release to open it in Apple Music.",
+          "kitApi": "1.0",
+          "tags": [
+            "releases",
+            "discovery"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/new-releases-1.0.3.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/new-releases-1.0.3.zip",
+          "sha256": "a1061795e2d9f690035fb2acb054c57a1da4f4989d2bfde0a3d8d9bd2f39f1aa",
+          "permissions": [
+            "player.read",
+            "storage",
+            "ui.page",
+            "ui.sidebar",
+            "network:itunes.apple.com",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -2451,7 +2607,35 @@
         "network:amp-api.music.apple.com",
         "network:itunes.apple.com"
       ],
-      "minAmpify": "1.3.0"
+      "minAmpify": "1.3.0",
+      "newer": [
+        {
+          "id": "play-history",
+          "name": "Play history",
+          "version": "1.0.1",
+          "kind": "app",
+          "author": "Shirowwww",
+          "description": "Every song played on this PC, newest first, stations such as Discovery included: Apple Music shows no history for them. Each line opens the song in Apple Music.",
+          "kitApi": "1.0",
+          "tags": [
+            "history",
+            "stations"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/play-history-1.0.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/play-history-1.0.1.zip",
+          "sha256": "4028d8109441af9d4c6fdc514ce1e38ca424f7c4f5de08df801bff1eb209918a",
+          "permissions": [
+            "player.read",
+            "storage",
+            "ui.page",
+            "ui.sidebar",
+            "network:music.apple.com",
+            "network:amp-api.music.apple.com",
+            "network:itunes.apple.com"
+          ],
+          "minAmpify": "1.3.0"
+        }
+      ]
     },
     {
       "id": "progress-line",
@@ -2783,6 +2967,31 @@
             "network:itunes.apple.com"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "scrobbler",
+          "name": "Last.fm scrobbler",
+          "version": "1.0.8",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Sends the tracks you listen to to Last.fm (scrobbling). Turn it on, allow Ampify on the Last.fm page that opens, and you are done. Plays that could not be sent wait in storage.",
+          "kitApi": "1.0",
+          "tags": [
+            "lastfm",
+            "scrobble"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.8.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.8.zip",
+          "sha256": "da367220fb0127a095a0c76be10c7255e665d182aad6e1dd0dac38d4f90a62dc",
+          "permissions": [
+            "player.read",
+            "storage",
+            "notifications",
+            "network:ws.audioscrobbler.com",
+            "network:www.last.fm",
+            "network:itunes.apple.com"
+          ],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -2890,6 +3099,31 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/skip-list-1.1.2.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/skip-list-1.1.2.zip",
           "sha256": "d43f747eadcfedd183bf1dfe8c36bb9d6c446ba763d57cc4a1b0f0de61b2e210",
+          "permissions": [
+            "player.read",
+            "player.control",
+            "storage",
+            "ui.menu",
+            "ui.playbar",
+            "ui.popup"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "skip-list",
+          "name": "Skip list",
+          "version": "1.1.3",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Never hear a song, album or artist again, like Spicetify's Trash Bin and Auto Skip. Add from the context menu or the playback bar, manage the list from the main menu, optionally skip live versions, remixes and intros, and export or import the list as JSON.",
+          "kitApi": "1.0",
+          "tags": [
+            "skip",
+            "filter"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/skip-list-1.1.3.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/skip-list-1.1.3.zip",
+          "sha256": "82c1db44c0c4953a9bb96158db0e1d0fb4a648daf19a99451b1625728cc883ff",
           "permissions": [
             "player.read",
             "player.control",
@@ -3044,6 +3278,28 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.0.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.0.zip",
           "sha256": "1031f497184a5cf302dae64a9bbdccdb0802ffe969194b4adfa5fb2c54ab226f",
+          "permissions": [
+            "ui.panel",
+            "ui.playbar",
+            "ui.window",
+            "player.read",
+            "player.control",
+            "library.read",
+            "storage"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "song-panel",
+          "name": "Song panel",
+          "version": "1.5.1",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "A button of the playback bar that slides in a column about the song playing: a large cover, the lyrics lit word by word, its tempo, key and mood, the album with its year and genre, the artist, the credits and what comes next.",
+          "kitApi": "1.0",
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.1.zip",
+          "sha256": "3c4d7699ede4402acf8ff02bfe74a6534396f0ae15fb77fb471e554a41291e35",
           "permissions": [
             "ui.panel",
             "ui.playbar",
