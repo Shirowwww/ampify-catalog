@@ -103,7 +103,7 @@ const STOREFRONTS = { fr: "fr", de: "de", es: "es", pt: "br", ru: "ru", ja: "jp"
 const storefront = () => Ampify.storefront || STOREFRONTS[Ampify.i18n.language] || "us";
 
 Ampify.i18n.define({
-  en: { paused: "Paused", unknown: "Unknown title", listen: "Listen on Apple Music", youtube: "Find on YouTube Music",
+  en: { paused: "Paused", unknown: "Unknown title", listen: "Play on Apple Music", youtube: "Find on YouTube Music",
         spotify: "Find on Spotify", platforms: "Other platforms" },
   fr: { paused: "En pause", unknown: "Titre inconnu", listen: "Écouter sur Apple Music",
         youtube: "Trouver sur YouTube Music", spotify: "Trouver sur Spotify", platforms: "Autres plateformes" },
