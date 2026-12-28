@@ -17,6 +17,9 @@ const AMPIFY_SECRET = "af71824024b619932e15d96ca43190e5";
 const MAX_PENDING = 200;
 const RESTART_MS = 20000;  // a counted song back under this position, from further on, is played again
 const BAD_SESSION = 9;     // Last.fm's error when the account no longer allows Ampify
+const INVALID_PLAY = 6;    // and when a parameter is missing or wrong: the play is never taken
+const CHECK_MS = 15000;
+const ASLEEP_MS = 5 * 60 * 1000;  // no look at the player for this long: the PC slept, and nothing played
 const ASK_EVERY_MS = 24 * 3600 * 1000;  // the page opens by itself once a day at most
 const POLL_MS = 5000;
 const POLL_FOR_MS = 10 * 60 * 1000;
@@ -153,6 +156,15 @@ function parsed(answer) {
   }
 }
 
+// Whether the answer is one of Last.fm's, not a page a filter or a proxy put in its place.
+function isJson(answer) {
+  try {
+    return Boolean(JSON.parse(answer.text));
+  } catch {
+    return false;
+  }
+}
+
 // Last.fm's desktop sign-in: a token, the page where the user allows it, then the session that token gives.
 function connect() {
   if (typeof Ampify.http.open !== "function") {
@@ -204,8 +216,8 @@ function waitForSession(token) {
   }, POLL_MS);
 }
 
-// The store of the Windows region ("fr-FR" -> "fr").
-const storefront = () => (/[-_]([A-Za-z]{2})$/.exec(Ampify.locale || "") || ["", "us"])[1].toLowerCase();
+// The store of the user's country, else of the language ("fr-FR" -> "fr").
+const storefront = () => Ampify.storefront || (/[-_]([A-Za-z]{2})$/.exec(Ampify.locale || "") || ["", "us"])[1].toLowerCase();
 
 async function askApple(query) {
   const answer = await Ampify.http.get(CATALOG + query + "&country=" + storefront());
@@ -241,13 +253,19 @@ async function mainArtist(credit, title) {
 let current = null;  // the current track: title, length, time played
 let sending = false;
 
-function listenedMs(now) {
-  return current.playedMs + (current.since === null ? 0 : now - current.since);
+// Adds the time played since the last look. The clock may also have been set back since: that adds nothing.
+function listen(now) {
+  if (current.since === null) return;
+  const elapsed = now - current.since;
+  if (elapsed > 0 && elapsed < ASLEEP_MS) current.playedMs += elapsed;
+  current.since = now;
 }
 
 function check(now) {
-  if (!current || current.done || current.durationMs <= 30000) return;
-  if (listenedMs(now) < Math.min(current.durationMs / 2, 240000)) return;
+  if (!current) return;
+  listen(now);
+  if (current.done || current.durationMs <= 30000) return;
+  if (current.playedMs < Math.min(current.durationMs / 2, 240000)) return;
   current.done = true;
   // Last.fm refuses a play without artist or title for good (a file with no tags): kept, it would block every later send.
   if (!current.artist || !current.title) return;
@@ -283,11 +301,15 @@ function flush() {
   mainArtist(play.artist, play.track).then((artist) => call("track.scrobble", { ...play, artist, album: albumName(play.album) })).then(
     (answer) => {
       sending = false;
-      if (parsed(answer).error === BAD_SESSION) {
+      const { error } = parsed(answer);
+      if (error === BAD_SESSION) {
         signedOutByLastfm();
         return;
       }
-      if (answer.status !== 200) {
+      if (error === INVALID_PLAY) {
+        Ampify.log("Last.fm refused \"" + play.track + "\" for good: left out");
+      } else if (answer.status !== 200 || error || !isJson(answer)) {
+        // Last.fm also says "try later" (11, 16, 29) with a 200.
         Ampify.log("Last.fm did not accept the play (code " + answer.status + "), trying again in 5 minutes");
         return;
       }
@@ -357,11 +379,8 @@ function onState(state) {
   }
   current.positionMs = position;
   if (state.playing && current.since === null) current.since = now;
-  if (!state.playing && current.since !== null) {
-    current.playedMs += now - current.since;
-    current.since = null;
-  }
   check(now);
+  if (!state.playing) current.since = null;
 }
 
 if (apiKey === "" || apiSecret === "") {
@@ -377,6 +396,6 @@ if (apiKey === "" || apiSecret === "") {
 Ampify.player.on("trackchange", onTrack);
 Ampify.player.on("statechange", onState);
 onTrack(Ampify.player.state());
-setInterval(() => onState(Ampify.player.state()), 15000);
+setInterval(() => onState(Ampify.player.state()), CHECK_MS);
 setInterval(flush, 5 * 60 * 1000);
 flush();

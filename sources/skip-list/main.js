@@ -135,14 +135,16 @@ const LIVE = /[([]\s*live\b|\s-\s+live\b/i;  // "(Live at X)", "[Live]", "- Live
 const REMIX = /\bremix/i;
 const FILLER = /\b(intro|interlude|skit)\b/i;
 
-// Lower case, without accents or punctuation: "Beyoncé" ~ "beyonce". Letters of every script are kept.
+// Lower case, without accents or punctuation: "Beyoncé" ~ "beyonce". Letters of every script are kept. A name made
+// only of signs ("÷", "?", "!!!") has nothing left then: it is compared as written.
 function plain(text) {
-  return String(text || "")
+  const words = String(text || "")
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
+  return words || String(text || "").trim();
 }
 
 // Storage: entries = [{ name, artist, kind?, id? }], oldest first. Without a kind: with an artist only that song

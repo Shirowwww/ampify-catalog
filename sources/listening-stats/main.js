@@ -141,7 +141,8 @@ Ampify.i18n.define({
     byDay: "Giorno per giorno", byHour: "Ora per ora", lastDays: "Gli ultimi 28 giorni",
     empty: "Ancora nulla: i brani contano dopo 30 secondi di ascolto.", hours: "{hours} h {minutes} min",
     minutes: "{minutes} min", noAlbums: "Gli album vengono contati da adesso in poi.", openDetails: "Vedi le sue statistiche",
-    openInApple: "Apri in Apple Music", notFound: "Non trovato su Apple Music.",
+    listen: "Riproduci in Apple Music", openAlbum: "Apri l'album", openArtist: "Apri l'artista",
+    firstPlay: "Primo ascolto", lastPlay: "Ultimo ascolto", added: "Aggiunto alla libreria", notFound: "Non trovato su Apple Music.",
     "kind.artist": "Artista", "kind.song": "Brano", "kind.album": "Album",
     library: "Tutte le riproduzioni (Apple Music)", reading: "Lettura della libreria…",
     libraryError: "Non è stato possibile leggere la libreria di Apple Music. Gli altri periodi mostrano ciò che viene riprodotto su questo dispositivo.",
@@ -155,7 +156,8 @@ Ampify.i18n.define({
     byDay: "일별", byHour: "시간별", lastDays: "최근 28일",
     empty: "아직 아무것도 없습니다. 곡은 30초 이상 들어야 집계됩니다.", hours: "{hours}시간 {minutes}분",
     minutes: "{minutes}분", noAlbums: "앨범은 지금부터 집계됩니다.", openDetails: "통계 보기",
-    openInApple: "Apple Music에서 열기", notFound: "Apple Music에서 찾을 수 없습니다.",
+    listen: "Apple Music에서 재생", openAlbum: "앨범 열기", openArtist: "아티스트 열기",
+    firstPlay: "처음 들은 날", lastPlay: "마지막으로 들은 날", added: "보관함에 추가한 날", notFound: "Apple Music에서 찾을 수 없습니다.",
     "kind.artist": "아티스트", "kind.song": "곡", "kind.album": "앨범",
     library: "전체 재생(Apple Music)", reading: "보관함을 읽는 중…",
     libraryError: "Apple Music 보관함을 읽을 수 없습니다. 다른 기간은 이 기기에서 재생한 내용을 보여 줍니다.",
@@ -193,6 +195,12 @@ function dayName(time) {
   return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
 }
 
+// The day so many days ago, by the calendar: the day the clocks change has 23 or 25 hours.
+function dayBack(count) {
+  const now = new Date(Date.now());
+  return dayName(new Date(now.getFullYear(), now.getMonth(), now.getDate() - count));
+}
+
 function add(bucket, song, plays, ms, limit) {
   const known = bucket.songs[song.key];
   if (!known && Object.keys(bucket.songs).length >= limit) return bucket;
@@ -208,7 +216,7 @@ function add(bucket, song, plays, ms, limit) {
 function record(song, plays, ms) {
   const day = dayName(Date.now());
   const kept = {};
-  const oldest = dayName(Date.now() - KEEP_DAYS * DAY_MS);
+  const oldest = dayBack(KEEP_DAYS);
   for (const [name, bucket] of Object.entries(days)) if (name >= oldest) kept[name] = bucket;
   days = { ...kept, [day]: add(days[day] || { songs: {} }, song, plays, ms, MAX_SONGS_PER_DAY) };
   all = add(all, song, plays, ms, MAX_SONGS_IN_ALL);
@@ -274,17 +282,18 @@ Ampify.player.on("trackchange", () => (current = null));
 // The days of a period, newest last: the 7 or 28 last, and for "all" the 28 last (only they are kept day by day).
 function dayNames(period) {
   const count = period === "week" ? 7 : KEEP_DAYS;
-  return Array.from({ length: count }, (_, index) => dayName(Date.now() - (count - 1 - index) * DAY_MS));
+  return Array.from({ length: count }, (_, index) => dayBack(count - 1 - index));
 }
 
 // Apple Music's own counts, from its library: every play it knows of, on every device that syncs it. Read once a
-// page opens, then kept; null until read, [] when the library cannot be read. Pages opened during the read share it.
+// page opens, then kept; null until read, [] when the library cannot be read, which the next page tries again. Pages
+// opened during the read share it.
 let library = null;
 let libraryFailed = false;
 let libraryRead = null;
 
 function readLibrary(done) {
-  if (library !== null) return done();
+  if (library !== null && !libraryFailed) return done();
   libraryRead = libraryRead || Ampify.library.tracks().then(
     (tracks) => {
       // Every track, played or not, for the details of a song counted on this device; the tops keep the played ones.
@@ -294,11 +303,13 @@ function readLibrary(done) {
         plays: track.playCount || 0, ms: (track.playCount || 0) * (track.durationMs || 0),
         last: track.lastPlayed || 0, added: track.dateAdded || 0,
       }));
+      libraryFailed = false;
     },
     (error) => {
       Ampify.log("library not read: " + error);
       library = [];
       libraryFailed = true;
+      libraryRead = null;
     });
   libraryRead.then(done);
 }
@@ -363,14 +374,22 @@ function Bars({ values, labels }) {
     h("row", null, ...labels.map((label) => h(Text, { key: label, grow: true, size: 11, maxLines: 1 }, label))));
 }
 
+// The interface refuses a whole page over one text of more than 500 characters, and a file of one's own may carry a
+// title that long: what is drawn is cut, what is counted and searched is not.
+const MAX_SHOWN_TEXT = 200;
+const short = (text) => {
+  const chars = Array.from(String(text || ""));
+  return chars.length > MAX_SHOWN_TEXT ? chars.slice(0, MAX_SHOWN_TEXT).join("") + "…" : chars.join("");
+};
+
 // One line of a top: its rank, the name with the artist right under it, and its count. A click opens its page.
 function Ranked({ rank, name, detail, note, onClick }) {
   return h(Card, { padding: "8,6,8,6", onClick, tooltip: t("openDetails") },
     h("row", { gap: 12 },
       h(Text, { size: 15, weight: 700, color: ACCENT, width: 20, valign: "center" }, String(rank)),
       h("stack", { grow: true, gap: 0, valign: "center" },
-        h(Text, { size: 15, weight: 600, maxLines: 1 }, name),
-        note ? h(Text, { variant: "caption", maxLines: 1 }, note) : null),
+        h(Text, { size: 15, weight: 600, maxLines: 1 }, short(name)),
+        note ? h(Text, { variant: "caption", maxLines: 1 }, short(note)) : null),
       h(Text, { variant: "caption", valign: "center", wrap: false }, detail)));
 }
 
@@ -397,16 +416,16 @@ function Tops({ songs }) {
   return h(Fragment, null,
     h("row", { gap: 12 },
       h(Card, { title: t("topArtists"), grow: true, valign: "start" },  // the top of the row, not its middle
-        ...artists.map((artist, index) => h(Ranked, { key: artist.name, rank: index + 1, name: artist.name, detail: duration(artist.ms),
+        ...artists.map((artist, index) => h(Ranked, { key: short(artist.name), rank: index + 1, name: artist.name, detail: duration(artist.ms),
                                                      onClick: () => openDetail({ kind: "artist", name: artist.name }) }))),
       h(Card, { title: t("topSongs"), grow: true, valign: "start" },
-        ...top.map((song, index) => h(Ranked, { key: song.title + song.artist, rank: index + 1, name: song.title, note: song.artist,
+        ...top.map((song, index) => h(Ranked, { key: short(song.title + song.artist), rank: index + 1, name: song.title, note: song.artist,
                                                detail: playCount(song.plays),
                                                onClick: () => openDetail({ kind: "song", name: song.title, artist: song.artist }) })))),
     h(Card, { title: t("topAlbums") },
       ...(albums.length === 0
         ? [h(Text, { variant: "caption", wrap: true }, t("noAlbums"))]
-        : albums.map((album, index) => h(Ranked, { key: album.name, rank: index + 1, name: album.name, note: album.artist,
+        : albums.map((album, index) => h(Ranked, { key: short(album.name), rank: index + 1, name: album.name, note: album.artist,
                                                   detail: duration(album.ms),
                                                   onClick: () => openDetail({ kind: "album", name: album.name, artist: album.artist }) })))));
 }
@@ -426,7 +445,7 @@ function openDetail(target) {
 
 // The store of the interface's language: the US one found other artists, and no song, for a French rapper.
 const STOREFRONTS = { fr: "fr", de: "de", es: "es", pt: "br", ru: "ru", ja: "jp", zh: "cn", it: "it", ko: "kr" };
-const storefront = () => STOREFRONTS[Ampify.i18n.language] || "us";
+const storefront = () => Ampify.storefront || STOREFRONTS[Ampify.i18n.language] || "us";
 
 // The iTunes search's hits ("search?term=..." or "lookup?id=..."), [] when the network or the reply fails.
 async function search(query, entity) {
@@ -531,13 +550,13 @@ function Header({ target, found, entry, mine }) {
   const round = target.kind === "artist";
   return h("row", { gap: 24 },
     found && found.cover
-      ? h("image", { src: found.cover, label: target.name, width: 200, height: 200, cornerRadius: round ? 100 : 10, fit: "cover" })
+      ? h("image", { src: found.cover, label: short(target.name), width: 200, height: 200, cornerRadius: round ? 100 : 10, fit: "cover" })
       : h("stack", { width: 200, height: 200, cornerRadius: round ? 100 : 10, background: "#22FFFFFF" }),
     h("stack", { gap: 8, grow: true, valign: "center" },
       h(Text, { variant: "caption" }, t("kind." + target.kind)),
-      h(Text, { variant: "title", maxLines: 2 }, target.name),
-      target.kind === "song" ? h(Text, { size: 16, weight: 600, maxLines: 1 }, target.artist) : null,
-      h(Text, { variant: "caption", maxLines: 1 }, details.filter(Boolean).join(" · ")),
+      h(Text, { variant: "title", maxLines: 2 }, short(target.name)),
+      target.kind === "song" ? h(Text, { size: 16, weight: 600, maxLines: 1 }, short(target.artist)) : null,
+      h(Text, { variant: "caption", maxLines: 1 }, short(details.filter(Boolean).join(" · "))),
       h("row", { gap: 8 },
         target.kind === "song" ? h(Action, { label: t("listen"), url: found && found.song, primary: true }) : null,
         target.kind !== "artist" ? h(Action, { label: t("openAlbum"), url: found && found.album, primary: target.kind === "album" }) : null,
@@ -577,7 +596,7 @@ function DetailPage() {
       ? null
       : h(Card, { title: t("topSongs") },
           ...mine.slice(0, TOP * 2).map((song, index) => h(Ranked, {
-            key: song.title + song.artist, rank: index + 1, name: song.title,
+            key: short(song.title + song.artist), rank: index + 1, name: song.title,
             note: target.kind === "album" ? "" : song.album, detail: playCount(song.plays),
             onClick: () => openDetail({ kind: "song", name: song.title, artist: song.artist }) }))));
 }

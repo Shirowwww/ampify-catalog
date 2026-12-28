@@ -118,8 +118,9 @@ function addMoment() {
   }]);
 }
 
-// The storefront of the Windows region ("en-US" -> "us"); Apple Music redirects to the user's own.
+// The storefront of the user's country, else of the language ("en-US" -> "us"); Apple Music redirects to the user's own.
 function storefront() {
+  if (Ampify.storefront) return Ampify.storefront;  // since Ampify 1.9.8
   const match = /[-_]([A-Za-z]{2})$/.exec(String(Ampify.locale || ""));
   return match ? match[1].toLowerCase() : "us";
 }

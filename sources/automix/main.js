@@ -798,7 +798,8 @@ function inAtmos(song, atmosPlays) {
 }
 
 // The mix from song `a` into song `b`, Apple's own where one suits them, else a crossfade; or why there is none. A song:
-// { duration, analysis, structure, attributes }, where all but the duration may be missing. options: { style, maxSeconds,
+// { duration, analysis, structure, attributes, unknown }, where all but the duration may be missing; `unknown` for a
+// catalog song whose entry could not be read, which may follow the other on an album. options: { style, maxSeconds,
 // albums, earliest (A's earliest start), can }, the last being what the kernel plays beyond volumes, lows and speed
 // (Ampify.automix.state().features).
 function planMix(a, b, given) {
@@ -810,6 +811,9 @@ function planMix(a, b, given) {
     if (inAtmos(b, options.atmosPlays)) return { kind: "none", why: "it plays in Dolby Atmos" };
   }
   if (options.albums && sameAlbumInOrder(a, b)) return { kind: "none", why: "the next song of the same album" };
+  if (options.albums && (a.unknown || b.unknown)) {
+    return { kind: "none", why: "Apple's catalog could not say whether they follow each other on an album" };
+  }
   if (noMixGenre(a) || noMixGenre(b)) return { kind: "none", why: "classical music or speech" };
   const onlyFades = options.style === "Crossfade only";
   const mix = onlyFades ? null : appleMix(a, b, options);
@@ -857,7 +861,7 @@ const STORES = {
 };
 
 function storefronts(song) {
-  const local = (Ampify.locale ?? "").split("-")[1]?.toLowerCase();
+  const local = Ampify.storefront ?? (Ampify.locale ?? "").split("-")[1]?.toLowerCase();
   return [...new Set([STORES[song.storefront], local, "us"].filter(Boolean))];
 }
 
@@ -952,15 +956,16 @@ function keyOf(state) {
   return `${state.current.name}\n${state.next.name}\n${nextAtmos.atmos}`;
 }
 
-// A song taken back is decided anew: there may be room again for a mix it was too late for. So is the next round of one
-// that repeats, its own next song, whose key stays the same.
-const WENT_BACK_S = 5;
+// A song moved is decided anew: taken back, there may be room again for a mix it was too late for; moved forward past
+// its mix, there may be room for another one before its end. So is the next round of one that repeats, its own next song,
+// whose key stays the same.
+const MOVED_S = 5;
 let lastTime = 0;
-function wentBack(state) {
+function wasMoved(state) {
   if (!(state.current.time > 0)) return false;  // also what the kernel gives while Apple's player has no clock
-  const back = state.current.time < lastTime - WENT_BACK_S;
+  const moved = Math.abs(state.current.time - lastTime) > MOVED_S;
   lastTime = state.current.time;
-  return back;
+  return moved;
 }
 
 function minutes(time) {
@@ -1040,7 +1045,8 @@ async function decide(state, key) {
     return;
   }
   const song = (played, info) => ({ id: played.id || played.name, duration: played.duration, analysis: info?.analysis,
-                                    structure: info?.structure, attributes: info?.attributes, atmos: played.atmos });
+                                    structure: info?.structure, attributes: info?.attributes, atmos: played.atmos,
+                                    unknown: !info && played.id !== "0" });
   const a = song(now.current, infoA);
   const b = song(now.next, infoB);
   if (atmosVersions.size > 8) atmosVersions.clear();
@@ -1066,7 +1072,7 @@ function check() {
   askStereo();
   const state = Ampify.automix.state();
   if (!state.available || !state.current || !state.next || !state.playing) return;
-  if (wentBack(state)) decidedFor = "";
+  if (wasMoved(state)) decidedFor = "";
   if (learnAtmos(state.current)) decidedFor = "";  // what was decided for the next song may no longer hold
   if (ACTIVE.includes(state.mix.phase)) return;
   const key = keyOf(state);

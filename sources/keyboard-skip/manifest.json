@@ -2,7 +2,7 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "keyboard-skip",
   "name": "Skip tracks from the keyboard",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "kind": "extension",
   "author": "Shirowwww",
   "description": "Global shortcuts: Ctrl+Alt+Right for the next track, Ctrl+Alt+Left for the previous one.",

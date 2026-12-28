@@ -15,8 +15,9 @@
 // page for the other platforms. A track none knows (a file of your own) has its cover read from Windows and, if
 // "Share covers the catalog does not know" is on, sent to a free host that deletes it later (envs.sh, 70 days; else
 // x0.at, about 100 days for a cover; else litterbox.catbox.moe, 3 days): Discord only shows an image that is on the web.
-// With "Animated covers" on, an album's motion artwork (a video on Apple's host) is made a GIF on the PC
-// (Ampify.http.gifFromVideo) and goes to the same hosts, once per album, or to pomf.lain.la, which keeps it for good.
+// With "Animated covers" on, an album's motion artwork (a video on Apple's host) is made a WebP on the PC
+// (Ampify.http.webpFromVideo, a GIF on an Ampify that lacks it) and goes to the same hosts, once per album, or to
+// pomf.lain.la, which keeps it for good.
 
 // The Discord application: its id is public, Discord only uses it to name the status and find its images.
 const DEFAULT_CLIENT_ID = "1566762712413904957";
@@ -76,21 +77,30 @@ const HOSTS = [
     keepsMs: 24 * HOUR_MS,  // asked to keep it 72 hours, it dropped some before 56
   },
 ];
-// Animated covers: the album's motion artwork, a video Discord cannot show, made a GIF by Ampify on this PC and put on
-// the same free hosts. 200 pixels, 15 frames a second (at 10 the motion stuttered): a 20 second loop is about 1.5 MB.
+// Animated covers: the album's motion artwork, a video Discord cannot show, made an image by Ampify on this PC and put
+// on the same free hosts. As a WebP, the whole loop at the video's own pace is 0.6 to 2.5 MB.
 const MOTION_HOST = "mvod.itunes.apple.com";
-// A busy video makes a heavy GIF, past what Ampify makes (3 MB, seen with Currents): lighter ones are tried in turn.
+// A busy video makes a heavy image, past what Ampify makes (3 MB, seen with Currents): lighter ones are tried in turn.
+// Discord asks for 160 pixels: the size goes before the quality, whose loss leaves blocks behind in still areas.
+const WEBPS = [
+  { side: 200, quality: 85 }, { side: 160, quality: 80 }, { side: 160, quality: 65 },
+  { side: 120, quality: 60, fps: 15, seconds: 30 },
+];
+// For an Ampify up to 1.9.7: 200 pixels, 15 frames a second (at 10 the motion stuttered), about 1.5 MB for 20 seconds.
 const GIFS = [
   { side: 200, fps: 15, seconds: 20 }, { side: 200, fps: 10, seconds: 20 }, { side: 160, fps: 8, seconds: 20 },
   { side: 120, fps: 6, seconds: 12 },
 ];
-const MAX_ANIMATIONS = 100;  // albums whose GIF is kept in storage
+const MAKES_WEBP = typeof Ampify.http.webpFromVideo === "function";
+const LOOPS = MAKES_WEBP ? WEBPS : GIFS;
+const MAX_ANIMATIONS = 100;  // albums whose animated cover is kept in storage
 const SETTLE_MS = 2000;  // Windows takes a moment to show the new track's cover
 const CHECK_MS = HOUR_MS;  // how long a link that answered is trusted
 const COVER_WAIT_MS = 3000;  // how long a new track waits for its cover before it shows with the logo
 const MAX_REMEMBERED = 200;  // tracks whose lookup is kept in storage
-// The Apple store of each language (English: the US one); the links then open in it.
+// The Apple store of each language (English: the US one), for an Ampify older than 1.9.8.
 const STOREFRONTS = { fr: "fr", de: "de", es: "es", pt: "br", ru: "ru", ja: "jp", zh: "cn", it: "it", ko: "kr" };
+const storefront = () => Ampify.storefront || STOREFRONTS[Ampify.i18n.language] || "us";
 
 Ampify.i18n.define({
   en: { paused: "Paused", unknown: "Unknown title", listen: "Listen on Apple Music", youtube: "Find on YouTube Music",
@@ -140,7 +150,9 @@ const options = {
 
 // "lookups" held, before 1.0, a day of "not found" for every explicit song: dropped, they are asked again.
 // "lookups.1" held covers of another edition of the album: dropped, they are looked up again.
-const LOOKUPS_KEY = "lookups.2";
+// "lookups.2" held links to the US store, and another song's cover for files of one's own: the same.
+const LOOKUPS_KEY = "lookups.3";
+Ampify.storage.remove("lookups.2");
 Ampify.storage.remove("lookups.1");
 Ampify.storage.remove("lookups");
 const lookups = new Map(Object.entries(Ampify.storage.get(LOOKUPS_KEY, {})));
@@ -171,9 +183,11 @@ function sameName(a, b) {
 
 // The result that is this track: same title and artist; the exact title first (not a remix), then the exact album, then
 // one whose name goes on ("Listen Again" for "Listen"): another edition often has another cover.
+// For a file of one's own, the exact title and album only: "Song (1989 World Tour)" is not the album's "Song".
 function bestMatch(results, track) {
-  const songs = results.filter((r) => sameName(r.trackName, track.title) && sameName(r.artistName, track.artist));
   const album = plain(track.album);
+  const songs = results.filter((r) => sameName(r.trackName, track.title) && sameName(r.artistName, track.artist) &&
+    (!track.own || (album && plain(r.trackName) === plain(track.title) && plain(r.collectionName) === album)));
   const score = (r) => (plain(r.trackName) === plain(track.title) ? 4 : 0) +
     (album && plain(r.collectionName) === album ? 2 : 0) + (sameName(r.collectionName, track.album) ? 1 : 0);
   return songs.sort((a, b) => score(b) - score(a))[0] || null;
@@ -242,9 +256,8 @@ function webToken() {
 function searchCatalog(track) {
   return webToken().then(({ token, fresh }) => {
     if (!token) return undefined;
-    const country = STOREFRONTS[Ampify.i18n.language] || "us";
     // Each song's album comes with its motion artwork only (about 13 KB more for the 25 songs).
-    const url = CATALOG + country + "/search?types=songs&limit=25&include[songs]=artists,albums" +
+    const url = CATALOG + storefront() + "/search?types=songs&limit=25&include[songs]=artists,albums" +
       "&fields[albums]=editorialVideo&extend[albums]=editorialVideo&term=" + encodeURIComponent(searchWords(track));
     const headers = { Authorization: "Bearer " + token, Origin: WEB_PLAYER };
     return Ampify.http.get(url, { headers }).then((answer) => {
@@ -284,8 +297,7 @@ function searchCatalog(track) {
 // The catalog entry of the track, null when the catalog does not have it, undefined when it could not be asked.
 function searchApple(track) {
   const words = searchWords(track);
-  const country = STOREFRONTS[Ampify.i18n.language] || "us";
-  const url = SEARCH + "?media=music&entity=song&limit=25&country=" + country + "&term=" + encodeURIComponent(words);
+  const url = SEARCH + "?media=music&entity=song&limit=25&country=" + storefront() + "&term=" + encodeURIComponent(words);
   return Ampify.http.get(url).then((answer) => {
     const parsed = answerOf(answer, "catalog");
     if (!parsed) return undefined;
@@ -468,11 +480,12 @@ function lookUp(track) {
 
 // --- Animated covers -------------------------------------------------------------------------------------------------
 
-// The GIFs made, by motion artwork: { cover, keptUntil }, cover "" when none could be made (asked again after
-// keptUntil). The songs of an album share theirs.
-// "animations" held links to litterbox kept past their end: dropped, they are made again.
-const ANIMATIONS_KEY = "animations.1";
+// The animated covers made, by motion artwork: { cover, keptUntil }, cover "" when none could be made (asked again
+// after keptUntil). The songs of an album share theirs.
+// "animations" held links to litterbox kept past their end, "animations.1" holds GIFs: dropped, they are made again.
+const ANIMATIONS_KEY = MAKES_WEBP ? "animations.2" : "animations.1";
 Ampify.storage.remove("animations");
+if (MAKES_WEBP) Ampify.storage.remove("animations.1");
 const animations = new Map(Object.entries(Ampify.storage.get(ANIMATIONS_KEY, {})));
 const animating = new Set();
 
@@ -505,7 +518,7 @@ function playlist(url) {
 }
 
 // The video of a motion artwork: of its H.264 variants (Windows decodes HEVC only with a paid extension), the smallest
-// of at least the GIF's size, else the largest. Its playlist names one fragmented MP4 file, read whole. null without.
+// of at least the image's size, else the largest. Its playlist names one fragmented MP4 file, read whole. null without.
 function videoOf(motion) {
   return playlist(motion).then((lines) => {
     const variants = [];
@@ -518,7 +531,7 @@ function videoOf(motion) {
       }
     });
     variants.sort((a, b) => a.side - b.side);
-    const chosen = variants.find((variant) => variant.side >= GIFS[0].side) || variants[variants.length - 1];
+    const chosen = variants.find((variant) => variant.side >= LOOPS[0].side) || variants[variants.length - 1];
     if (!chosen) return null;
     return playlist(chosen.url).then((variant) => {
       const map = variant.map((line) => /^#EXT-X-MAP:URI="([^"]+)"/.exec(line)).find(Boolean);
@@ -528,10 +541,15 @@ function videoOf(motion) {
   });
 }
 
-// The GIF of the video, made lighter while it would be too big; any other failure is not tried again.
-function gifOf(video, index = 0) {
-  return Ampify.http.gifFromVideo(video, GIFS[index]).catch((error) => {
-    if (index + 1 < GIFS.length && /\bover \d+ MB\b/.test(String(error))) return gifOf(video, index + 1);
+// Whether the image made of the video would be too big, which a lighter one cures: a video past Ampify's limit is not.
+const isTooHeavy = (error) => /\bover \d+ MB\b/.test(String(error)) && !isVideoTooBig(error);
+const isVideoTooBig = (error) => /\bthe video is over\b/.test(String(error));
+
+// The image of the video, made lighter while it would be too big; any other failure is not tried again.
+function loopOf(video, index = 0) {
+  const make = MAKES_WEBP ? Ampify.http.webpFromVideo : Ampify.http.gifFromVideo;
+  return make(video, LOOPS[index]).catch((error) => {
+    if (index + 1 < LOOPS.length && isTooHeavy(error)) return loopOf(video, index + 1);
     throw error;
   });
 }
@@ -546,15 +564,15 @@ function animate(motion) {
         Ampify.log("cover: the motion artwork has no video Ampify can read");
         return null;
       }
-      return gifOf(video)
-        .then((gif) => sendTo(HOSTS, { filename: "cover.gif", type: gif.type, base64: gif.base64 }));
+      return loopOf(video)
+        .then(({ type, base64 }) => sendTo(HOSTS, { filename: "cover." + type.replace("image/", ""), type, base64 }));
     })
     .catch((error) => {
       Ampify.log("cover: no animated cover, " + error);
-      return undefined;
+      return isTooHeavy(error) || isVideoTooBig(error) ? null : undefined;
     })
     .then((made) => {
-      // Without a video, asked again the next day (Apple adds them); after a failure, a few minutes later.
+      // Without a video of a size Ampify takes, asked again the next day (Apple adds them); after a failure, a few minutes later.
       if (made === null) rememberAnimation(motion, { cover: "", keptUntil: Date.now() + DAY_MS });
       else rememberAnimation(motion, made || { cover: "", keptUntil: Date.now() + RETRY_MS });
       show(Ampify.player.state());
@@ -672,7 +690,8 @@ function checkCovers(track, found) {
 }
 
 function show(state) {
-  const track = state && state.track;
+  // Apple's player gives the catalog's songs an id: without one it is a file of the user's. Windows' controls give none.
+  const track = state && state.track && { ...state.track, own: state.source === "apple" && !state.track.catalogId };
   if (!track || (!state.playing && !options.showPaused)) {
     Ampify.discord.clear();
     return;

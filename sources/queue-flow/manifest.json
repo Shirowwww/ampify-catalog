@@ -2,7 +2,7 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "queue-flow",
   "name": "Queue flow",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "extension",
   "author": "Shirowwww",
   "description": "A button of the playback bar that sorts the songs to come so that each one leads into the next, from Apple's own analysis of every song: close tempos, keys that sit together, no jump in energy or loudness. A second click puts the queue back.",

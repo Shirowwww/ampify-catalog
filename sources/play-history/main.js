@@ -87,7 +87,6 @@ const TOKEN_KEPT_MS = 7 * 86400000;  // the token lasts a few months: read again
 const RETRY_MS = 600000;
 const CATALOG_ID = /^\d{1,19}$/;
 const COLOR = /^#[0-9A-Fa-f]{6}$/;
-const DAY_MS = 86400000;
 
 const cut = (text) => String(text || "").trim().slice(0, MAX_NAME);
 
@@ -164,8 +163,9 @@ Ampify.player.on("trackchange", () => (current = null));
 // Discord presence does: the iTunes search misses many songs (explicit ones, French rap). The iTunes search is the
 // fallback when the token cannot be read.
 
-// The storefront of the Windows region ("fr-FR" -> "fr"); Apple Music redirects to the user's own.
+// The storefront of the user's country, else of the language ("fr-FR" -> "fr"); Apple Music redirects to the user's own.
 function storefront() {
+  if (Ampify.storefront) return Ampify.storefront;  // since Ampify 1.9.8
   const match = /[-_]([A-Za-z]{2})$/.exec(String(Ampify.locale || ""));
   return match ? match[1].toLowerCase() : "us";
 }
@@ -221,11 +221,13 @@ async function searchCatalog(entry) {
   });
 }
 
+// The same from the iTunes search; null when it could not be asked either.
 async function searchItunes(entry) {
   const query = entry.catalogId ? "lookup?id=" + entry.catalogId
     : "search?media=music&entity=song&limit=25&term=" + encodeURIComponent(searchWords(entry));
   const answer = parsed(await Ampify.http.get(ITUNES + query + "&country=" + storefront()));
-  return ((answer && answer.results) || []).filter((hit) => hit.trackName).map((hit) => ({
+  if (!answer) return null;
+  return (answer.results || []).filter((hit) => hit.trackName).map((hit) => ({
     trackName: hit.trackName, artistName: hit.artistName, albumName: hit.collectionName, trackId: hit.trackId,
     cover: String(hit.artworkUrl100 || "").replace(/\d+x\d+bb/, COVER_SIZE + "bb"), link: hit.trackViewUrl || "",
   }));
@@ -242,8 +244,9 @@ function matchOf(entry, hits) {
   return songs.find((hit) => entry.album && plain(hit.albumName) === plain(entry.album)) || songs[0];
 }
 
-// Fills the cover and link of the entries shown that have none, once per start; the page draws again as each one
-// arrives. Two at a time, under the four requests an element may have in flight.
+// Fills the cover and link of the entries shown that have none, once per start, or again the next time the page shows
+// one when nobody answered (no network). The page draws again as each one arrives. Two at a time, under the four
+// requests an element may have in flight.
 const asked = new Set();
 async function resolve(shown) {
   const missing = shown.filter((entry) => !(entry.cover && entry.link) && !asked.has(entry.at));
@@ -251,7 +254,9 @@ async function resolve(shown) {
   const next = async () => {
     const entry = missing.shift();
     if (!entry) return;
-    const hit = matchOf(entry, (await searchCatalog(entry)) || (await searchItunes(entry)));
+    const hits = (await searchCatalog(entry)) || (await searchItunes(entry));
+    if (!hits) asked.delete(entry.at);
+    const hit = hits && matchOf(entry, hits);
     if (hit) {
       const link = String(hit.link).startsWith(APPLE_MUSIC) ? hit.link : "";
       const cover = String(hit.cover).startsWith("https://") ? hit.cover : "";
@@ -278,7 +283,9 @@ const dayKey = (at) => new Date(at).toDateString();
 const DATE_ORDER = { en: "mdy", de: "dmy.", ja: "ymd/", zh: "ymd/", ko: "ymd." };
 function dayName(at) {
   if (dayKey(at) === dayKey(Date.now())) return t("today");
-  if (dayKey(at) === dayKey(Date.now() - DAY_MS)) return t("yesterday");
+  const now = new Date(Date.now());
+  // By the calendar: the day the clocks change has 23 or 25 hours.
+  if (dayKey(at) === dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1))) return t("yesterday");
   const date = new Date(at);
   const parts = { d: two(date.getDate()), m: two(date.getMonth() + 1), y: String(date.getFullYear()) };
   const order = DATE_ORDER[Ampify.i18n.language] || "dmy/";

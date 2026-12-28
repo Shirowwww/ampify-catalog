@@ -27,17 +27,19 @@ const motions = new Map();
 let wanted = "";  // the catalog id whose video is being looked for
 let shown = null;  // the video asked of Ampify, null for Apple's still covers
 
-// The web player's public token, kept a week in storage; null when it could not be read (asked again in an hour).
+// The web player's public token, kept a week in storage; null when its page gives none (asked again in an hour) or when
+// the network is down (asked again for the next song).
 function webToken() {
   const kept = Ampify.storage.get("webToken", null);
   if (kept && Date.now() < kept.until) return Promise.resolve(kept.token || null);
   return Ampify.http.get(WEB_PLAYER_PAGE)
     .then((page) => {
       const script = page.status === 200 ? (/\/assets\/index[~\w-]*\.js/.exec(page.text) || [])[0] : undefined;
-      return script ? Ampify.http.get(WEB_PLAYER + script) : { status: 0, text: "" };
+      return script ? Ampify.http.get(WEB_PLAYER + script) : { status: page.status, text: "" };
     })
     .then((answer) => {
       const token = answer.status === 200 ? (/eyJ[\w-]+\.eyJ[\w-]+\.[\w-]+/.exec(answer.text) || [])[0] : undefined;
+      if (answer.status === 0) return null;
       Ampify.storage.set("webToken", { token: token || null, until: Date.now() + (token ? TOKEN_KEPT_MS : HOUR_MS) });
       return token || null;
     });
@@ -91,7 +93,7 @@ function videoOf(master) {
 function albumMotion(catalogId) {
   return webToken().then((token) => {
     if (!token) return null;
-    const country = STOREFRONTS[Ampify.i18n.language] || "us";
+    const country = Ampify.storefront || STOREFRONTS[Ampify.i18n.language] || "us";
     const url = CATALOG + country + "/songs/" + catalogId +
       "?include=albums&fields[albums]=editorialVideo&extend[albums]=editorialVideo";
     const headers = { Authorization: "Bearer " + token, Origin: WEB_PLAYER };

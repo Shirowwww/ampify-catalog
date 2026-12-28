@@ -176,15 +176,18 @@ const same = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").
 // The library's entries for the song and its artist: the file Apple Music keeps, read once per song.
 function useLibrary(track) {
   const [found, setFound] = useState({ song: null, artistSongs: [] });
-  const key = track ? track.title + "|" + track.artist : "";
+  const key = track ? track.title + "|" + track.artist + "|" + track.album : "";
   useEffect(() => {
     if (!track) return undefined;
     let live = true;
     setFound({ song: null, artistSongs: [] });  // the previous song's year and credits would show under the new title
     Ampify.library.tracks().then((tracks) => {
       if (!live) return;
-      const song = tracks.find((x) => same(x.title, track.title) && same(x.artist, track.artist)) ||
-                   tracks.find((x) => same(x.title, track.title) && same(x.album, track.album)) || null;
+      // The same title by the same artist may be on several albums: the one playing first.
+      const titled = tracks.filter((x) => same(x.title, track.title));
+      const song = titled.find((x) => same(x.artist, track.artist) && same(x.album, track.album)) ||
+                   titled.find((x) => same(x.artist, track.artist)) ||
+                   titled.find((x) => same(x.album, track.album)) || null;
       const artistSongs = tracks.filter((x) => same(x.artist, track.artist) || same(x.albumArtist, track.artist));
       setFound({ song, artistSongs });
     }).catch((error) => Ampify.log("library not read: " + error));
@@ -259,8 +262,8 @@ function Header({ track, song }) {
   const details = [track.album, song && song.year ? String(song.year) : "", song && song.genre].filter(Boolean);
   return h("stack", { gap: 4 },
     h("text", { text: track.title, size: 22, weight: 800, ...ink(TEXT), maxLines: 2, ...goTo("album", t("openAlbum")) }),
-    h("text", { text: track.artist, size: 15, weight: 600, ...ink(SOFT), wrap: false,
-                ...goTo("artist", t("openArtist")) }),
+    track.artist ? h("text", { text: track.artist, size: 15, weight: 600, ...ink(SOFT), wrap: false,
+                               ...goTo("artist", t("openArtist")) }) : null,
     details.length ? h("text", { text: details.join(" · "), size: 13, ...ink(FAINT), wrap: false }) : null,
     // Scrolls the playlist or album on screen to the song's row, for a long list.
     CAN_GO ? h("button", { label: t("showInList"), variant: "tertiary", onClick: () => Ampify.ui.goTo("song") })
@@ -279,12 +282,12 @@ function ArtistCard({ track, artistSongs }) {
 }
 
 function CreditsCard({ track, song }) {
-  const facts = [h(Fact, { key: "p", label: t("performer"), value: track.artist })];
+  const facts = track.artist ? [h(Fact, { key: "p", label: t("performer"), value: track.artist })] : [];
   if (song && song.composer) facts.push(h(Fact, { key: "c", label: t("composer"), value: song.composer }));
   if (song && song.albumArtist && !same(song.albumArtist, track.artist)) {
     facts.push(h(Fact, { key: "a", label: t("albumArtist"), value: song.albumArtist }));
   }
-  return h(Card, { title: t("credits") }, facts);
+  return facts.length ? h(Card, { title: t("credits") }, facts) : null;
 }
 
 // Note names as each language writes them: do, ré, mi in the Romance languages and Russian, letters elsewhere.
@@ -407,7 +410,8 @@ function SongPanel() {
       // A line clicked: the song goes there.
       h("lyrics", { grow: true, size: 22, ...ink(TEXT), placeholder: t("noLyrics"),
                     onChange: (event) => Ampify.player.seek(Number(event.value)) })) : null,
-    shows("artist") ? h(ArtistCard, { track, artistSongs }) : null,
+    // Without a name (a file of one's own, a radio station), every unnamed song would count as this artist's.
+    shows("artist") && track.artist ? h(ArtistCard, { track, artistSongs }) : null,
     shows("credits") ? h(CreditsCard, { track, song }) : null,
     shows("queue") ? h(QueueCard, { items: queue }) : null);
 }

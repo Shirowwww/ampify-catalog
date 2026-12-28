@@ -205,8 +205,12 @@ async function sortQueue() {
   const analyses = await Ampify.music.analysis(ids.filter(Boolean));
   const songs = toCome.map((item) => edges(analyses[item.catalogId], item.durationMs));
   const playing = state.track ? edges(analyses[state.track.catalogId], state.durationMs) : null;
-  const order = plan(playing, songs).map((index) => toCome[index].id);
-  const before = { ids: toCome.map((item) => item.id) };
+  const planned = plan(playing, songs).map((index) => toCome[index].id);
+  // Apple takes a moment to answer: a song may have started, or the queue changed, meanwhile.
+  const still = new Set(readQueue().toCome.map((item) => item.id));
+  const order = planned.filter((id) => still.has(id));
+  if (order.length < 2) return t("nothing");
+  const before = { ids: toCome.map((item) => item.id).filter((id) => still.has(id)) };
   const { done, moved } = arrange(order);
   if (moved > 0) sortedFrom = before;  // a sort stopped halfway can be put back too
   if (!done) return t("failed", { reason: "Apple Music refused a move" });

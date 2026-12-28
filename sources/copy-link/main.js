@@ -22,8 +22,16 @@ Ampify.ui.menu.addItem("context", {
   },
 });
 
-Ampify.keyboard.bind("Ctrl+Alt+C", () => {
+function copyPlaying() {
   const { track, positionMs } = Ampify.player.state();
   if (!track) return;
-  Ampify.clipboard.copy(track.title + " - " + track.artist + " (" + Ampify.player.formatTime(positionMs) + ")");
-});
+  const name = [track.title, track.artist].filter(Boolean).join(" - ");
+  Ampify.clipboard.copy(name + " (" + Ampify.player.formatTime(positionMs) + ")");
+}
+
+// bind() throws when another program holds the shortcut: the menu entry still works.
+try {
+  Ampify.keyboard.bind("Ctrl+Alt+C", copyPlaying);
+} catch (error) {
+  Ampify.log(error.message);
+}
