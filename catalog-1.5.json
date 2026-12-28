@@ -6782,7 +6782,65 @@
       "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fullscreen-background-1.0.0.zip",
       "sha256": "ff8a55b4f89db3877c11509da3a842b509cc07b2ec19137770d826d5ef56872f",
       "permissions": [],
-      "minAmpify": "1.6.2"
+      "minAmpify": "1.6.2",
+      "newer": [
+        {
+          "id": "fullscreen-background",
+          "name": "Full-screen background",
+          "version": "1.0.1",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "Apple's full-screen player on a plain background instead of its moving artwork: pure black for OLED screens, dark grey, a dark colour of the song's artwork, or a colour of your own.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Fond du plein écran",
+              "description": "Le lecteur plein écran d'Apple sur un fond uni au lieu de sa pochette animée : noir pur pour les écrans OLED, gris foncé, une couleur sombre de la pochette du morceau, ou une couleur à vous."
+            },
+            "de": {
+              "name": "Vollbild-Hintergrund",
+              "description": "Apples Vollbild-Player auf einem einfarbigen Hintergrund statt des bewegten Covers: reines Schwarz für OLED-Bildschirme, Dunkelgrau, eine dunkle Farbe aus dem Cover des Titels oder eine eigene Farbe."
+            },
+            "es": {
+              "name": "Fondo de pantalla completa",
+              "description": "El reproductor a pantalla completa de Apple sobre un fondo liso en lugar de su portada animada: negro puro para pantallas OLED, gris oscuro, un color oscuro de la portada de la canción o un color propio."
+            },
+            "pt": {
+              "name": "Fundo da tela cheia",
+              "description": "O player em tela cheia da Apple sobre um fundo liso em vez da capa animada: preto puro para telas OLED, cinza-escuro, uma cor escura da capa da música ou uma cor sua."
+            },
+            "ru": {
+              "name": "Фон полноэкранного плеера",
+              "description": "Полноэкранный плеер Apple на однотонном фоне вместо движущейся обложки: чистый чёрный для OLED-экранов, тёмно-серый, тёмный цвет обложки трека или свой цвет."
+            },
+            "ja": {
+              "name": "フルスクリーンの背景",
+              "description": "Apple のフルスクリーンプレーヤーの背景を、動くアートワークの代わりに単色にします。OLED 画面向けの純粋な黒、ダークグレー、曲のアートワークの暗い色、または好きな色を選べます。"
+            },
+            "zh": {
+              "name": "全屏背景",
+              "description": "让 Apple 的全屏播放器使用纯色背景，而不是动态封面：适合 OLED 屏幕的纯黑、深灰、歌曲封面的深色，或自定义颜色。"
+            },
+            "it": {
+              "name": "Sfondo a schermo intero",
+              "description": "Il lettore a schermo intero di Apple su uno sfondo uniforme invece della copertina animata: nero puro per gli schermi OLED, grigio scuro, un colore scuro della copertina del brano o un colore a scelta."
+            },
+            "ko": {
+              "name": "전체 화면 배경",
+              "description": "Apple 전체 화면 플레이어의 배경을 움직이는 커버 대신 단색으로 바꿉니다. OLED 화면을 위한 완전한 검정, 진한 회색, 곡 커버의 어두운 색, 또는 원하는 색을 고를 수 있습니다."
+            }
+          },
+          "tags": [
+            "fullscreen",
+            "oled"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fullscreen-background-1.0.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fullscreen-background-1.0.1.zip",
+          "sha256": "dbbd42a319b681594aa68561ad685f494e26c7fc5c5992f484eabc690e8e9607",
+          "permissions": [],
+          "minAmpify": "1.6.2"
+        }
+      ]
     },
     {
       "id": "glass",
@@ -8933,6 +8991,62 @@
           "sha256": "ca441b649a66b59a3330baa8fa6cf805b445d3e15c3f735f1d525c4827c2f7db",
           "permissions": [],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "minimal-fullscreen",
+          "name": "Minimal full screen",
+          "version": "1.0.4",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "Apple's full-screen player with less around the artwork: hide the title and artist, the times or the lyrics, and show the buttons only under the pointer, on top of any theme.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Plein écran épuré",
+              "description": "Le lecteur plein écran d'Apple avec moins de choses autour de la pochette : masquer le titre et l'artiste, les temps ou les paroles, et n'afficher les boutons que sous le pointeur, par-dessus n'importe quel thème."
+            },
+            "de": {
+              "name": "Schlichter Vollbildmodus",
+              "description": "Apples Vollbild-Player mit weniger um das Cover: Titel und Interpret, Zeiten oder Liedtext ausblenden und die Tasten nur unter dem Zeiger zeigen, mit jedem Design."
+            },
+            "es": {
+              "name": "Pantalla completa mínima",
+              "description": "El reproductor a pantalla completa de Apple con menos alrededor de la portada: ocultar el título y el artista, los tiempos o la letra, y mostrar los botones solo bajo el puntero, con cualquier tema."
+            },
+            "pt": {
+              "name": "Tela cheia mínima",
+              "description": "O player em tela cheia da Apple com menos em volta da capa: ocultar o título e o artista, os tempos ou a letra, e mostrar os botões só sob o ponteiro, com qualquer tema."
+            },
+            "ru": {
+              "name": "Минимальный полный экран",
+              "description": "Полноэкранный плеер Apple с меньшим количеством элементов вокруг обложки: скрыть название и исполнителя, время или текст песни и показывать кнопки только под указателем, поверх любой темы."
+            },
+            "ja": {
+              "name": "ミニマルなフルスクリーン",
+              "description": "Apple のフルスクリーンプレーヤーのカバーの周りをすっきりさせます。曲名とアーティスト、時間、歌詞を隠し、ボタンはポインターの下でだけ表示できます。どのテーマにも重ねられます。"
+            },
+            "zh": {
+              "name": "极简全屏",
+              "description": "让 Apple 的全屏播放器封面周围更简洁：隐藏歌名和艺人、时间或歌词，按钮只在指针下显示，可叠加在任何主题上。"
+            },
+            "it": {
+              "name": "Schermo intero essenziale",
+              "description": "Il lettore a schermo intero di Apple con meno elementi attorno alla copertina: nascondi titolo e artista, i tempi o i testi, e mostra i pulsanti solo sotto il puntatore, sopra qualsiasi tema."
+            },
+            "ko": {
+              "name": "미니멀 전체 화면",
+              "description": "커버 주변을 단순하게 만든 Apple의 전체 화면 플레이어입니다. 제목과 아티스트, 시간, 가사를 숨기고 버튼은 포인터 아래에서만 표시할 수 있으며, 어떤 테마 위에서도 작동합니다."
+            }
+          },
+          "tags": [
+            "fullscreen",
+            "minimal"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/minimal-fullscreen-1.0.4.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/minimal-fullscreen-1.0.4.zip",
+          "sha256": "a265f81522936388894a65fe4863025bda1493e6062bc7daa5180b727fd6fca4",
+          "permissions": [],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -9760,6 +9874,70 @@
             "network:itunes.apple.com"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "play-history",
+          "name": "Play history",
+          "version": "1.0.2",
+          "kind": "app",
+          "author": "Shirowwww",
+          "description": "Every song played on this PC, newest first, stations such as Discovery included: Apple Music shows no history for them. Each line opens the song in Apple Music.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Historique d'écoute",
+              "description": "Tous les morceaux écoutés sur ce PC, du plus récent au plus ancien, stations comme Discovery comprises : Apple Music n'en garde aucun historique. Chaque ligne ouvre le morceau dans Apple Music."
+            },
+            "de": {
+              "name": "Wiedergabeverlauf",
+              "description": "Alle Titel, die auf diesem PC liefen, die neuesten zuerst, auch aus Sendern wie Discovery, für die Apple Music keinen Verlauf zeigt. Jede Zeile öffnet den Titel in Apple Music."
+            },
+            "es": {
+              "name": "Historial de reproducción",
+              "description": "Todas las canciones que sonaron en este PC, de la más reciente a la más antigua, incluidas emisoras como Discovery, de las que Apple Music no muestra historial. Cada línea abre la canción en Apple Music."
+            },
+            "pt": {
+              "name": "Histórico de reprodução",
+              "description": "Todas as músicas tocadas neste PC, da mais recente à mais antiga, incluindo estações como Discovery, das quais o Apple Music não mostra histórico. Cada linha abre a música no Apple Music."
+            },
+            "ru": {
+              "name": "История прослушивания",
+              "description": "Все треки, сыгранные на этом ПК, от новых к старым, включая станции вроде Discovery, для которых Apple Music не показывает историю. Каждая строка открывает трек в Apple Music."
+            },
+            "ja": {
+              "name": "再生履歴",
+              "description": "この PC で再生したすべての曲を新しい順に表示します。Apple Music が履歴を残さない Discovery などのステーションも含みます。各行から曲を Apple Music で開けます。"
+            },
+            "zh": {
+              "name": "播放历史",
+              "description": "在这台电脑上播放过的所有歌曲，从新到旧，包括 Apple Music 不显示历史的 Discovery 等电台。点击任一行即可在 Apple Music 中打开该歌曲。"
+            },
+            "it": {
+              "name": "Cronologia di ascolto",
+              "description": "Tutti i brani ascoltati su questo PC, dal più recente, incluse le stazioni come Discovery, di cui Apple Music non mostra la cronologia. Ogni riga apre il brano in Apple Music."
+            },
+            "ko": {
+              "name": "재생 기록",
+              "description": "이 PC에서 재생한 모든 곡을 최신순으로 보여 줍니다. Apple Music이 기록을 남기지 않는 Discovery 같은 스테이션도 포함됩니다. 각 줄을 누르면 Apple Music에서 곡이 열립니다."
+            }
+          },
+          "tags": [
+            "history",
+            "stations"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/play-history-1.0.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/play-history-1.0.2.zip",
+          "sha256": "4f736e069c7ce787994c542bbcf77f0f2f492d1c78293ebac4b0e0a79e11da2b",
+          "permissions": [
+            "player.read",
+            "storage",
+            "ui.page",
+            "ui.sidebar",
+            "network:music.apple.com",
+            "network:amp-api.music.apple.com",
+            "network:itunes.apple.com"
+          ],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -10158,6 +10336,63 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/queue-flow-1.0.1.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/queue-flow-1.0.1.zip",
           "sha256": "49d184f9e985dffa107a48ed4c0514bacc7ece5aadc5a45a8d60ee3110365a51",
+          "permissions": [
+            "player.read",
+            "player.control",
+            "ui.playbar",
+            "notifications"
+          ],
+          "minAmpify": "1.6.0"
+        },
+        {
+          "id": "queue-flow",
+          "name": "Queue flow",
+          "version": "1.0.2",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "A button of the playback bar that sorts the songs to come so that each one leads into the next, from Apple's own analysis of every song: close tempos, keys that sit together, no jump in energy or loudness. A second click puts the queue back.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "File fluide",
+              "description": "Un bouton de la barre de lecture qui trie les morceaux à venir pour que chacun mène au suivant, d'après l'analyse qu'Apple fait de chaque morceau : tempos proches, tonalités qui vont ensemble, pas de saut d'énergie ni de volume. Un second clic remet la file comme avant."
+            },
+            "de": {
+              "name": "Fließende Warteschlange",
+              "description": "Eine Taste der Wiedergabeleiste, die die kommenden Titel so sortiert, dass jeder in den nächsten führt, nach Apples eigener Analyse jedes Titels: ähnliche Tempi, passende Tonarten, keine Sprünge bei Energie oder Lautstärke. Ein zweiter Klick stellt die Warteschlange wieder her."
+            },
+            "es": {
+              "name": "Cola fluida",
+              "description": "Un botón de la barra de reproducción que ordena las próximas canciones para que cada una lleve a la siguiente, según el análisis de Apple de cada canción: tempos cercanos, tonalidades que encajan, sin saltos de energía ni de volumen. Un segundo clic restaura la cola."
+            },
+            "pt": {
+              "name": "Fila fluida",
+              "description": "Um botão da barra de reprodução que ordena as próximas músicas para que cada uma leve à seguinte, segundo a análise da Apple de cada música: andamentos próximos, tons que combinam, sem saltos de energia ou volume. Um segundo clique restaura a fila."
+            },
+            "ru": {
+              "name": "Плавная очередь",
+              "description": "Кнопка панели воспроизведения, которая упорядочивает следующие песни так, чтобы каждая вела к следующей, по собственному анализу Apple: близкие темпы, сочетающиеся тональности, без скачков энергии и громкости. Повторное нажатие возвращает очередь."
+            },
+            "ja": {
+              "name": "なめらかキュー",
+              "description": "Apple による各曲の解析をもとに、次に再生する曲が自然につながるように並べ替える再生バーのボタンです。近いテンポ、合うキー、エネルギーや音量の急な変化なし。もう一度押すと元の順に戻ります。"
+            },
+            "zh": {
+              "name": "流畅队列",
+              "description": "播放栏上的一个按钮，根据 Apple 对每首歌的分析排列接下来的歌曲，让每首自然衔接下一首：速度相近、调性相合、能量和音量不突变。再点一次即可恢复队列。"
+            },
+            "it": {
+              "name": "Coda fluida",
+              "description": "Un pulsante della barra di riproduzione che ordina i prossimi brani perché ognuno porti al successivo, secondo l'analisi di Apple di ogni brano: tempi vicini, tonalità che si accordano, nessun salto di energia o di volume. Un secondo clic ripristina la coda."
+            },
+            "ko": {
+              "name": "매끄러운 대기열",
+              "description": "Apple의 곡 분석을 바탕으로 다음 곡들이 자연스럽게 이어지도록 정렬하는 재생 막대 버튼입니다. 비슷한 템포, 어울리는 조성, 에너지와 볼륨의 급변 없음. 한 번 더 누르면 대기열이 원래대로 돌아갑니다."
+            }
+          },
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/queue-flow-1.0.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/queue-flow-1.0.2.zip",
+          "sha256": "ac37dc29414c4d2ee0d702aa452cd549f76f517d9fd9beeef2711ebe76d5cbc6",
           "permissions": [
             "player.read",
             "player.control",
@@ -12273,6 +12508,66 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.1.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.1.zip",
           "sha256": "3c4d7699ede4402acf8ff02bfe74a6534396f0ae15fb77fb471e554a41291e35",
+          "permissions": [
+            "ui.panel",
+            "ui.playbar",
+            "ui.window",
+            "player.read",
+            "player.control",
+            "library.read",
+            "storage"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "song-panel",
+          "name": "Song panel",
+          "version": "1.5.2",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "A button of the playback bar that slides in a column about the song playing: a large cover, the lyrics lit word by word, its tempo, key and mood, the album with its year and genre, the artist, the credits and what comes next.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Panneau du morceau",
+              "description": "Un bouton de la barre de lecture qui fait glisser une colonne sur le morceau en cours : une grande pochette, les paroles qui s'allument mot par mot, son tempo, sa tonalité et son humeur, l'album avec son année et son genre, l'artiste, les crédits et la suite de la file."
+            },
+            "de": {
+              "name": "Titelleiste",
+              "description": "Eine Taste in der Wiedergabeleiste, die eine Spalte zum laufenden Titel hereinschiebt: großes Cover, Songtext Wort für Wort, das Album mit Jahr und Genre, der Künstler, die Mitwirkenden und was als Nächstes kommt."
+            },
+            "es": {
+              "name": "Panel de la canción",
+              "description": "Un botón de la barra de reproducción que desliza una columna sobre la canción que suena: una portada grande, la letra iluminada palabra por palabra, el álbum con su año y género, el artista, los créditos y lo que viene después."
+            },
+            "pt": {
+              "name": "Painel da música",
+              "description": "Um botão da barra de reprodução que desliza uma coluna sobre a música que está tocando: capa grande, letra acesa palavra por palavra, o álbum com ano e gênero, o artista, os créditos e o que vem a seguir."
+            },
+            "ru": {
+              "name": "Панель песни",
+              "description": "Кнопка на панели воспроизведения выдвигает колонку о текущей песне: большая обложка, текст, подсвечиваемый по словам, альбом с годом и жанром, исполнитель, авторы и что будет дальше."
+            },
+            "ja": {
+              "name": "曲パネル",
+              "description": "再生バーのボタンで、再生中の曲の列がスライドして開きます。大きなアートワーク、単語ごとに光る歌詞、年とジャンル付きのアルバム、アーティスト、クレジット、次に再生される曲。"
+            },
+            "zh": {
+              "name": "歌曲面板",
+              "description": "播放栏上的一个按钮，滑出一列显示正在播放的歌曲：大封面、逐字点亮的歌词、带年份和流派的专辑、艺人、制作人员以及接下来播放的内容。"
+            },
+            "it": {
+              "name": "Pannello del brano",
+              "description": "Un pulsante della barra di riproduzione che fa scorrere una colonna sul brano in riproduzione: una grande copertina, i testi illuminati parola per parola, l'album con anno e genere, l'artista, i crediti e cosa viene dopo."
+            },
+            "ko": {
+              "name": "곡 패널",
+              "description": "재생 바의 버튼으로, 재생 중인 곡에 대한 열을 옆에서 밀어 넣습니다. 큰 커버, 단어별로 밝아지는 가사, 연도와 장르가 있는 앨범, 아티스트, 크레딧, 다음 곡이 나옵니다."
+            }
+          },
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.2.zip",
+          "sha256": "a7f85332c54f05f29422abe55cc3222298b457bb00a5ba15870c4c0056f85bb7",
           "permissions": [
             "ui.panel",
             "ui.playbar",

@@ -2393,6 +2393,24 @@
           "sha256": "ca441b649a66b59a3330baa8fa6cf805b445d3e15c3f735f1d525c4827c2f7db",
           "permissions": [],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "minimal-fullscreen",
+          "name": "Minimal full screen",
+          "version": "1.0.4",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "Apple's full-screen player with less around the artwork: hide the title and artist, the times or the lyrics, and show the buttons only under the pointer, on top of any theme.",
+          "kitApi": "1.0",
+          "tags": [
+            "fullscreen",
+            "minimal"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/minimal-fullscreen-1.0.4.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/minimal-fullscreen-1.0.4.zip",
+          "sha256": "a265f81522936388894a65fe4863025bda1493e6062bc7daa5180b727fd6fca4",
+          "permissions": [],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -2656,6 +2674,32 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/play-history-1.0.1.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/play-history-1.0.1.zip",
           "sha256": "4028d8109441af9d4c6fdc514ce1e38ca424f7c4f5de08df801bff1eb209918a",
+          "permissions": [
+            "player.read",
+            "storage",
+            "ui.page",
+            "ui.sidebar",
+            "network:music.apple.com",
+            "network:amp-api.music.apple.com",
+            "network:itunes.apple.com"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "play-history",
+          "name": "Play history",
+          "version": "1.0.2",
+          "kind": "app",
+          "author": "Shirowwww",
+          "description": "Every song played on this PC, newest first, stations such as Discovery included: Apple Music shows no history for them. Each line opens the song in Apple Music.",
+          "kitApi": "1.0",
+          "tags": [
+            "history",
+            "stations"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/play-history-1.0.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/play-history-1.0.2.zip",
+          "sha256": "4f736e069c7ce787994c542bbcf77f0f2f492d1c78293ebac4b0e0a79e11da2b",
           "permissions": [
             "player.read",
             "storage",
@@ -3332,6 +3376,28 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.1.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.1.zip",
           "sha256": "3c4d7699ede4402acf8ff02bfe74a6534396f0ae15fb77fb471e554a41291e35",
+          "permissions": [
+            "ui.panel",
+            "ui.playbar",
+            "ui.window",
+            "player.read",
+            "player.control",
+            "library.read",
+            "storage"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "song-panel",
+          "name": "Song panel",
+          "version": "1.5.2",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "A button of the playback bar that slides in a column about the song playing: a large cover, the lyrics lit word by word, its tempo, key and mood, the album with its year and genre, the artist, the credits and what comes next.",
+          "kitApi": "1.0",
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.2.zip",
+          "sha256": "a7f85332c54f05f29422abe55cc3222298b457bb00a5ba15870c4c0056f85bb7",
           "permissions": [
             "ui.panel",
             "ui.playbar",
