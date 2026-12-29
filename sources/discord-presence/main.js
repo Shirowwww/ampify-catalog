@@ -12,12 +12,15 @@
 // Music Presence does: through the API of Apple Music's web player, with the public token that its page carries
 // (read again every few weeks), since Apple's public iTunes Search API leaves out explicit songs. Without that token,
 // the iTunes search; a song Apple's search misses is looked up on Deezer's public API: its cover, and a song.link
-// page for the other platforms. A track none knows (a file of your own) has its cover read from Windows and, if
-// "Share covers the catalog does not know" is on, sent to a free host that deletes it later (envs.sh, 70 days; else
+// page for the other platforms. A cover of the user's own (in a file, or set for a song of the catalog) is read from
+// Windows and, if "Put your own covers online" is on, sent to a free host that deletes it later (envs.sh, 70 days; else
 // x0.at, about 100 days for a cover; else litterbox.catbox.moe, 3 days): Discord only shows an image that is on the web.
 // With "Animated covers" on, an album's motion artwork (a video on Apple's host) is made a WebP on the PC
 // (Ampify.http.webpFromVideo, a GIF on an Ampify that lacks it) and goes to the same hosts, once per album, or to
 // pomf.lain.la, which keeps it for good.
+//
+// It runs beside Apple's player, which gives the song's catalog id: the media controls of Windows, all that Apple
+// Music's other process has, give neither the id nor a new song's title and length together.
 
 // The Discord application: its id is public, Discord only uses it to name the status and find its images.
 const DEFAULT_CLIENT_ID = "1566762712413904957";
@@ -94,9 +97,14 @@ const GIFS = [
 const MAKES_WEBP = typeof Ampify.http.webpFromVideo === "function";
 const LOOPS = MAKES_WEBP ? WEBPS : GIFS;
 const MAX_ANIMATIONS = 100;  // albums whose animated cover is kept in storage
-const SETTLE_MS = 2000;  // Windows takes a moment to show the new track's cover
+const SETTLE_MS = 500;  // for Windows to show the new track's cover
+// The mean distance between the main colours of two images (0 to 441) past which they are two covers. One cover, read
+// from the catalog and from the player, measured 0.6 to 6.5 on 28 songs; two covers, 16 at least.
+const OTHER_COVER = 11;
 const CHECK_MS = HOUR_MS;  // how long a link that answered is trusted
-const COVER_WAIT_MS = 3000;  // how long a new track waits for its cover before it shows with the logo
+const COVER_WAIT_MS = 3000;  // how long a new track waits for its cover and length before it shows without them
+const CLEAR_WAIT_MS = 1000;  // when another album starts, Apple's player has no song for a moment
+const SAME_DATE_MS = 2000;  // a start or an end moved by less is the same progress bar
 const MAX_REMEMBERED = 200;  // tracks whose lookup is kept in storage
 // The Apple store of each language (English: the US one), for an Ampify older than 1.9.8.
 const STOREFRONTS = { fr: "fr", de: "de", es: "es", pt: "br", ru: "ru", ja: "jp", zh: "cn", it: "it", ko: "kr" };
@@ -151,12 +159,23 @@ const options = {
 // "lookups" held, before 1.0, a day of "not found" for every explicit song: dropped, they are asked again.
 // "lookups.1" held covers of another edition of the album: dropped, they are looked up again.
 // "lookups.2" held links to the US store, and another song's cover for files of one's own: the same.
-const LOOKUPS_KEY = "lookups.3";
+// "lookups.3" held another version of the album, the clean one for the explicit one: the same.
+const LOOKUPS_KEY = "lookups.4";
+Ampify.storage.remove("lookups.3");
 Ampify.storage.remove("lookups.2");
 Ampify.storage.remove("lookups.1");
 Ampify.storage.remove("lookups");
 const lookups = new Map(Object.entries(Ampify.storage.get(LOOKUPS_KEY, {})));
 const asking = new Set();
+
+// Two versions of an album have the same names, and so the same track id: the catalog's id tells them apart. A file of
+// the user's is kept apart from a track whose source did not say what it is.
+const keyOf = (track) => track.catalogId || (track.own ? "own." : "") + track.id;
+
+function isPlaying(track) {
+  const now = Ampify.player.state().track;
+  return Boolean(now) && now.id === track.id && now.catalogId === track.catalogId;
+}
 
 // Lower case, without accents or punctuation, in any script: "Beyoncé - Halo (Live)" ~ "beyonce halo live",
 // and a Japanese or Cyrillic title keeps its letters.
@@ -193,18 +212,18 @@ function bestMatch(results, track) {
   return songs.sort((a, b) => score(b) - score(a))[0] || null;
 }
 
-// What is known of a track: its catalog entry, an uploaded cover, null when neither, undefined when not asked yet.
+// What is known of a track: its catalog entry, the user's own cover (mine), neither, or undefined when not asked yet.
 // An entry kept from before animated covers were on has no motion artwork field: asked again once, for its album's.
 function known(track) {
-  const found = lookups.get(track.id);
+  const found = lookups.get(keyOf(track));
   if (found && found.keptUntil && Date.now() > found.keptUntil) return undefined;
   if (found && options.animatedCovers && found.songId && !found.keptUntil && !("motion" in found)) return undefined;
   return found;
 }
 
-function remember(id, found) {
-  lookups.delete(id);
-  lookups.set(id, found);
+function remember(key, found) {
+  lookups.delete(key);
+  lookups.set(key, found);
   while (lookups.size > MAX_REMEMBERED) lookups.delete(lookups.keys().next().value);
   Ampify.storage.set(LOOKUPS_KEY, Object.fromEntries(lookups));
 }
@@ -251,47 +270,62 @@ function webToken() {
     });
 }
 
-// The track in Apple Music's catalog, with its artist's page: null when the catalog does not have it, undefined when
-// it could not be asked (no token, or a refused one: an old one is read again next time, a fresh one in a day).
-function searchCatalog(track) {
-  return webToken().then(({ token, fresh }) => {
-    if (!token) return undefined;
-    // Each song's album comes with its motion artwork only (about 13 KB more for the 25 songs).
-    const url = CATALOG + storefront() + "/search?types=songs&limit=25&include[songs]=artists,albums" +
-      "&fields[albums]=editorialVideo&extend[albums]=editorialVideo&term=" + encodeURIComponent(searchWords(track));
-    const headers = { Authorization: "Bearer " + token, Origin: WEB_PLAYER };
-    return Ampify.http.get(url, { headers }).then((answer) => {
-      if (answer.status === 401 || answer.status === 403) {
-        if (fresh) Ampify.storage.set("webToken", { token: null, until: Date.now() + DAY_MS });
-        else Ampify.storage.remove("webToken");
-      }
-      const parsed = answerOf(answer, "Apple Music");
-      if (!parsed) return undefined;
-      const songs = ((parsed.results || {}).songs || {}).data || [];
-      const results = songs.map((song) => {
-        const about = song.attributes || {};
-        const artist = (((song.relationships || {}).artists || {}).data || [])[0] || {};
-        const album = (((song.relationships || {}).albums || {}).data || [])[0] || {};
-        const video = (album.attributes || {}).editorialVideo || {};
-        return {
-          trackName: about.name, artistName: about.artistName, collectionName: about.albumName,
-          cover: String((about.artwork || {}).url || "").replace("{w}x{h}", "600x600"),
-          song: about.url || "", artist: (artist.attributes || {}).url || "", songId: song.id || 0,
-          motion: https((video.motionDetailSquare || video.motionSquareVideo1x1 || {}).video),
-        };
-      });
+// Each song comes with its artist and its album, the album with its motion artwork only (about 13 KB more for 25 songs).
+const SONG_PARTS = "include[songs]=artists,albums&fields[albums]=editorialVideo&extend[albums]=editorialVideo";
+
+// What the catalog of the user's country answers: {} for something it does not have, undefined when it could not be
+// asked (a refused token: an old one is read again next time, a fresh one in a day).
+function askCatalog(path, { token, fresh }) {
+  const headers = { Authorization: "Bearer " + token, Origin: WEB_PLAYER };
+  return Ampify.http.get(CATALOG + storefront() + path, { headers }).then((answer) => {
+    if (answer.status === 401 || answer.status === 403) {
+      if (fresh) Ampify.storage.set("webToken", { token: null, until: Date.now() + DAY_MS });
+      else Ampify.storage.remove("webToken");
+    }
+    return answer.status === 404 ? {} : answerOf(answer, "Apple Music");
+  });
+}
+
+function catalogSong(song) {
+  const about = song.attributes || {};
+  const artist = (((song.relationships || {}).artists || {}).data || [])[0] || {};
+  const album = (((song.relationships || {}).albums || {}).data || [])[0] || {};
+  const video = (album.attributes || {}).editorialVideo || {};
+  return {
+    trackName: about.name, artistName: about.artistName, collectionName: about.albumName,
+    cover: String((about.artwork || {}).url || "").replace("{w}x{h}", "600x600"),
+    song: about.url || "", artist: (artist.attributes || {}).url || "", songId: song.id || 0,
+    motion: https((video.motionDetailSquare || video.motionSquareVideo1x1 || {}).video),
+  };
+}
+
+// The song in Apple Music's catalog: the very one playing when its id is known, else the one that has its names. null
+// when the catalog does not have it, undefined when it could not be asked.
+function catalogMatch(track, access) {
+  const byId = track.catalogId
+    ? askCatalog("/songs/" + encodeURIComponent(track.catalogId) + "?" + SONG_PARTS, access) : Promise.resolve({});
+  return byId.then((parsed) => {
+    if (!parsed) return undefined;
+    if ((parsed.data || [])[0]) return catalogSong(parsed.data[0]);
+    const path = "/search?types=songs&limit=25&" + SONG_PARTS + "&term=" + encodeURIComponent(searchWords(track));
+    return askCatalog(path, access).then((answer) => {
+      if (!answer) return undefined;
+      const results = (((answer.results || {}).songs || {}).data || []).map(catalogSong);
       const match = bestMatch(results, track);
-      if (!match) {
-        Ampify.log("cover: not in Apple Music's catalog (" + results.length + " results)");
-        return null;
-      }
-      return {
-        cover: match.cover, song: match.song, artist: match.artist,
-        album: match.song.replace(/\?i=\d+$/, ""),  // the song's page is its album's, at the song
-        songId: match.songId, motion: match.motion,
-      };
+      if (!match) Ampify.log("cover: not in Apple Music's catalog (" + results.length + " results)");
+      return match;
     });
   });
+}
+
+function searchCatalog(track) {
+  return webToken()
+    .then((access) => (access.token ? catalogMatch(track, access) : undefined))
+    .then((match) => match && {
+      cover: match.cover, song: match.song, artist: match.artist,
+      album: match.song.replace(/\?i=\d+$/, ""),  // the song's page is its album's, at the song
+      songId: match.songId, motion: match.motion,
+    });
 }
 
 // The catalog entry of the track, null when the catalog does not have it, undefined when it could not be asked.
@@ -358,24 +392,32 @@ function search(track) {
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// The cover Windows shows for the track, put on the web. null without a cover, undefined when it could not be sent.
+const READS_COLOURS = Boolean(Ampify.color) && typeof Ampify.color.playing === "function";
+
+// The main colours of the cover Windows shows for the track, null without one or once another track plays.
+function playersColours(track) {
+  if (!READS_COLOURS || !isPlaying(track)) return Promise.resolve(null);
+  return Ampify.color.playing().then((colours) => (colours && isPlaying(track) ? colours.palette : null));
+}
+
+// The cover Windows shows for the track, put on the web: { cover, keptUntil, colours }. null without a cover, undefined
+// when it could not be sent.
 function upload(track) {
   return wait(SETTLE_MS)
-    .then(() => {
-      const now = Ampify.player.state().track;
-      return now && now.id === track.id ? Ampify.player.artwork() : undefined;  // the track changed meanwhile
-    })
+    .then(() => (isPlaying(track) ? Ampify.player.artwork() : undefined))  // undefined: the track changed meanwhile
     .then((cover) => {
       if (cover === undefined) Ampify.log("cover: the track changed before its cover could be read");
       if (cover === null) Ampify.log("cover: Windows shows no cover for this track");
       if (!cover) return cover;
-      const now = Ampify.player.state().track;
-      if (!now || now.id !== track.id) return undefined;  // the cover read may already be the next track's
+      if (!isPlaying(track)) return undefined;  // the cover read may already be the next track's
       const extension = cover.type === "image/png" ? "png" : "jpg";
       const file = { filename: "cover." + extension, type: cover.type, base64: cover.base64 };
-      return sendTo(HOSTS.filter((host) => !host.keepsForGood), file);
+      return playersColours(track).then((colours) =>
+        sendTo(HOSTS.filter((host) => !host.keepsForGood), file).then((sent) => sent && { ...sent, colours }));
     });
 }
+
+const onAppleImages = (url) => onDomain(String(url || ""), "mzstatic.com");
 
 // True for an https link on `domain` or one of its subdomains.
 function onDomain(url, domain) {
@@ -461,21 +503,87 @@ function sendTo([host, ...others], file) {
 }
 
 function lookUp(track) {
-  if (asking.has(track.id) || !track.title) return;
-  asking.add(track.id);
+  const key = keyOf(track);
+  if (asking.has(key) || !track.title) return;
+  asking.add(key);
   search(track)
-    .then((found) => (found === null && options.shareCovers && options.showCover ? upload(track) : found))
+    .then((found) => (found === null && options.shareCovers && options.showCover
+      ? upload(track).then((mine) => mine && { mine, keptUntil: mine.keptUntil }) : found))
     .catch((error) => {  // too many requests at once, or a host that refused
       Ampify.log("cover: lookup failed, " + error);
       return undefined;
     })
     .then((found) => {
+      const { mine } = lookups.get(key) || {};  // the user's own cover outlives a new lookup
       // Nothing found is asked again the next day (the catalog grows), a failure after a few minutes.
-      if (found === undefined) remember(track.id, { keptUntil: Date.now() + RETRY_MS });
-      else remember(track.id, found || { keptUntil: Date.now() + DAY_MS });
+      const answer = found || { keptUntil: Date.now() + (found === undefined ? RETRY_MS : DAY_MS) };
+      remember(key, mine ? { mine, ...answer } : answer);
       show(Ampify.player.state());
     })
-    .finally(() => asking.delete(track.id));
+    .finally(() => asking.delete(key));
+}
+
+// --- A cover of the user's own ---------------------------------------------------------------------------------------
+
+// Apple Music lets the user set another cover for a song of the catalog, and a file comes with its own. It is told from
+// the catalog's by its colours, once per play, and goes on the web as { cover, keptUntil, colours } in the entry's `mine`.
+function mineOf(found) {
+  const mine = found && found.mine;
+  return mine && options.shareCovers && Date.now() < mine.keptUntil ? mine : undefined;
+}
+
+const channels = (hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+
+// How far the colours of `from` are from their nearest one in `to`, each counting by the part of the image it fills.
+function strays(from, to) {
+  const near = to.map((swatch) => channels(swatch.color));
+  const all = from.reduce((sum, swatch) => sum + swatch.population, 0);
+  return from.reduce((sum, swatch) => {
+    const own = channels(swatch.color);
+    const nearest = Math.min(...near.map((other) => Math.hypot(...other.map((value, i) => value - own[i]))));
+    return sum + nearest * swatch.population / all;
+  }, 0);
+}
+
+const isOtherCover = (a, b) => (strays(a, b) + strays(b, a)) / 2 > OTHER_COVER;
+
+// The entry without the user's cover: a file the catalog does not have is looked up again from the start.
+function forgetMine(key) {
+  const { mine, ...found } = lookups.get(key) || {};
+  if (found.cover) remember(key, found);
+  else lookups.delete(key);
+  compared = "";
+}
+
+let compared = "";  // the track whose cover was compared last
+
+function compareCover(track, found) {
+  const key = keyOf(track);
+  const applesCover = onAppleImages(found.cover);
+  if (!READS_COLOURS || !options.shareCovers || compared === key) return;
+  if (!applesCover && !found.mine && !track.own) return;  // Deezer's, for a song of the catalog
+  compared = key;
+  const mine = mineOf(found);
+  wait(SETTLE_MS)
+    .then(() => playersColours(track))
+    .then((colours) => {
+      if (!colours || (mine && !(mine.colours && isOtherCover(colours, mine.colours)))) return undefined;
+      const catalogs = applesCover ? Ampify.color.fromArtwork(found.cover) : Promise.resolve(null);
+      return catalogs.then((catalog) => {
+        if (catalog && !isOtherCover(colours, catalog.palette)) {
+          if (mine) forgetMine(key);
+          return undefined;
+        }
+        return upload(track).then((sent) => {
+          // Read twice, a moment apart: right after a change, Windows may still show the cover before.
+          if (!sent || (sent.colours && isOtherCover(colours, sent.colours))) return;
+          const entry = { ...(lookups.get(key) || found), mine: sent };
+          remember(key, entry.cover ? entry : { ...entry, keptUntil: sent.keptUntil });
+        });
+      });
+    })
+    .then(() => show(Ampify.player.state()))
+    .catch((error) => Ampify.log("cover: not compared with the catalog's, " + error));
 }
 
 // --- Animated covers -------------------------------------------------------------------------------------------------
@@ -622,8 +730,13 @@ function buttonsFor(track, found) {
     .filter((button) => button && button.url.length <= MAX_LINK);  // the links are percent-encoded: 1 byte a char
 }
 
-function activityFor(state) {
-  const track = state.track;
+// The covers a track can show, the best one first: the user's own, the album's animated one, the catalog's.
+function coversOf(track, found) {
+  return [mineOf(found), animation(found), { cover: track.artwork }, found]
+    .map((from) => https(from && from.cover)).filter(Boolean);
+}
+
+function activityFor(state, track) {
   const found = known(track) || null;
   const activity = {
     clientId,
@@ -631,9 +744,7 @@ function activityFor(state) {
     statusDisplay: { Artist: "state", Title: "details", "App name": "name" }[options.statusLine] || "state",
     details: track.title || t("unknown"),
     state: track.artist || "Apple Music",
-    largeImage: (options.showCover &&
-      (usable(https((animation(found) || {}).cover)) || https(track.artwork) ||
-        (found && usable(https(found.cover))))) || LOGO_IMAGE,
+    largeImage: (options.showCover && coversOf(track, found).find(usable)) || LOGO_IMAGE,
     largeText: (options.showAlbum && track.album) || undefined,  // Discord also writes it as a third line
     buttons: buttonsFor(track, found),
   };
@@ -663,17 +774,19 @@ function activityFor(state) {
   return activity;
 }
 
-// A track not looked up yet waits a moment for its cover before Discord is told. Sent with Ampify's logo first, the
-// cover that came a second later often did not show until the next song: Discord kept the first image.
-let waitingFor = null;  // { id, over }: the track whose cover is awaited, and whether the wait is over
+// A track not looked up yet waits a moment for its cover before Discord is told, and a song Apple's player just named
+// for its length. Sent with Ampify's logo first, the cover that came a second later often did not show until the next
+// song: Discord kept the first image. And Discord takes an update every 4 seconds: a wrong one holds the right one back.
+let waitingFor = null;  // { key, over }: the track awaited, and whether the wait is over
 
-function waitsForCover(track) {
-  if (!options.showCover) return false;
+function waits(state, track) {
   const found = known(track);
-  const cover = (animation(found) || {}).cover || (found && found.cover);
-  if (found !== undefined && !checking.has(cover)) return false;
-  if (!waitingFor || waitingFor.id !== track.id) {
-    const wait = { id: track.id, over: false };
+  const hasCover = !options.showCover || (found !== undefined && !checking.has(coversOf(track, found)[0]));
+  const hasLength = state.durationMs > 0 || !state.playing || !options.showProgress;  // a live stream never has one
+  if (hasCover && hasLength) return false;
+  const key = keyOf(track);
+  if (!waitingFor || waitingFor.key !== key) {
+    const wait = { key, over: false };
     waitingFor = wait;
     setTimeout(() => {
       wait.over = true;
@@ -683,25 +796,59 @@ function waitsForCover(track) {
   return !waitingFor.over;
 }
 
-function checkCovers(track, found) {
-  if (found && found.cover) check(found.cover, () => lookups.delete(track.id));
-  const made = animation(found);
-  if (made && made.cover) check(made.cover, () => animations.delete(found.motion));
+let sent = null;  // what Discord shows: { text, startMs, endMs }, null for nothing
+
+// Tells Discord, unless it shows the same already.
+function send({ startMs = 0, endMs = 0, ...rest }) {
+  const text = JSON.stringify(rest);
+  const same = (a, b) => Math.abs(a - b) < SAME_DATE_MS;
+  if (sent && sent.text === text && same(sent.startMs, startMs) && same(sent.endMs, endMs)) return;
+  const taken = Ampify.discord.setActivity(startMs ? { ...rest, startMs, endMs } : rest);
+  sent = taken ? { text, startMs, endMs } : null;
+}
+
+function clear() {
+  sent = null;
+  Ampify.discord.clear();
+}
+
+const isShown = (state) => Boolean(state && state.track) && (state.playing || options.showPaused);
+let isEnding = false;  // whether the status goes away soon, unless a song comes
+
+function clearSoon() {
+  if (!sent) clear();
+  else if (!isEnding) {
+    isEnding = true;
+    setTimeout(() => {
+      isEnding = false;
+      if (!isShown(Ampify.player.state())) clear();
+    }, CLEAR_WAIT_MS);
+  }
 }
 
 function show(state) {
-  // Apple's player gives the catalog's songs an id: without one it is a file of the user's. Windows' controls give none.
-  const track = state && state.track && { ...state.track, own: state.source === "apple" && !state.track.catalogId };
-  if (!track || (!state.playing && !options.showPaused)) {
-    Ampify.discord.clear();
+  if (!isShown(state)) {
+    clearSoon();
     return;
   }
+  // Apple's player gives the catalog's songs an id: without one it is a file of the user's, or a live stream, which has
+  // no length. Windows' controls give no id.
+  const isNameless = state.source === "apple" && !state.track.catalogId;
+  const hasLength = state.durationMs > 0;
+  const track = { ...state.track, own: isNameless && hasLength };
   const found = known(track);
-  if (found === undefined) lookUp(track);
-  if (options.showCover) checkCovers(track, found);
-  if (waitsForCover(track)) return;
-  Ampify.discord.setActivity(activityFor(state));
-  if (found && found.motion && options.animatedCovers && options.showCover && !animation(found)) {
+  const isWaiting = waits(state, track);
+  if (found === undefined && !(isNameless && !hasLength && isWaiting)) lookUp(track);
+  if (options.showCover && found) {
+    const mine = mineOf(found);
+    const made = animation(found);
+    if (mine) check(mine.cover, () => forgetMine(keyOf(track)));
+    if (made && made.cover) check(made.cover, () => animations.delete(found.motion));
+    if (hasLength && (track.own || track.catalogId)) compareCover(track, found);
+  }
+  if (isWaiting || waits(state, track)) return;
+  send(activityFor(state, track));
+  if (found && found.motion && options.animatedCovers && options.showCover && !animation(found) && !mineOf(found)) {
     animate(found.motion);
   }
 }
@@ -709,4 +856,4 @@ function show(state) {
 Ampify.player.on("trackchange", show);
 Ampify.player.on("statechange", show);
 show(Ampify.player.state());
-Ampify.onStop(() => Ampify.discord.clear());
+Ampify.onStop(clear);

@@ -16,8 +16,10 @@ cover, title and artist.
   it on a free host, once per album. Up to Ampify 1.9.7, it is a GIF: 256 colours, less smooth and cut at 20 seconds. Apple gives a motion artwork to few albums (Currents, SOS or Midnights
   have one, most albums and singles do not): the others keep their still cover.
   When the host is down, the image goes to the next one; if none works, the album keeps its still cover.
-- **Put your own files' covers online**: a song neither catalog has (a file of your own) has its cover sent to a free
-  host that deletes it later (envs.sh, 70 days; Ampify sends it again after 60).
+- **Put your own covers online**: a file of your own, or a song of the catalog whose cover you changed in Apple Music,
+  shows the cover you see in the player. It is sent to a free host that deletes it later (envs.sh, 70 days; Ampify sends
+  it again after 60). Off, Discord shows the catalog's cover, or Ampify's logo for a song the catalog does not have.
+  Ampify tells your cover from the catalog's by its colours: one that looks very much like it is not noticed.
 - **Show the album when the cover is hovered**: the album's name as the cover's tooltip, and as a third line.
 - **Small Apple Music logo on the cover's corner** (off at first): it covers a bit of the picture. The pause badge takes
   its place while paused.
@@ -33,10 +35,11 @@ cover, title and artist.
 
 ## What leaves your PC
 
-The title and artist go to Apple Music's catalog, once per song, to find its cover and links: through the API of
-Apple's web player (music.apple.com, amp-api.music.apple.com), with the public token its page carries, as Music
-Presence does; the iTunes Search API when that token cannot be read; Deezer's public search when Apple has no such
-song. Nothing goes to a server of Ampify. Covers of your own files go to envs.sh (else x0.at, else
+The song's catalog id, or its title and artist, go to Apple Music's catalog, once per song, to find its cover and links:
+through the API of Apple's web player (music.apple.com, amp-api.music.apple.com), with the public token its page
+carries, as Music Presence does; the iTunes Search API when that token cannot be read; Deezer's public search when Apple
+has no such song. Nothing goes to a server of Ampify. Your own covers go to envs.sh (else x0.at, else
 litterbox.catbox.moe) only while that setting is on. With animated covers on, the album's motion artwork is read from
-Apple's video host (mvod.itunes.apple.com) and the image made of it goes to envs.sh, else pomf.lain.la (which keeps files for good),
+Apple's video host (mvod.itunes.apple.com) and the image made of it goes to envs.sh, else pomf.lain.la (which keeps
+files for good),
 x0.at or litterbox.catbox.moe.
