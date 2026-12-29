@@ -9,6 +9,7 @@ its own repository; this one only holds what the Marketplace offers.
 | `catalog-1.3.json` | The same, limited to the versions that Ampify 1.4.1 and older can install: what Ampify 1.3.0 to 1.4.1 read |
 | `catalog.json` | The same, limited to the versions that Ampify 1.2.1 and older can install: what those releases read |
 | `versions.json` | The Apple Music versions that the Ampify kernel accepts |
+| `stats.json` | How often each element was installed, and the days it came and last changed: the Marketplace shows them |
 | `packages/` | The archives, one `.zip` per element and version, and the preview picture shown on its Marketplace card |
 | `sources/` | The files of each archive, so anyone can read what an element does before installing it |
 
@@ -28,7 +29,7 @@ You need [Ampify](https://github.com/Shirowwww/ampify) and, to send the pull req
    description filled in. `--dry-run` shows what it would do and sends nothing. Without `gh`, it prints the steps to do
    by hand in the browser.
 
-A pull request only adds or changes `sources/<id>/`. It never touches `packages/` or the catalog files.
+A pull request only adds or changes `sources/<id>/`. It never touches `packages/`, `stats.json` or the catalog files.
 
 ### Review
 
@@ -56,6 +57,16 @@ whose `minAmpify` is 1.4.1 or earlier also goes to `catalog-1.3.json`, and one w
 earlier to `catalog.json` too. Ampify 1.5.0 and later pass over a version meant for a newer release. The Marketplace
 lists the element from then on. An archive never changes: a new version gets a new archive, and the old one stays, so
 a pinned install keeps working. Removing an element is done by a maintainer.
+
+### Downloads
+
+`packages/` is served without any count, so the bot also puts the newest archive of each element in a release of this
+repository, tagged `<id>-<version>`, and writes its address as `counted` in `catalog-1.5.json`. Ampify 2.0.0 and later take
+it when someone installs an element, and `url` when it fails. Updates, and older releases of Ampify, only take `url`: the
+count is of installs. Once a day, the "Downloads" workflow adds up the counts of all versions in `stats.json`. The app
+reads that file, never GitHub's API.
+
+The `sing-model-*` releases hold the models of Sing; the one marked "Latest" must stay one of them.
 
 ## Ampify's own elements
 

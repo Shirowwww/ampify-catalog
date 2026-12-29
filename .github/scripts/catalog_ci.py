@@ -203,7 +203,7 @@ def check(args):
     if pr_author and len(ids) > 1:
         failed = True
         lines += [f"- This pull request changes {len(ids)} elements. Send one element per pull request."]
-    written = {CATALOG} | {name for name, _last in OLDER_CATALOGS}
+    written = {CATALOG, "stats.json"} | {name for name, _last in OLDER_CATALOGS}
     protected = [path for path in others if path in written or path.startswith("packages/")]
     if protected:
         failed = True

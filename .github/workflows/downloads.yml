@@ -1,0 +1,44 @@
+name: Downloads
+
+# Once a day: adds up the downloads GitHub counted for each element, and commits stats.json when it changed.
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: downloads
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the catalog
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0  # the dates come from the history of packages/
+
+      - name: Count the downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/downloads.py stats
+
+      - name: Commit and push
+        run: |
+          git add stats.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update the download counts"
+          git pull --rebase origin main  # an element may have been published meanwhile
+          git push origin HEAD:main

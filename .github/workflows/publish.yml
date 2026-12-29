@@ -1,7 +1,8 @@
 name: Publish
 
 # After a merge that touches sources/: packs each changed element into packages/ and lists it in catalog-1.5.json,
-# in catalog-1.3.json when Ampify 1.4.1 can install it, and in catalog.json when Ampify 1.2.1 can.
+# in catalog-1.3.json when Ampify 1.4.1 can install it, and in catalog.json when Ampify 1.2.1 can. Then a release for each
+# newest version that has none, so that its installs are counted. Run by hand with `main` as base, it only does the releases.
 on:
   push:
     branches: [main]
@@ -69,4 +70,23 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -F "$RUNNER_TEMP/message.txt"
+          git pull --rebase origin main  # the daily stats.json may have come meanwhile
           git push origin HEAD:main
+
+      # After the push: the element is published whatever happens here, and a release needs its commit on main.
+      - name: Create the releases that count the installs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status=0
+          python3 .github/scripts/downloads.py releases || status=$?
+          python3 ampify/tools/validate.py catalog catalog-1.5.json
+          git add catalog-1.5.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: count the installs of the new versions"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          exit "$status"
