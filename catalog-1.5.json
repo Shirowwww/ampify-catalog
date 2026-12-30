@@ -14798,6 +14798,29 @@
       ]
     },
     {
+      "id": "vitreous",
+      "name": "Vitreous",
+      "version": "1.7.0",
+      "kind": "theme",
+      "author": "YikNYak",
+      "description": "Vitreous: unified glass pages, all Ampify Fluid controls, original Silk and Contour textures, album-responsive atmosphere, color- and opacity-controlled panels, and optional audio-reactive artwork. Credit: YikNYak, Hazy and Cinema.",
+      "kitApi": "1.0",
+      "translations": {
+        "fr": {
+          "name": "Vitreous",
+          "description": "Vitreous : verre unifié, tous les réglages du fond fluide d’Ampify, rubans originaux Soie et Contours, panneaux par couleur et opacité et mouvement audio facultatif."
+        }
+      },
+      "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/vitreous-1.7.0.jpg",
+      "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/vitreous-1.7.0.zip",
+      "sha256": "533ac6388c825947d30c60d4866ac0ba19829ffdd4c4be0ed391d883ac41c97b",
+      "permissions": [
+        "player.read",
+        "audio.analyze"
+      ],
+      "minAmpify": "2.0.0"
+    },
+    {
       "id": "volume-percentage",
       "name": "Volume percentage",
       "version": "1.0.0",
