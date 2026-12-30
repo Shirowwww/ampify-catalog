@@ -840,6 +840,62 @@
           "sha256": "6765ba03d197474108845097ca4b27a57ee5f69f0276538c708722259a94c7fa",
           "permissions": [],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "album-colors",
+          "name": "Artwork colours",
+          "version": "1.2.10",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "The colours of the artwork, on top of any theme: albums and playlists take those of their cover, at the top or on the whole page; the song playing glows in its own, on the display or the whole playback bar; and its artwork moves, blurred, behind the window.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Couleurs de la pochette",
+              "description": "Les couleurs de la pochette, sur n'importe quel thème : albums et playlists prennent celles de leur pochette, en haut ou sur toute la page ; le morceau en cours brille des siennes, sur l'afficheur ou toute la barre ; et sa pochette bouge, floutée, derrière la fenêtre."
+            },
+            "de": {
+              "name": "Cover-Farben",
+              "description": "Die Farben des Covers, mit jedem Theme: Alben und Playlists nehmen die ihres Covers an, oben oder auf der ganzen Seite; der laufende Titel leuchtet in seinen, im Display oder auf der ganzen Leiste; und sein Cover bewegt sich unscharf hinter dem Fenster."
+            },
+            "es": {
+              "name": "Colores de la portada",
+              "description": "Los colores de la portada, sobre cualquier tema: álbumes y playlists toman los de su portada, en la parte superior o en toda la página; la canción en curso brilla con los suyos, en la pantalla o en toda la barra; y su portada se mueve, difuminada, tras la ventana."
+            },
+            "pt": {
+              "name": "Cores da capa",
+              "description": "As cores da capa, sobre qualquer tema: álbuns e playlists ganham as da sua capa, no topo ou na página inteira; a música tocando brilha com as suas, no visor ou na barra inteira; e a capa se move, desfocada, atrás da janela."
+            },
+            "ru": {
+              "name": "Цвета обложки",
+              "description": "Цвета обложки поверх любой темы: альбомы и плейлисты берут цвета своей обложки, вверху или на всей странице; текущий трек светится своими на дисплее или по всей панели; а его обложка движется, размытая, за окном."
+            },
+            "ja": {
+              "name": "アートワークの色",
+              "description": "どのテーマにも重ねられるアートワークの色です。アルバムとプレイリストはページ上部かページ全体にジャケットの色をまとい、再生中の曲は表示部かバー全体でその色に光り、ぼかしたアートワークがウィンドウの背後で動きます。"
+            },
+            "zh": {
+              "name": "封面颜色",
+              "description": "封面的颜色，可叠加在任何主题上：专辑和播放列表在页面顶部或整个页面使用其封面的颜色；正在播放的歌曲在显示区或整条播放栏上发出自己的光；其封面模糊后在窗口背后缓缓移动。"
+            },
+            "it": {
+              "name": "Colori della copertina",
+              "description": "I colori della copertina, sopra qualsiasi tema: album e playlist prendono quelli della loro copertina, in alto o su tutta la pagina; il brano in corso brilla dei suoi, sul display o su tutta la barra; e la sua copertina si muove, sfocata, dietro la finestra."
+            },
+            "ko": {
+              "name": "커버 색상",
+              "description": "어떤 테마 위에서도 커버의 색을 씁니다. 앨범과 플레이리스트는 페이지 위쪽이나 페이지 전체에 커버 색을 입고, 재생 중인 곡은 디스플레이나 바 전체에서 그 색으로 빛나며, 흐려진 커버가 창 뒤에서 움직입니다."
+            }
+          },
+          "tags": [
+            "artwork",
+            "colors"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/album-colors-1.2.10.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/album-colors-1.2.10.zip",
+          "sha256": "723ffdb9c009f57c517e828da723bcac1fd6f23c7a117c5cfb5b63e954f92ac5",
+          "permissions": [],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -1274,6 +1330,62 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artist-backdrop-1.1.0.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artist-backdrop-1.1.0.zip",
           "sha256": "df76ed572c927d8d0af8d9920eb2a48a91a087273778829430f8cdd41762618d",
+          "permissions": [],
+          "minAmpify": "1.4.0"
+        },
+        {
+          "id": "artist-backdrop",
+          "name": "Artist backdrop",
+          "version": "1.1.1",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "Blurs and darkens the large picture behind an artist's page so the text on it reads clearly, with a blur of its own for ordinary pages (a photo and a round portrait) and for featured ones made full screen (Eminem, The Weeknd).",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Fond d'artiste",
+              "description": "Floute et assombrit la grande photo derrière la page d'un artiste pour que le texte se lise bien, avec un flou à part pour les pages ordinaires (photo et portrait rond) et pour les pages mises en avant, en plein écran (Eminem, The Weeknd)."
+            },
+            "de": {
+              "name": "Künstlerhintergrund",
+              "description": "Macht das große Bild hinter einer Künstlerseite unscharf und dunkler, damit der Text lesbar ist, mit eigener Unschärfe für gewöhnliche Seiten (Foto und rundes Porträt) und für hervorgehobene im Vollbild (Eminem, The Weeknd)."
+            },
+            "es": {
+              "name": "Fondo de artista",
+              "description": "Desenfoca y oscurece la gran foto detrás de la página de un artista para que el texto se lea bien, con un desenfoque propio para las páginas comunes (foto y retrato redondo) y para las destacadas a pantalla completa (Eminem, The Weeknd)."
+            },
+            "pt": {
+              "name": "Fundo do artista",
+              "description": "Desfoca e escurece a grande foto atrás da página de um artista para que o texto fique legível, com desfoque próprio para páginas comuns (foto e retrato redondo) e para as em destaque, em tela cheia (Eminem, The Weeknd)."
+            },
+            "ru": {
+              "name": "Фон исполнителя",
+              "description": "Размывает и затемняет большое фото за страницей исполнителя, чтобы текст читался, с отдельным размытием для обычных страниц (фото и круглый портрет) и для особых, во весь экран (Eminem, The Weeknd)."
+            },
+            "ja": {
+              "name": "アーティストの背景",
+              "description": "アーティストページの後ろにある大きな写真をぼかして暗くし、文字を読みやすくします。通常のページ（写真と丸い肖像）と全画面の特集ページ（Eminem、The Weeknd）でぼかしを別々に設定できます。"
+            },
+            "zh": {
+              "name": "艺人背景",
+              "description": "模糊并调暗艺人页面后面的大照片，让文字清晰可读；普通页面（照片加圆形头像）和全屏精选页面（Eminem、The Weeknd）可分别设置模糊程度。"
+            },
+            "it": {
+              "name": "Sfondo dell'artista",
+              "description": "Sfoca e scurisce la grande foto dietro la pagina di un artista perché il testo si legga bene, con una sfocatura propria per le pagine normali (foto e ritratto rotondo) e per quelle in evidenza a schermo intero (Eminem, The Weeknd)."
+            },
+            "ko": {
+              "name": "아티스트 배경",
+              "description": "아티스트 페이지 뒤의 큰 사진을 흐리고 어둡게 해서 글자가 잘 읽히게 합니다. 일반 페이지(사진과 둥근 초상)와 전체 화면 특별 페이지(Eminem, The Weeknd)의 흐림을 따로 정할 수 있습니다."
+            }
+          },
+          "tags": [
+            "artwork",
+            "layout"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artist-backdrop-1.1.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artist-backdrop-1.1.1.zip",
+          "sha256": "8a9bbc6cfedacc743991eb6859d9903d0b7fc8cd12bcee1b38796418805d3608",
           "permissions": [],
           "minAmpify": "1.4.0"
         }
@@ -1733,6 +1845,64 @@
           "sha256": "2cf8e363d310a047c8b9514d6ba6a9addc0890724e2e8aba6c6c4d7794418e59",
           "permissions": [],
           "minAmpify": "1.8.8"
+        },
+        {
+          "id": "artwork",
+          "name": "Artwork",
+          "version": "1.5.2",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "The artwork of the current track fills the window, under dark glass panels that float.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Pochette",
+              "description": "La pochette du morceau en cours remplit la fenêtre, sous des panneaux de verre sombre qui flottent."
+            },
+            "de": {
+              "name": "Cover",
+              "description": "Das Cover des aktuellen Titels füllt das Fenster, unter schwebenden Panels aus dunklem Glas."
+            },
+            "es": {
+              "name": "Carátula",
+              "description": "La carátula de la canción actual llena la ventana, bajo paneles flotantes de cristal oscuro."
+            },
+            "pt": {
+              "name": "Capa",
+              "description": "A capa da faixa atual preenche a janela, sob painéis flutuantes de vidro escuro."
+            },
+            "ru": {
+              "name": "Обложка",
+              "description": "Обложка текущего трека заполняет окно, а поверх неё парят панели из тёмного стекла."
+            },
+            "ja": {
+              "name": "アートワーク",
+              "description": "再生中の曲のアートワークがウィンドウいっぱいに広がり、その上に濃い色のガラスのパネルが浮かびます。"
+            },
+            "zh": {
+              "name": "专辑封面",
+              "description": "当前歌曲的封面铺满整个窗口，上面悬浮着深色玻璃面板。"
+            },
+            "it": {
+              "name": "Copertina",
+              "description": "La copertina del brano in riproduzione riempie la finestra, sotto pannelli di vetro scuro che fluttuano."
+            },
+            "ko": {
+              "name": "커버",
+              "description": "현재 재생 중인 곡의 커버가 창을 가득 채우고, 그 위에 어두운 유리 패널이 떠 있습니다."
+            }
+          },
+          "tags": [
+            "artwork",
+            "dark",
+            "glass",
+            "immersive"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artwork-1.5.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artwork-1.5.2.zip",
+          "sha256": "fc1d1785d54e0344453d1bce244cb8d4c621a27447c35d4f075d9946aad4c85d",
+          "permissions": [],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -2015,6 +2185,62 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artwork-filters-1.0.2.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artwork-filters-1.0.2.zip",
           "sha256": "99e5ba7a3d2c6db36c1bf47bfcc8ac26ca15f7202cdef575b22a48da97767573",
+          "permissions": [],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "artwork-filters",
+          "name": "Artwork filters",
+          "version": "1.0.3",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "The artwork of the song playing, in the playback bar, at the top of its album and in full screen, in two inks of the accent, in black and white, in sepia or more vivid. Under the pointer, the playback bar's artwork takes its colours back.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Filtres de pochette",
+              "description": "La pochette du morceau en cours, dans la barre de lecture, en haut de son album et en plein écran, en deux encres de l'accent, en noir et blanc, en sépia ou plus vive. Sous le pointeur, la pochette de la barre retrouve ses couleurs."
+            },
+            "de": {
+              "name": "Cover-Filter",
+              "description": "Das Cover des laufenden Songs in der Wiedergabeleiste, oben im Album und im Vollbild, in zwei Farben des Akzents, schwarz-weiß, in Sepia oder kräftiger. Unter dem Zeiger bekommt das Cover der Leiste seine Farben zurück."
+            },
+            "es": {
+              "name": "Filtros de portada",
+              "description": "La portada de la canción en curso, en la barra de reproducción, arriba de su álbum y a pantalla completa, en dos tintas del acento, en blanco y negro, en sepia o más viva. Bajo el puntero, la portada de la barra recupera sus colores."
+            },
+            "pt": {
+              "name": "Filtros de capa",
+              "description": "A capa da música em reprodução, na barra de reprodução, no topo do álbum e em tela cheia, em duas tintas do destaque, em preto e branco, em sépia ou mais viva. Sob o ponteiro, a capa da barra recupera as cores."
+            },
+            "ru": {
+              "name": "Фильтры обложки",
+              "description": "Обложка текущей песни на панели воспроизведения, вверху её альбома и в полноэкранном режиме: в двух цветах акцента, чёрно-белая, в сепии или ярче. Под указателем обложка на панели возвращает свои цвета."
+            },
+            "ja": {
+              "name": "アートワークのフィルター",
+              "description": "再生中の曲のアートワークを、再生バー、アルバムの上部、フルスクリーンで、アクセントの2色、白黒、セピア、またはより鮮やかに表示します。ポインターを合わせると再生バーのアートワークは元の色に戻ります。"
+            },
+            "zh": {
+              "name": "封面滤镜",
+              "description": "正在播放歌曲的封面（播放栏、专辑顶部和全屏）以强调色的双色、黑白、复古或更鲜艳的样子显示。鼠标悬停时，播放栏的封面恢复原色。"
+            },
+            "it": {
+              "name": "Filtri copertina",
+              "description": "La copertina del brano in riproduzione, nella barra di riproduzione, in cima all'album e a schermo intero, in due inchiostri dell'accento, in bianco e nero, in seppia o più viva. Sotto il puntatore, la copertina della barra riprende i suoi colori."
+            },
+            "ko": {
+              "name": "커버 필터",
+              "description": "재생 중인 곡의 커버를 재생 바, 앨범 위쪽, 전체 화면에서 강조색 두 가지, 흑백, 세피아 또는 더 선명하게 보여 줍니다. 포인터를 올리면 재생 바의 커버가 원래 색으로 돌아옵니다."
+            }
+          },
+          "tags": [
+            "artwork",
+            "colours"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artwork-filters-1.0.3.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artwork-filters-1.0.3.zip",
+          "sha256": "afd8d019b2f0833bd0a6fd12f9047f46d8292400bb9ea00716b6948a58bd7b54",
           "permissions": [],
           "minAmpify": "1.3.0"
         }
@@ -3315,6 +3541,71 @@
             "network:music.apple.com"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "bookmarks",
+          "name": "Bookmarks",
+          "version": "1.1.0",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Save songs, albums, artists and playlists from the context menu, or the exact moment of the song playing from the playback bar, like Spicetify's bookmark.js. Come back to them from the main menu.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Signets",
+              "description": "Gardez des morceaux, albums, artistes et playlists depuis le menu contextuel, ou l'instant exact du morceau en cours depuis la barre de lecture, comme bookmark.js sur Spicetify. Retrouvez-les depuis le menu principal."
+            },
+            "de": {
+              "name": "Lesezeichen",
+              "description": "Titel, Alben, Künstler und Playlists über das Kontextmenü merken oder per Wiedergabeleiste die genaue Stelle des laufenden Titels, wie bookmark.js in Spicetify. Im Hauptmenü wieder aufrufen."
+            },
+            "es": {
+              "name": "Marcadores",
+              "description": "Guarda canciones, álbumes, artistas y listas desde el menú contextual, o el momento exacto de la canción que suena desde la barra de reproducción, como bookmark.js en Spicetify. Vuelve a ellos desde el menú principal."
+            },
+            "pt": {
+              "name": "Marcadores",
+              "description": "Guarde músicas, álbuns, artistas e playlists pelo menu de contexto, ou o momento exato da música que toca pela barra de reprodução, como o bookmark.js no Spicetify. Volte a eles pelo menu principal."
+            },
+            "ru": {
+              "name": "Закладки",
+              "description": "Сохраняйте треки, альбомы, исполнителей и плейлисты из контекстного меню, а точный момент играющего трека — с панели воспроизведения, как bookmark.js в Spicetify. Возвращайтесь к ним из главного меню."
+            },
+            "ja": {
+              "name": "ブックマーク",
+              "description": "Spicetify の bookmark.js のように、曲・アルバム・アーティスト・プレイリストをコンテキストメニューから、再生中の曲の正確な位置を再生バーから保存できます。メインメニューからいつでも開けます。"
+            },
+            "zh": {
+              "name": "书签",
+              "description": "像 Spicetify 的 bookmark.js 一样，可从右键菜单收藏歌曲、专辑、艺术家和播放列表，也可从播放栏记下当前歌曲的确切时刻。之后在主菜单中回到它们。"
+            },
+            "it": {
+              "name": "Segnalibri",
+              "description": "Salva brani, album, artisti e playlist dal menu contestuale, o l'istante esatto del brano in riproduzione dalla barra di riproduzione, come bookmark.js di Spicetify. Ritrovali dal menu principale."
+            },
+            "ko": {
+              "name": "북마크",
+              "description": "Spicetify의 bookmark.js처럼 컨텍스트 메뉴에서 곡, 앨범, 아티스트, 플레이리스트를 저장하거나, 재생 바에서 재생 중인 곡의 정확한 시점을 저장합니다. 저장한 항목은 메인 메뉴에서 다시 열 수 있습니다."
+            }
+          },
+          "tags": [
+            "bookmark",
+            "library"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/bookmarks-1.1.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/bookmarks-1.1.0.zip",
+          "sha256": "627663ebcaaff98b8cb7bf858cc07e5e6707f456f9f01c77e6ef8bf941c71d12",
+          "permissions": [
+            "player.read",
+            "player.control",
+            "storage",
+            "ui.menu",
+            "ui.playbar",
+            "ui.popup",
+            "ui.sidebar",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -3839,6 +4130,65 @@
           "sha256": "c35e189d256e8329964effeec92645e667f1560967d7d145a5563b17dc56f08f",
           "permissions": [],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "cinema",
+          "name": "Cinema",
+          "version": "1.4.4",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "A dark room with one screen: deep black, the pages in a centred column with wide margins, and the playback bar as a floating capsule under it, tinted by the artwork of the song.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Cinéma",
+              "description": "Une salle obscure et un seul écran : noir profond, les pages en colonne centrée avec de larges marges, et la barre de lecture en capsule flottante dessous, teintée par la pochette du morceau."
+            },
+            "de": {
+              "name": "Kino",
+              "description": "Ein dunkler Saal mit einer Leinwand: tiefes Schwarz, die Seiten in einer zentrierten Spalte mit breiten Rändern und darunter die Wiedergabeleiste als schwebende Kapsel, getönt vom Cover des Titels."
+            },
+            "es": {
+              "name": "Cine",
+              "description": "Una sala oscura con una sola pantalla: negro profundo, las páginas en una columna centrada con márgenes amplios y, debajo, la barra de reproducción como una cápsula flotante teñida por la carátula de la canción."
+            },
+            "pt": {
+              "name": "Cinema",
+              "description": "Uma sala escura com uma só tela: preto profundo, as páginas numa coluna centrada com margens largas e, embaixo, a barra de reprodução como uma cápsula flutuante tingida pela capa da faixa."
+            },
+            "ru": {
+              "name": "Кино",
+              "description": "Тёмный зал с одним экраном: глубокий чёрный, страницы в центральной колонке с широкими полями, а под ней панель воспроизведения в виде парящей капсулы, окрашенной обложкой трека."
+            },
+            "ja": {
+              "name": "シネマ",
+              "description": "スクリーンがひとつだけの暗い劇場。深い黒、広い余白をとった中央のページ列、その下には曲のカバーの色に染まる浮かんだカプセル型の再生バー。"
+            },
+            "zh": {
+              "name": "影院",
+              "description": "只有一块银幕的暗厅:深邃的黑色,页面居中成一栏并留出宽阔边距,下方的播放栏是一枚悬浮的胶囊,带着歌曲封面的色调。"
+            },
+            "it": {
+              "name": "Cinema",
+              "description": "Una sala buia con un solo schermo: nero profondo, le pagine in una colonna centrata con ampi margini, e la barra di riproduzione come capsula fluttuante sotto, tinta dalla copertina del brano."
+            },
+            "ko": {
+              "name": "시네마",
+              "description": "스크린 하나만 있는 어두운 상영관입니다. 깊은 검정, 넓은 여백을 둔 가운데 정렬 열의 페이지, 그 아래 곡 커버 색으로 물든 떠 있는 캡슐 모양의 재생 바."
+            }
+          },
+          "tags": [
+            "dark",
+            "layout",
+            "artwork",
+            "minimal",
+            "black"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cinema-1.4.4.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cinema-1.4.4.zip",
+          "sha256": "63a68b86f07d959635557abc70c31655a0c4754b55d4836308c3f16dae78ef7d",
+          "permissions": [],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -4257,6 +4607,64 @@
           "sha256": "ecbef62ba1e147cd90fbc4b51e2baf0b6f68b1861e1b0ba838a886198fd276be",
           "permissions": [],
           "minAmpify": "1.8.8"
+        },
+        {
+          "id": "cosy",
+          "name": "Cosy",
+          "version": "1.3.1",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "A soft, flat evening look: the sidebar and the pages share one colour, the playback bar runs along the bottom with a large rounded artwork, and albums start under a wash of their own colours. Four schemes: Dusk, Night, Moss and Linen.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Cosy",
+              "description": "Une ambiance du soir, douce et à plat : la barre latérale et les pages ont la même couleur, la barre de lecture court en bas avec une grande pochette arrondie, et les albums s'ouvrent sous un voile de leurs propres couleurs. Quatre jeux : Crépuscule, Nuit, Mousse et Lin."
+            },
+            "de": {
+              "name": "Cosy",
+              "description": "Ein weicher, flacher Abendlook: Seitenleiste und Seiten teilen eine Farbe, die Wiedergabeleiste läuft unten mit einem großen abgerundeten Cover, und Alben beginnen unter einem Schleier in ihren eigenen Farben. Vier Schemata: Dämmerung, Nacht, Moos und Leinen."
+            },
+            "es": {
+              "name": "Cosy",
+              "description": "Un ambiente de noche, suave y plano: la barra lateral y las páginas comparten un color, la barra de reproducción va abajo con una portada grande y redondeada, y los álbumes empiezan bajo un velo de sus propios colores. Cuatro esquemas: Atardecer, Noche, Musgo y Lino."
+            },
+            "pt": {
+              "name": "Cosy",
+              "description": "Um clima de fim de tarde, suave e plano: a barra lateral e as páginas têm a mesma cor, a barra de reprodução fica embaixo com uma capa grande e arredondada, e os álbuns começam sob um véu das próprias cores. Quatro esquemas: Crepúsculo, Noite, Musgo e Linho."
+            },
+            "ru": {
+              "name": "Cosy",
+              "description": "Мягкий плоский вечерний вид: боковая панель и страницы одного цвета, панель воспроизведения внизу с большой скруглённой обложкой, а альбомы начинаются под вуалью собственных цветов. Четыре схемы: «Сумерки», «Ночь», «Мох» и «Лён»."
+            },
+            "ja": {
+              "name": "Cosy",
+              "description": "やわらかくフラットな夜の雰囲気。サイドバーとページは同じ色、再生バーは下にあり大きな角丸のアートワーク付き、アルバムは自分の色のベールの下から始まります。配色は Dusk、Night、Moss、Linen の 4 つ。"
+            },
+            "zh": {
+              "name": "Cosy",
+              "description": "柔和、扁平的夜晚氛围：侧边栏和页面同一种颜色，播放栏位于底部并配有大尺寸圆角封面，专辑页从其自身颜色的薄纱下开始。四套配色：黄昏、夜晚、苔藓和亚麻。"
+            },
+            "it": {
+              "name": "Cosy",
+              "description": "Un aspetto serale morbido e piatto: barra laterale e pagine hanno lo stesso colore, la barra di riproduzione corre lungo il fondo con una grande copertina arrotondata, e gli album si aprono sotto una sfumatura dei propri colori. Quattro varianti: Crepuscolo, Notte, Muschio e Lino."
+            },
+            "ko": {
+              "name": "코지",
+              "description": "부드럽고 평평한 저녁 분위기입니다. 사이드바와 페이지가 같은 색을 쓰고, 재생 바는 큼직한 둥근 커버와 함께 아래쪽을 따라 이어지며, 앨범은 자기 색의 은은한 빛 아래에서 시작합니다. 황혼, 밤, 이끼, 리넨 네 가지 변형이 있습니다."
+            }
+          },
+          "tags": [
+            "layout",
+            "dark",
+            "light",
+            "flat"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cosy-1.3.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cosy-1.3.1.zip",
+          "sha256": "9ed8f8ad6a6c82c585bfbc02d9cdde172fd7c88d2595ee6558e58308bfaccae5",
+          "permissions": [],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -4731,6 +5139,65 @@
           "sha256": "27efb0aaeef7d60cc685a9d67a7b322cc2d9c866caf793aa5f92e6cdfe2d9f90",
           "permissions": [],
           "minAmpify": "1.8.8"
+        },
+        {
+          "id": "cupertino",
+          "name": "Cupertino",
+          "version": "1.3.4",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "Apple Music as it looks on a Mac: a floating glass sidebar, the pages straight on the window, and the player as a capsule floating over the bottom of the pages. Light and dark.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Cupertino",
+              "description": "Apple Music comme sur un Mac : une barre latérale en verre qui flotte, les pages posées à même la fenêtre, et le lecteur en capsule flottante au bas des pages. Clair et sombre."
+            },
+            "de": {
+              "name": "Cupertino",
+              "description": "Apple Music wie auf dem Mac: eine schwebende Seitenleiste aus Glas, die Seiten direkt auf dem Fenster und der Player als schwebende Kapsel unten über den Seiten. Hell und dunkel."
+            },
+            "es": {
+              "name": "Cupertino",
+              "description": "Apple Music como en un Mac: una barra lateral de cristal flotante, las páginas directamente sobre la ventana y el reproductor como una cápsula flotante sobre la parte inferior de las páginas. Claro y oscuro."
+            },
+            "pt": {
+              "name": "Cupertino",
+              "description": "O Apple Music como num Mac: uma barra lateral de vidro flutuante, as páginas direto na janela e o player como uma cápsula flutuante sobre a parte de baixo das páginas. Claro e escuro."
+            },
+            "ru": {
+              "name": "Cupertino",
+              "description": "Apple Music как на Mac: плавающая стеклянная боковая панель, страницы прямо на окне и плеер в виде плавающей капсулы внизу страниц. Светлая и тёмная."
+            },
+            "ja": {
+              "name": "Cupertino",
+              "description": "Mac の Apple Music のような見た目：浮かぶガラスのサイドバー、ウインドウに直接置かれたページ、ページの下部に浮かぶカプセル型のプレーヤー。ライトとダーク。"
+            },
+            "zh": {
+              "name": "Cupertino",
+              "description": "像在 Mac 上一样的 Apple Music：悬浮的玻璃侧边栏，页面直接铺在窗口上，播放器是悬浮在页面底部的胶囊。浅色和深色。"
+            },
+            "it": {
+              "name": "Cupertino",
+              "description": "Apple Music come su un Mac: una barra laterale di vetro fluttuante, le pagine direttamente sulla finestra e il lettore come una capsula fluttuante sopra il fondo delle pagine. Chiaro e scuro."
+            },
+            "ko": {
+              "name": "Cupertino",
+              "description": "Mac에서처럼 보이는 Apple Music입니다. 떠 있는 유리 사이드바, 창 위에 바로 놓인 페이지, 페이지 아래쪽에 떠 있는 캡슐 모양 플레이어. 라이트와 다크."
+            }
+          },
+          "tags": [
+            "mac",
+            "floating",
+            "glass",
+            "light",
+            "dark"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cupertino-1.3.4.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cupertino-1.3.4.zip",
+          "sha256": "eb51909633b5b58f2898c3375ddc5df482265a1348dc5d704ef1546a1b934b2e",
+          "permissions": [],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -4946,6 +5413,62 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/declutter-1.3.2.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/declutter-1.3.2.zip",
           "sha256": "96231de529922c9a2dadd433f93a94b4db377189199c973c2e9d7d75a0982dac",
+          "permissions": [],
+          "minAmpify": "1.3.2"
+        },
+        {
+          "id": "declutter",
+          "name": "Declutter",
+          "version": "1.3.3",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "Hides what most people never use (reactions, share, AirPlay, info banners) and, as settings, the search bar of albums and playlists, the quality badges, the explicit mark, Apple's suggestions and, one by one, the lyrics, Up Next, volume and download buttons.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Interface épurée",
+              "description": "Masque ce que presque personne n'utilise : réactions, partage, AirPlay, bandeaux, et au choix la recherche des albums et playlists, les badges de qualité, le « E » explicite, les suggestions d'Apple et les boutons des paroles, d'À suivre, du volume et de téléchargement."
+            },
+            "de": {
+              "name": "Aufgeräumte Oberfläche",
+              "description": "Blendet aus, was fast niemand benutzt: Reaktionen, Teilen, AirPlay, Infobanner, und auf Wunsch die Suchleiste über Alben und Playlists, die Qualitätsabzeichen, das „E“ für explizit und Apples Vorschläge. Und einzeln die Tasten für Songtext, „Als Nächstes“, Lautstärke und Download."
+            },
+            "es": {
+              "name": "Interfaz despejada",
+              "description": "Oculta lo que casi nadie usa: reacciones, compartir, AirPlay, avisos informativos y, si quieres, la barra de búsqueda de álbumes y playlists, las insignias de calidad, la «E» de explícito y las sugerencias de Apple. Y, uno por uno, los botones de la letra, A continuación, el volumen y la descarga."
+            },
+            "pt": {
+              "name": "Interface limpa",
+              "description": "Oculta o que quase ninguém usa: reações, compartilhar, AirPlay, avisos informativos e, se quiser, a barra de busca dos álbuns e playlists, os selos de qualidade, o «E» de explícito e as sugestões da Apple. E, um a um, os botões da letra, A seguir, do volume e de download."
+            },
+            "ru": {
+              "name": "Чистый интерфейс",
+              "description": "Скрывает то, чем почти никто не пользуется: реакции, «Поделиться», AirPlay, баннеры, а по желанию строку поиска альбомов и плейлистов, значки качества, «E» и рекомендации Apple. А также по одной кнопки текста, «Далее», громкости и загрузки."
+            },
+            "ja": {
+              "name": "すっきり表示",
+              "description": "ほとんど使われないボタンやバナー（リアクション、共有、AirPlay、お知らせ）を隠し、設定でアルバムとプレイリストの検索バー、音質バッジ、「E」マーク、Apple のおすすめも隠せます。歌詞、「次はこちら」、音量、ダウンロードのボタンも一つずつ隠せます。"
+            },
+            "zh": {
+              "name": "简洁界面",
+              "description": "隐藏几乎没人用的按钮和横幅：回应、分享、AirPlay、信息横幅，还可选择隐藏专辑和歌单的搜索栏、音质徽章、“E”标记和 Apple 的推荐。还可逐个隐藏歌词、待播清单、音量和下载按钮。"
+            },
+            "it": {
+              "name": "Interfaccia essenziale",
+              "description": "Nasconde ciò che quasi nessuno usa (reazioni, condivisione, AirPlay, banner informativi) e, a scelta, la barra di ricerca di album e playlist, i badge di qualità, la «E» dei brani espliciti, i suggerimenti di Apple e, uno per uno, i pulsanti di testi, A seguire, volume e download."
+            },
+            "ko": {
+              "name": "간결한 인터페이스",
+              "description": "대부분의 사람들이 쓰지 않는 요소(반응, 공유, AirPlay, 안내 배너)를 숨기고, 설정으로 앨범·플레이리스트 검색창, 음질 배지, 명시적 표시, Apple 추천, 그리고 가사, 다음 곡, 볼륨, 다운로드 버튼을 하나씩 숨길 수 있습니다."
+            }
+          },
+          "tags": [
+            "minimal",
+            "declutter"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/declutter-1.3.3.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/declutter-1.3.3.zip",
+          "sha256": "58b65217cadc6c67760d41ace8da4df697155902053a9003eccef4e88d1d1b49",
           "permissions": [],
           "minAmpify": "1.3.2"
         }
@@ -6040,6 +6563,62 @@
           "sha256": "356c2c4c3f62f02b49aaf00a1fb1ed5c4ccacc363b59bd66c4b038007a57466b",
           "permissions": [],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "display-equalizer",
+          "name": "Animated equalizer",
+          "version": "1.2.4",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "An equalizer that moves with the music: bars, a line, a ring or mirrored bars. Its settings choose where it goes (the song's display, the artwork, the whole playback bar or the page background), its shape, how many bars, how high and how strong it shows, its colour, and thin or thick bars.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Égaliseur animé",
+              "description": "Un égaliseur qui bouge avec la musique : barres, ligne, cercle ou barres en miroir. Ses réglages choisissent où il va (afficheur, pochette, barre de lecture ou fond), sa forme, le nombre de barres, sa hauteur, son opacité, sa couleur, et des barres fines ou épaisses."
+            },
+            "de": {
+              "name": "Animierter Equalizer",
+              "description": "Ein Equalizer, der sich mit der Musik bewegt: Balken, eine Linie, ein Kreis oder gespiegelte Balken. In seinen Einstellungen wählen Sie, wo er sitzt (Anzeige, Cover, Leiste oder Hintergrund), seine Form, die Zahl der Balken, Höhe, Deckkraft, Farbe und dünne oder dicke Balken."
+            },
+            "es": {
+              "name": "Ecualizador animado",
+              "description": "Un ecualizador que se mueve con la música: barras, una línea, un círculo o barras en espejo. En sus ajustes eliges dónde va (pantalla, carátula, barra o fondo), su forma, cuántas barras, su altura, su opacidad, su color y barras finas o gruesas."
+            },
+            "pt": {
+              "name": "Equalizador animado",
+              "description": "Um equalizador que se move com a música: barras, uma linha, um círculo ou barras espelhadas. Nos ajustes dele você escolhe onde fica (o visor da faixa, a capa, toda a barra de reprodução ou o fundo da página), a forma, quantas barras, a altura, a opacidade, a cor e barras finas ou grossas."
+            },
+            "ru": {
+              "name": "Анимированный эквалайзер",
+              "description": "Эквалайзер, который движется под музыку: полосы, линия, кольцо или зеркальные полосы. В его настройках выбирается, где он стоит (дисплей трека, обложка, вся панель воспроизведения или фон страницы), форма, число полос, высота, непрозрачность, цвет и тонкие или толстые полосы."
+            },
+            "ja": {
+              "name": "動くイコライザー",
+              "description": "音楽に合わせて動くイコライザー。バー、線、円、ミラーのバー。設定で置き場所（曲の表示部、アートワーク、再生バー全体、ページの背景）、形、バーの数、高さ、不透明度、色、細いバーか太いバーかを選べます。"
+            },
+            "zh": {
+              "name": "动态均衡器",
+              "description": "随音乐跳动的均衡器：条形、线条、圆环或镜像条形。在它的设置中选择位置（歌曲显示区、封面、整个播放栏或页面背景）、形状、条数、高度、不透明度、颜色，以及细条或粗条。"
+            },
+            "it": {
+              "name": "Equalizzatore animato",
+              "description": "Un equalizzatore che si muove con la musica: barre, una linea, un cerchio o barre a specchio. Nelle sue impostazioni scegli dove va (display, copertina, barra o sfondo), la forma, quante barre, l'altezza, l'opacità, il colore e barre sottili o spesse."
+            },
+            "ko": {
+              "name": "움직이는 이퀄라이저",
+              "description": "음악에 맞춰 움직이는 이퀄라이저: 막대, 선, 원 또는 대칭 막대. 설정에서 위치(곡 표시부, 아트워크, 재생 바 전체 또는 페이지 배경), 모양, 막대 수, 높이, 불투명도, 색, 가는 막대 또는 굵은 막대를 고릅니다."
+            }
+          },
+          "tags": [
+            "decoration",
+            "gif"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/display-equalizer-1.2.4.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/display-equalizer-1.2.4.zip",
+          "sha256": "3823a169c86c47fd47c15345de71082bced6a579e567eced679cae4039231e1c",
+          "permissions": [],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -6795,6 +7374,65 @@
           "sha256": "56450a4a91fac9b66c4cf9d4010f70861cfa4cf640eb0f8227463aa38277d781",
           "permissions": [],
           "minAmpify": "1.7.0"
+        },
+        {
+          "id": "fluent",
+          "name": "Fluent",
+          "version": "2.2.4",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "Apple Music built like a Windows 11 app: the navigation and the controls on the window's Mica, the pages on one content layer with Windows' corner and hairline edge, Segoe UI Variable, and the accent on what acts. Light and dark.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Fluent",
+              "description": "Apple Music construit comme une application Windows 11 : la navigation et les commandes sur le Mica de la fenêtre, les pages sur un seul calque de contenu au coin et au filet de Windows, Segoe UI Variable, et l'accent sur ce qui agit. Clair et sombre."
+            },
+            "de": {
+              "name": "Fluent",
+              "description": "Apple Music aufgebaut wie eine Windows-11-App: Navigation und Steuerung auf dem Mica des Fensters, die Seiten auf einer Inhaltsebene mit der Ecke und der feinen Kante von Windows, Segoe UI Variable und der Akzent auf den Bedienelementen, die zählen. Hell und dunkel."
+            },
+            "es": {
+              "name": "Fluent",
+              "description": "Apple Music construido como una app de Windows 11: la navegación y los controles sobre el Mica de la ventana, las páginas sobre una sola capa de contenido con la esquina y el borde fino de Windows, Segoe UI Variable y el acento en lo que actúa. Claro y oscuro."
+            },
+            "pt": {
+              "name": "Fluent",
+              "description": "Apple Music construído como um app do Windows 11: a navegação e os controles sobre o Mica da janela, as páginas sobre uma única camada de conteúdo com o canto e a borda fina do Windows, Segoe UI Variable e o destaque no que age. Claro e escuro."
+            },
+            "ru": {
+              "name": "Fluent",
+              "description": "Apple Music, устроенный как приложение Windows 11: навигация и управление на Mica окна, страницы на одном слое содержимого с углом и тонкой кромкой Windows, шрифт Segoe UI Variable и акцент на том, что действует. Светлая и тёмная."
+            },
+            "ja": {
+              "name": "Fluent",
+              "description": "Windows 11 のアプリと同じ構成の Apple Music。ナビゲーションと操作はウィンドウの Mica の上に、ページは Windows の角と細い縁を持つ 1 枚のコンテンツレイヤーの上に。Segoe UI Variable と、操作する部分だけのアクセント。ライトとダーク。"
+            },
+            "zh": {
+              "name": "Fluent",
+              "description": "按 Windows 11 应用的方式构建 Apple Music：导航和控件位于窗口的 Mica 上，页面位于带有 Windows 圆角和细边框的单一内容图层上，使用 Segoe UI Variable，强调色只用于可操作的部分。浅色与深色。"
+            },
+            "it": {
+              "name": "Fluent",
+              "description": "Apple Music costruita come un'app di Windows 11: la navigazione e i controlli sul Mica della finestra, le pagine su un unico livello di contenuto con l'angolo e il filetto di Windows, Segoe UI Variable, e l'accento su ciò che agisce. Chiaro e scuro."
+            },
+            "ko": {
+              "name": "Fluent",
+              "description": "Windows 11 앱처럼 만든 Apple Music입니다. 탐색과 컨트롤은 창의 Mica 위에, 페이지는 Windows의 모서리와 가는 테두리를 가진 하나의 콘텐츠 레이어 위에 놓이고, 글꼴은 Segoe UI Variable, 강조색은 동작하는 요소에 쓰입니다. 밝은 모드와 어두운 모드를 지원합니다."
+            }
+          },
+          "tags": [
+            "windows",
+            "fluent",
+            "mica",
+            "light",
+            "dark"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fluent-2.2.4.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fluent-2.2.4.zip",
+          "sha256": "4932bbcb8abf66ee2e541c4679e4bb57998a0aaf84192c8ab929f9662011baea",
+          "permissions": [],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -6909,6 +7547,62 @@
           "sha256": "dbbd42a319b681594aa68561ad685f494e26c7fc5c5992f484eabc690e8e9607",
           "permissions": [],
           "minAmpify": "1.6.2"
+        },
+        {
+          "id": "fullscreen-background",
+          "name": "Full-screen background",
+          "version": "1.1.0",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "Apple's full-screen player on a plain background instead of its moving artwork: pure black for OLED screens, dark grey, a dark colour of the song's artwork, or a colour of your own. Fluid moves with the music, in the artwork's colours.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Fond du plein écran",
+              "description": "Le lecteur plein écran d'Apple sur un fond uni au lieu de sa pochette animée : noir pur pour les écrans OLED, gris foncé, une couleur sombre de la pochette du morceau, ou une couleur à vous. Fluide bouge avec la musique, aux couleurs de la pochette."
+            },
+            "de": {
+              "name": "Vollbild-Hintergrund",
+              "description": "Apples Vollbild-Player auf einem einfarbigen Hintergrund statt des bewegten Covers: reines Schwarz für OLED-Bildschirme, Dunkelgrau, eine dunkle Farbe aus dem Cover des Titels oder eine eigene Farbe. Fließend bewegt sich mit der Musik, in den Farben des Covers."
+            },
+            "es": {
+              "name": "Fondo de pantalla completa",
+              "description": "El reproductor a pantalla completa de Apple sobre un fondo liso en lugar de su portada animada: negro puro para pantallas OLED, gris oscuro, un color oscuro de la portada de la canción o un color propio. Fluido se mueve con la música, en los colores de la portada."
+            },
+            "pt": {
+              "name": "Fundo da tela cheia",
+              "description": "O player em tela cheia da Apple sobre um fundo liso em vez da capa animada: preto puro para telas OLED, cinza-escuro, uma cor escura da capa da música ou uma cor sua. Fluido se move com a música, nas cores da capa."
+            },
+            "ru": {
+              "name": "Фон полноэкранного плеера",
+              "description": "Полноэкранный плеер Apple на однотонном фоне вместо движущейся обложки: чистый чёрный для OLED-экранов, тёмно-серый, тёмный цвет обложки трека или свой цвет. Жидкий фон движется вместе с музыкой в цветах обложки."
+            },
+            "ja": {
+              "name": "フルスクリーンの背景",
+              "description": "Apple のフルスクリーンプレーヤーの背景を、動くアートワークの代わりに単色にします。OLED 画面向けの純粋な黒、ダークグレー、曲のアートワークの暗い色、または好きな色を選べます。流体は、アートワークの色で音楽に合わせて動きます。"
+            },
+            "zh": {
+              "name": "全屏背景",
+              "description": "让 Apple 的全屏播放器使用纯色背景，而不是动态封面：适合 OLED 屏幕的纯黑、深灰、歌曲封面的深色，或自定义颜色。流体背景会以封面的颜色随音乐流动。"
+            },
+            "it": {
+              "name": "Sfondo a schermo intero",
+              "description": "Il lettore a schermo intero di Apple su uno sfondo uniforme invece della copertina animata: nero puro per gli schermi OLED, grigio scuro, un colore scuro della copertina del brano o un colore a scelta. Fluido si muove con la musica, nei colori della copertina."
+            },
+            "ko": {
+              "name": "전체 화면 배경",
+              "description": "Apple 전체 화면 플레이어의 배경을 움직이는 커버 대신 단색으로 바꿉니다. OLED 화면을 위한 완전한 검정, 진한 회색, 곡 커버의 어두운 색, 또는 원하는 색을 고를 수 있습니다. 유체는 앨범 아트의 색으로 음악에 맞춰 움직입니다."
+            }
+          },
+          "tags": [
+            "fullscreen",
+            "oled"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fullscreen-background-1.1.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fullscreen-background-1.1.0.zip",
+          "sha256": "1eefc9acaa0175062f24cdcbe1f410e4670a97517dd7e8df672f52d66c005d6b",
+          "permissions": [],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -7374,6 +8068,65 @@
           "sha256": "d615b69cfd4aefe87e5dd902565c5ca484c79e863e680913ea038bc1f1df5b5f",
           "permissions": [],
           "minAmpify": "1.8.8"
+        },
+        {
+          "id": "glass",
+          "name": "Glass",
+          "version": "1.7.2",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "Apple's Liquid Glass: the song's artwork fills the window, and the sidebar, the pages and a floating capsule for the playback bar are clear panes over it, tinted by the music, with a bright rim of light.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Verre",
+              "description": "Le Liquid Glass d'Apple : la pochette du morceau remplit la fenêtre, et la barre latérale, les pages et une capsule flottante pour la lecture sont des vitres claires posées dessus, teintées par la musique, avec un liseré de lumière."
+            },
+            "de": {
+              "name": "Glas",
+              "description": "Apples Liquid Glass: Das Cover des Titels füllt das Fenster, Seitenleiste, Seiten und eine schwebende Kapsel für die Wiedergabe sind klare Scheiben darüber, von der Musik getönt, mit einem hellen Lichtrand."
+            },
+            "es": {
+              "name": "Cristal",
+              "description": "El Liquid Glass de Apple: la portada de la canción llena la ventana, y la barra lateral, las páginas y una cápsula flotante para la reproducción son cristales claros encima, teñidos por la música, con un borde de luz."
+            },
+            "pt": {
+              "name": "Vidro",
+              "description": "O Liquid Glass da Apple: a capa da música enche a janela, e a barra lateral, as páginas e uma cápsula flutuante para a reprodução são vidros claros por cima, tingidos pela música, com uma borda de luz."
+            },
+            "ru": {
+              "name": "Стекло",
+              "description": "Liquid Glass от Apple: обложка песни заполняет окно, а боковая панель, страницы и плавающая капсула воспроизведения — прозрачные стёкла поверх неё, окрашенные музыкой, со светлой кромкой."
+            },
+            "ja": {
+              "name": "ガラス",
+              "description": "Apple の Liquid Glass：曲のアートワークがウインドウを満たし、サイドバー、ページ、再生用の浮かぶカプセルが、音楽の色に染まった透明なガラスとして重なり、光の縁が輝きます。"
+            },
+            "zh": {
+              "name": "玻璃",
+              "description": "Apple 的 Liquid Glass：歌曲封面铺满窗口，侧边栏、页面和悬浮的播放胶囊是覆盖其上的透明玻璃，随音乐着色，并带有明亮的光边。"
+            },
+            "it": {
+              "name": "Vetro",
+              "description": "Il Liquid Glass di Apple: la copertina del brano riempie la finestra, e la barra laterale, le pagine e una capsula fluttuante per la riproduzione sono vetri chiari posati sopra, tinti dalla musica, con un bordo di luce."
+            },
+            "ko": {
+              "name": "유리",
+              "description": "Apple의 Liquid Glass입니다. 곡의 커버가 창을 가득 채우고, 사이드바, 페이지, 재생용 떠 있는 캡슐이 그 위에 놓인 투명한 유리판이 되어 음악의 색으로 물들며 빛나는 테두리를 가집니다."
+            }
+          },
+          "tags": [
+            "glass",
+            "artwork",
+            "floating",
+            "rounded",
+            "dark"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/glass-1.7.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/glass-1.7.2.zip",
+          "sha256": "e33b51684f4e2dde9c620b9c2de4bff13aa129b35e62c57be231b257e98ae43c",
+          "permissions": [],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -7715,6 +8468,64 @@
           "sha256": "638e494c4fe034a2419505b4901c88112f71854f19dfb7cbc9d1b03e780da276",
           "permissions": [],
           "minAmpify": "1.8.8"
+        },
+        {
+          "id": "greenroom",
+          "name": "Greenroom",
+          "version": "1.5.1",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "A familiar layout from another music app: the playback bar at the bottom across the window, the track on the left, rounded dark panels and a green accent.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Greenroom",
+              "description": "Une disposition familière venue d'une autre appli musicale : la barre de lecture en bas sur toute la largeur, le morceau à gauche, des panneaux sombres arrondis et un accent vert."
+            },
+            "de": {
+              "name": "Greenroom",
+              "description": "Ein vertrautes Layout aus einer anderen Musik-App: die Wiedergabeleiste unten über die ganze Breite, der Titel links, abgerundete dunkle Panels und ein grüner Akzent."
+            },
+            "es": {
+              "name": "Greenroom",
+              "description": "Una disposición familiar de otra app de música: la barra de reproducción abajo a todo lo ancho, la canción a la izquierda, paneles oscuros redondeados y un acento verde."
+            },
+            "pt": {
+              "name": "Greenroom",
+              "description": "Um layout familiar de outro app de música: a barra de reprodução embaixo, ocupando toda a largura, a faixa à esquerda, painéis escuros arredondados e um destaque verde."
+            },
+            "ru": {
+              "name": "Greenroom",
+              "description": "Знакомая раскладка из другого музыкального приложения: панель воспроизведения внизу на всю ширину, трек слева, скруглённые тёмные панели и зелёный акцент."
+            },
+            "ja": {
+              "name": "Greenroom",
+              "description": "ほかの音楽アプリでおなじみのレイアウトです。再生バーは下に横いっぱいに広がり、曲は左側に、パネルは丸みのあるダーク、アクセントはグリーンです。"
+            },
+            "zh": {
+              "name": "Greenroom",
+              "description": "来自另一款音乐应用的熟悉布局：播放栏位于底部并横跨整个窗口，歌曲信息在左侧，深色圆角面板，绿色强调色。"
+            },
+            "it": {
+              "name": "Greenroom",
+              "description": "Una disposizione familiare di un'altra app musicale: la barra di riproduzione in basso su tutta la larghezza, il brano a sinistra, pannelli scuri arrotondati e un accento verde."
+            },
+            "ko": {
+              "name": "그린룸",
+              "description": "다른 음악 앱에서 익숙한 구성입니다. 재생 바는 아래쪽 전체 너비에 걸치고, 곡 정보는 왼쪽에, 둥근 어두운 패널과 초록색 포인트가 있습니다."
+            }
+          },
+          "tags": [
+            "layout",
+            "dark",
+            "green",
+            "redesign"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/greenroom-1.5.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/greenroom-1.5.1.zip",
+          "sha256": "e5cc69ea700a0ff3e54cecc13a376104689093dabec5f53bf394bf6b57cfb2cb",
+          "permissions": [],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -7897,7 +8708,64 @@
         "player.read",
         "ui.playbar"
       ],
-      "minAmpify": "1.5.9"
+      "minAmpify": "1.5.9",
+      "newer": [
+        {
+          "id": "hi-res-badge",
+          "name": "Hi-Res Lossless badge",
+          "version": "1.0.1",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Apple Music for Windows calls every lossless song \"Lossless\", even at 24-bit 192 kHz. Above 48 kHz, its badge, its flyout and its screen reader name say \"Hi-Res Lossless\" again, with \"HR\" after Apple's Lossless mark.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Badge Lossless haute qualité",
+              "description": "Apple Music pour Windows appelle « Lossless » tout morceau sans perte, même en 24 bits 192 kHz. Au-delà de 48 kHz, son badge, sa bulle et son nom lu à l'écran disent à nouveau « Lossless haute qualité », avec « HR » après la marque Lossless d'Apple."
+            },
+            "de": {
+              "name": "Hi-Res-Lossless-Abzeichen",
+              "description": "Apple Music für Windows nennt jeden verlustfreien Titel „Lossless“, auch mit 24 Bit und 192 kHz. Über 48 kHz sagen sein Abzeichen, sein Flyout und sein Bildschirmlesername wieder „Hi-Res Lossless“, mit „HR“ nach Apples Lossless-Zeichen."
+            },
+            "es": {
+              "name": "Insignia de alta resolución sin pérdida",
+              "description": "Apple Music para Windows llama «Lossless» a toda canción sin pérdida, incluso a 24 bits y 192 kHz. Por encima de 48 kHz, su insignia, su ventana y su nombre para lectores de pantalla vuelven a decir «Alta resolución sin pérdida», con «HR» tras la marca Lossless de Apple."
+            },
+            "pt": {
+              "name": "Selo Hi-Res Lossless",
+              "description": "O Apple Music para Windows chama de “Lossless” toda música sem perdas, mesmo em 24 bits e 192 kHz. Acima de 48 kHz, o selo, o painel e o nome lido pelo leitor de tela voltam a dizer “Hi-Res Lossless”, com “HR” depois da marca Lossless da Apple."
+            },
+            "ru": {
+              "name": "Значок Hi-Res Lossless",
+              "description": "Apple Music для Windows называет любой трек без потерь «Lossless», даже 24 бит 192 кГц. Выше 48 кГц значок, его окно и имя для экранного диктора снова говорят «Hi-Res Lossless», с «HR» после знака Lossless от Apple."
+            },
+            "ja": {
+              "name": "ハイレゾロスレスバッジ",
+              "description": "Windows 版 Apple Music は、24 ビット 192 kHz の曲でもすべて「ロスレス」と表示します。48 kHz を超える曲では、バッジ、その吹き出し、スクリーンリーダー向けの名前がApple のロスレスマークの後に「HR」を添えて、再び「ハイレゾロスレス」と表示します。"
+            },
+            "zh": {
+              "name": "高解析度无损标志",
+              "description": "Windows 版 Apple Music 将所有无损歌曲都标为“无损”，即使是 24 位 192 kHz。高于 48 kHz 时，其标志、弹出框和屏幕阅读器名称会重新显示“高解析度无损”，并在 Apple 的无损标记后加上“HR”。"
+            },
+            "it": {
+              "name": "Badge Hi-Res Lossless",
+              "description": "Apple Music per Windows chiama «Lossless» ogni brano senza perdita, anche a 24 bit e 192 kHz. Oltre i 48 kHz, il badge, il suo riquadro e il nome letto dagli screen reader tornano a dire «Hi-Res Lossless», con «HR» dopo il marchio Lossless di Apple."
+            },
+            "ko": {
+              "name": "고해상도 무손실 배지",
+              "description": "Windows용 Apple Music은 24비트 192kHz 곡도 모두 '무손실'로 표시합니다. 48kHz를 넘는 곡에서는 배지, 팝업, 화면 낭독기 이름이 Apple의 무손실 표시 뒤에 'HR'을 붙여 다시 '고해상도 무손실'로 표시됩니다."
+            }
+          },
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/hi-res-badge-1.0.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/hi-res-badge-1.0.1.zip",
+          "sha256": "b216457245310b787ba0571e0be8645fb5b3074ae2488580256fff4d70e0c101",
+          "permissions": [
+            "player.read",
+            "ui.playbar"
+          ],
+          "minAmpify": "1.5.9"
+        }
+      ]
     },
     {
       "id": "hover-time",
@@ -8121,6 +8989,67 @@
             "ui.keyboard"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "keyboard-skip",
+          "name": "Keyboard shortcuts",
+          "version": "1.1.0",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Control the music from any program with the keys you choose: next and previous track, play and pause, volume, mute, mini player.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Raccourcis clavier",
+              "description": "Commandez la musique depuis n'importe quel programme avec les touches de votre choix : morceau suivant ou précédent, lecture et pause, volume, muet, mini-lecteur."
+            },
+            "de": {
+              "name": "Tastenkürzel",
+              "description": "Steuern Sie die Musik aus jedem Programm mit Tasten Ihrer Wahl: nächster und vorheriger Titel, Wiedergabe und Pause, Lautstärke, Stummschalten, Mini-Player."
+            },
+            "es": {
+              "name": "Atajos de teclado",
+              "description": "Controla la música desde cualquier programa con las teclas que elijas: canción siguiente y anterior, reproducir y pausar, volumen, silencio, minirreproductor."
+            },
+            "pt": {
+              "name": "Atalhos de teclado",
+              "description": "Controle a música a partir de qualquer programa com as teclas que escolher: faixa seguinte e anterior, reproduzir e pausar, volume, sem som, mini leitor."
+            },
+            "ru": {
+              "name": "Сочетания клавиш",
+              "description": "Управляйте музыкой из любой программы выбранными клавишами: следующий и предыдущий трек, воспроизведение и пауза, громкость, звук, мини-плеер."
+            },
+            "ja": {
+              "name": "キーボードショートカット",
+              "description": "好きなキーで、どのアプリからでも音楽を操作できます。次の曲と前の曲、再生と一時停止、音量、消音、ミニプレーヤー。"
+            },
+            "zh": {
+              "name": "键盘快捷键",
+              "description": "用你选择的按键在任何程序中控制音乐：下一首、上一首、播放和暂停、音量、静音、迷你播放器。"
+            },
+            "it": {
+              "name": "Scorciatoie da tastiera",
+              "description": "Controlla la musica da qualsiasi programma con i tasti che scegli: brano successivo e precedente, riproduzione e pausa, volume, muto, mini player."
+            },
+            "ko": {
+              "name": "키보드 단축키",
+              "description": "원하는 키로 어떤 프로그램에서든 음악을 조작하세요. 다음 곡과 이전 곡, 재생과 일시정지, 음량, 음소거, 미니 플레이어."
+            }
+          },
+          "tags": [
+            "keyboard",
+            "shortcuts"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/keyboard-skip-1.1.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/keyboard-skip-1.1.0.zip",
+          "sha256": "54e8656c3a321febef1c7fda8a8775f0150f5bacea1fb58286e5ab1b0631cb99",
+          "permissions": [
+            "player.control",
+            "player.read",
+            "ui.keyboard",
+            "ui.fullscreen"
+          ],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -8279,6 +9208,62 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/large-album-artwork-1.1.1.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/large-album-artwork-1.1.1.zip",
           "sha256": "a5697567ad767d4e5aeddb0cace80efd7cc74baf2647258630b3b15f616e40da",
+          "permissions": [],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "large-album-artwork",
+          "name": "Large album artwork",
+          "version": "1.1.2",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "Makes the cover at the top of album and playlist pages bigger than Apple's, from 120 to 360 pixels, and loads it sharp at that size.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Grande pochette d'album",
+              "description": "Agrandit la pochette en haut des pages d'album et de playlist au-delà de celle d'Apple, de 120 à 360 pixels, et la charge nette à cette taille."
+            },
+            "de": {
+              "name": "Großes Albumcover",
+              "description": "Macht das Cover oben auf Album- und Playlist-Seiten größer als bei Apple, von 120 bis 360 Pixel, und lädt es in dieser Größe scharf."
+            },
+            "es": {
+              "name": "Portada de álbum grande",
+              "description": "Agranda la portada de la parte superior de las páginas de álbum y playlist más allá de la de Apple, de 120 a 360 píxeles, y la carga nítida a ese tamaño."
+            },
+            "pt": {
+              "name": "Capa de álbum grande",
+              "description": "Aumenta a capa no topo das páginas de álbum e playlist além da da Apple, de 120 a 360 pixels, e a carrega nítida nesse tamanho."
+            },
+            "ru": {
+              "name": "Крупная обложка альбома",
+              "description": "Увеличивает обложку вверху страниц альбомов и плейлистов сверх размера Apple, от 120 до 360 пикселей, и загружает её чёткой в этом размере."
+            },
+            "ja": {
+              "name": "アルバムのアートワークを大きく",
+              "description": "アルバムとプレイリストのページ上部のアートワークを Apple より大きく（120〜360 ピクセル）し、その大きさでくっきり読み込みます。"
+            },
+            "zh": {
+              "name": "放大专辑封面",
+              "description": "把专辑和歌单页面顶部的封面放大到比 Apple 默认更大（120 至 360 像素），并按该尺寸加载清晰图像。"
+            },
+            "it": {
+              "name": "Copertina d'album grande",
+              "description": "Ingrandisce la copertina in cima alle pagine di album e playlist rispetto a quella di Apple, da 120 a 360 pixel, e la carica nitida a quella dimensione."
+            },
+            "ko": {
+              "name": "큰 앨범 커버",
+              "description": "앨범과 플레이리스트 페이지 상단의 커버를 Apple 기본보다 크게, 120~360픽셀로 키우고 그 크기에 맞춰 선명하게 불러옵니다."
+            }
+          },
+          "tags": [
+            "artwork",
+            "layout"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/large-album-artwork-1.1.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/large-album-artwork-1.1.2.zip",
+          "sha256": "4a5a0161acf616f1bf0e4085bbd97822f5275eabb54ef713daa945758eaac95e",
           "permissions": [],
           "minAmpify": "1.3.0"
         }
@@ -8594,6 +9579,73 @@
             "network:music.apple.com"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "listening-stats",
+          "name": "Listening stats",
+          "version": "1.2.0",
+          "kind": "app",
+          "author": "Shirowwww",
+          "description": "Your listening time, the artwork of what you play most, your days and hours, and a picture to share. The days, weeks and years count what plays on this PC; All time reads Apple Music's own counts, every device included.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Statistiques d'écoute",
+              "description": "Votre temps d'écoute, les pochettes de ce que vous écoutez le plus, vos jours et vos heures, et une image à partager. Jours, semaines et années comptent ce qui joue sur ce PC ; « Toujours » lit les compteurs d'Apple Music, tous vos appareils compris."
+            },
+            "de": {
+              "name": "Hörstatistik",
+              "description": "Ihre Hörzeit, die Cover Ihrer meistgehörten Musik, Ihre Tage und Stunden und ein Bild zum Teilen. Tage, Wochen und Jahre zählen, was auf diesem PC läuft; „Gesamt“ liest die Zähler von Apple Music, alle Geräte zusammen."
+            },
+            "es": {
+              "name": "Estadísticas de escucha",
+              "description": "Tu tiempo de escucha, las portadas de lo que más escuchas, tus días y horas, y una imagen para compartir. Los días, semanas y años cuentan lo que suena en este PC; «Siempre» lee los contadores de Apple Music, con todos tus dispositivos."
+            },
+            "pt": {
+              "name": "Estatísticas de audição",
+              "description": "Seu tempo de audição, as capas do que você mais ouve, seus dias e horas, e uma imagem para compartilhar. Dias, semanas e anos contam o que toca neste PC; \"Sempre\" lê os contadores do Apple Music, com todos os seus aparelhos."
+            },
+            "ru": {
+              "name": "Статистика прослушиваний",
+              "description": "Время прослушивания, обложки того, что вы слушаете чаще всего, ваши дни и часы и картинка, которой можно поделиться. Дни, недели и годы считают то, что играет на этом ПК; «Всё время» берёт счётчики Apple Music со всех ваших устройств."
+            },
+            "ja": {
+              "name": "再生統計",
+              "description": "再生時間、よく聴く作品のアートワーク、曜日と時間帯、共有できる画像を表示します。日・週・年はこの PC で再生した分を数え、「全期間」は Apple Music の再生回数（すべてのデバイスを含む）を使います。"
+            },
+            "zh": {
+              "name": "收听统计",
+              "description": "显示你的收听时长、最常听作品的封面、收听的日期和时段，还能生成一张可分享的图片。按天、周、年统计的是在这台电脑上播放的内容；“全部时间”则读取 Apple Music 自己的播放次数，包括你的所有设备。"
+            },
+            "it": {
+              "name": "Statistiche di ascolto",
+              "description": "Il tuo tempo di ascolto, le copertine di ciò che ascolti di più, i tuoi giorni e le tue ore, e un'immagine da condividere. Giorni, settimane e anni contano ciò che si ascolta su questo PC; \"Sempre\" legge i contatori di Apple Music, tutti i tuoi dispositivi inclusi."
+            },
+            "ko": {
+              "name": "감상 통계",
+              "description": "감상 시간, 가장 많이 들은 음악의 앨범 아트, 요일과 시간대, 공유할 수 있는 이미지를 보여 줍니다. 일, 주, 연도별 통계는 이 PC에서 재생한 것을 세고, '전체 기간'은 모든 기기를 포함한 Apple Music 자체 재생 횟수를 읽습니다."
+            }
+          },
+          "tags": [
+            "stats",
+            "history"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/listening-stats-1.2.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/listening-stats-1.2.0.zip",
+          "sha256": "ed7a1bff24c5ff88cb2aba6add44491b1d6f68f4fcfad21c9cd0a8dd193e852c",
+          "permissions": [
+            "player.read",
+            "library.read",
+            "storage",
+            "ui.page",
+            "ui.popup",
+            "clipboard.write",
+            "fs.output",
+            "ui.sidebar",
+            "network:itunes.apple.com",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -8822,6 +9874,63 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/lyrics-style-1.1.3.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/lyrics-style-1.1.3.zip",
           "sha256": "7196a7f9e1b03c91f83ec6965994998ba4d7e1cfb69169682497fa99e8a24e75",
+          "permissions": [],
+          "minAmpify": "1.3.4"
+        },
+        {
+          "id": "lyrics-style",
+          "name": "Lyrics style",
+          "version": "1.2.0",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "How the lyrics read, in their pane and in full screen: lines centred or at the left, the sung line on a tile of the song's colour, a dark pane, plain or from the artwork, and the other lines blurred, like Spicetify's Dark Lyrics and Pretty Lyrics.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Style des paroles",
+              "description": "L'allure des paroles, dans leur panneau et en plein écran : lignes centrées ou à gauche, ligne chantée sur une tuile de la couleur du morceau, panneau sombre, uni ou tiré de la pochette, et autres lignes floutées, comme Dark Lyrics et Pretty Lyrics de Spicetify."
+            },
+            "de": {
+              "name": "Songtext-Stil",
+              "description": "Wie der Songtext aussieht, im Bereich und im Vollbild: Zeilen zentriert oder links, die gesungene Zeile auf einer Kachel in der Farbe des Titels und ein dunkler Bereich, einfarbig oder aus dem Cover, wie Dark Lyrics und Pretty Lyrics bei Spicetify."
+            },
+            "es": {
+              "name": "Estilo de la letra",
+              "description": "Cómo se ve la letra, en su panel y a pantalla completa: líneas centradas o a la izquierda, la línea cantada sobre un mosaico del color de la canción y un panel oscuro, liso o de la portada, como Dark Lyrics y Pretty Lyrics de Spicetify."
+            },
+            "pt": {
+              "name": "Estilo da letra",
+              "description": "Como a letra aparece, no painel e em tela cheia: linhas centralizadas ou à esquerda, a linha cantada sobre um bloco da cor da música e um painel escuro, liso ou da capa, como Dark Lyrics e Pretty Lyrics do Spicetify."
+            },
+            "ru": {
+              "name": "Стиль текста песни",
+              "description": "Как выглядит текст песни в своей панели и в полноэкранном плеере: строки по центру или слева, исполняемая строка на мягкой плашке цвета трека, а панель на тёмном фоне, однотонном или из обложки, поверх любой темы, как центрированный текст, Dark Lyrics и Pretty Lyrics в Spicetify."
+            },
+            "ja": {
+              "name": "歌詞のスタイル",
+              "description": "歌詞パネルとフルスクリーンプレーヤーでの歌詞の見え方を変えます。行を中央か左に揃え、歌われている行を曲の色のやわらかなタイルに乗せ、パネルを単色かアートワークの暗い背景にします。Spicetify の中央揃えの歌詞、Dark Lyrics、Pretty Lyrics のように、どのテーマにも重ねられます。"
+            },
+            "zh": {
+              "name": "歌词样式",
+              "description": "调整歌词在歌词面板和全屏播放器中的样子：行居中或靠左，正在演唱的行落在歌曲颜色的柔和底块上，面板使用纯色或封面的深色背景，可叠加在任何主题上，就像 Spicetify 的居中歌词、Dark Lyrics 和 Pretty Lyrics。"
+            },
+            "it": {
+              "name": "Stile dei testi",
+              "description": "Come si leggono i testi, nel loro pannello e a schermo intero: righe centrate o a sinistra, la riga cantata su un riquadro morbido del colore del brano e un pannello scuro, in tinta unita o dalla copertina, come i testi centrati, Dark Lyrics e Pretty Lyrics di Spicetify."
+            },
+            "ko": {
+              "name": "가사 스타일",
+              "description": "가사가 보이는 방식을 정합니다. 가사 패널과 전체 화면 플레이어에서 줄을 가운데 또는 왼쪽에 맞추고, 지금 부르는 줄을 곡 색상의 부드러운 타일 위에 표시하며, 단색이거나 커버에서 가져온 색의 어두운 패널을 쓸 수 있습니다. Spicetify의 가운데 정렬 가사, Dark Lyrics, Pretty Lyrics와 비슷합니다."
+            }
+          },
+          "tags": [
+            "lyrics",
+            "layout",
+            "karaoke"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/lyrics-style-1.2.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/lyrics-style-1.2.0.zip",
+          "sha256": "fc324e1c49dd676bf20002c95a4fc984c82ec77d7ce5f994b766be9b217e3352",
           "permissions": [],
           "minAmpify": "1.3.4"
         }
@@ -9418,6 +10527,69 @@
             "network:music.apple.com"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "new-releases",
+          "name": "New releases",
+          "version": "1.1.0",
+          "kind": "app",
+          "author": "Shirowwww",
+          "description": "Recent albums, EPs and singles from the artists you listen to, like Spicetify's New Releases. Checked once a day in Apple's public catalog; click a release to open it in Apple Music.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Nouvelles sorties",
+              "description": "Les albums, EP et singles récents des artistes que vous écoutez, comme New Releases sur Spicetify. Vérifiés une fois par jour dans le catalogue public d'Apple ; un clic ouvre la sortie dans Apple Music."
+            },
+            "de": {
+              "name": "Neuerscheinungen",
+              "description": "Neue Alben, EPs und Singles der Künstler, die Sie hören, wie New Releases in Spicetify. Einmal täglich im öffentlichen Apple-Katalog geprüft; ein Klick öffnet die Veröffentlichung in Apple Music."
+            },
+            "es": {
+              "name": "Nuevos lanzamientos",
+              "description": "Álbumes, EP y sencillos recientes de los artistas que escuchas, como New Releases en Spicetify. Se revisan una vez al día en el catálogo público de Apple; un clic abre la novedad en Apple Music."
+            },
+            "pt": {
+              "name": "Lançamentos",
+              "description": "Álbuns, EPs e singles recentes dos artistas que você ouve, como o New Releases do Spicetify. Verificados uma vez por dia no catálogo público da Apple; um clique abre o lançamento no Apple Music."
+            },
+            "ru": {
+              "name": "Новые релизы",
+              "description": "Свежие альбомы, EP и синглы исполнителей, которых вы слушаете, как New Releases в Spicetify. Проверяются раз в день в открытом каталоге Apple; щелчок открывает релиз в Apple Music."
+            },
+            "ja": {
+              "name": "新作リリース",
+              "description": "Spicetify の New Releases のように、よく聴くアーティストの最近のアルバム、EP、シングルを一覧にします。Apple の公開カタログを1日1回確認し、クリックすると Apple Music で開きます。"
+            },
+            "zh": {
+              "name": "新发行",
+              "description": "像 Spicetify 的 New Releases 一样，列出你常听艺术家最近的专辑、EP 和单曲。每天在 Apple 公开目录中检查一次，点击即可在 Apple Music 中打开。"
+            },
+            "it": {
+              "name": "Nuove uscite",
+              "description": "Album, EP e singoli recenti degli artisti che ascolti, come New Releases di Spicetify. Controllati una volta al giorno nel catalogo pubblico di Apple; un clic apre l'uscita in Apple Music."
+            },
+            "ko": {
+              "name": "신규 발매",
+              "description": "Spicetify의 New Releases처럼 내가 듣는 아티스트의 최신 앨범, EP, 싱글을 보여 줍니다. Apple의 공개 카탈로그에서 하루에 한 번 확인하며, 항목을 누르면 Apple Music에서 열립니다."
+            }
+          },
+          "tags": [
+            "releases",
+            "discovery"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/new-releases-1.1.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/new-releases-1.1.0.zip",
+          "sha256": "4e234d47d8c66cb3b71a58f7fb37e4641cbc9e85e0fa3f784cd0a46792e259c3",
+          "permissions": [
+            "player.read",
+            "storage",
+            "ui.page",
+            "ui.sidebar",
+            "network:itunes.apple.com",
+            "network:music.apple.com"
+          ],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -9814,6 +10986,64 @@
           "sha256": "8f5be7aa07b2f560eef8625a4476d8bbc210199285fb3bb433cfedb53cc5dc27",
           "permissions": [],
           "minAmpify": "1.8.8"
+        },
+        {
+          "id": "palettes",
+          "name": "Palettes",
+          "version": "1.4.1",
+          "kind": "theme",
+          "author": "Shirowwww",
+          "description": "One calm layout, one colour scheme per family: Catppuccin (dark and light), Tokyo Night, Rose Pine, Nord, Gruvbox and Rose gold.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Palettes",
+              "description": "Une mise en page calme, un jeu de couleurs par famille : Catppuccin (sombre et clair), Tokyo Night, Rose Pine, Nord, Gruvbox et Or rose."
+            },
+            "de": {
+              "name": "Paletten",
+              "description": "Ein ruhiges Layout, ein Farbschema pro Familie: Catppuccin (dunkel und hell), Tokyo Night, Rose Pine, Nord, Gruvbox und Roségold."
+            },
+            "es": {
+              "name": "Paletas",
+              "description": "Un diseño tranquilo, un esquema de color por familia: Catppuccin (oscuro y claro), Tokyo Night, Rose Pine, Nord, Gruvbox y Oro rosa."
+            },
+            "pt": {
+              "name": "Paletas",
+              "description": "Um layout tranquilo, um esquema de cores por família: Catppuccin (escuro e claro), Tokyo Night, Rose Pine, Nord, Gruvbox e Ouro rosé."
+            },
+            "ru": {
+              "name": "Палитры",
+              "description": "Одна спокойная раскладка, по одной схеме на семейство: Catppuccin (тёмная и светлая), Tokyo Night, Rose Pine, Nord, Gruvbox и «Розовое золото»."
+            },
+            "ja": {
+              "name": "パレット",
+              "description": "落ち着いたレイアウトに、ファミリーごとに 1 つの配色:Catppuccin(ダークとライト)、Tokyo Night、Rose Pine、Nord、Gruvbox、ローズゴールド。"
+            },
+            "zh": {
+              "name": "调色板",
+              "description": "一种沉静的布局,每个系列一套配色:Catppuccin(深色和浅色)、Tokyo Night、Rose Pine、Nord、Gruvbox 和玫瑰金。"
+            },
+            "it": {
+              "name": "Palette",
+              "description": "Un'unica disposizione calma, uno schema di colori per famiglia: Catppuccin (scuro e chiaro), Tokyo Night, Rose Pine, Nord, Gruvbox e Oro rosa."
+            },
+            "ko": {
+              "name": "팔레트",
+              "description": "차분한 레이아웃 하나에 계열별 색 구성이 하나씩 있습니다. Catppuccin(어두운 색과 밝은 색), Tokyo Night, Rose Pine, Nord, Gruvbox, 로즈 골드."
+            }
+          },
+          "tags": [
+            "colors",
+            "dark",
+            "light",
+            "pastel"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/palettes-1.4.1.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/palettes-1.4.1.zip",
+          "sha256": "b0c14fecc637d906bcf69b7becd8b13978d1633ad6187270b5573d12659f6e3e",
+          "permissions": [],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -10008,6 +11238,71 @@
             "network:itunes.apple.com"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "play-history",
+          "name": "Play history",
+          "version": "1.1.0",
+          "kind": "app",
+          "author": "Shirowwww",
+          "description": "Every song played on this PC, newest first, stations such as Discovery included: Apple Music shows no history for them. Each line opens the song in Apple Music.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Historique d'écoute",
+              "description": "Tous les morceaux écoutés sur ce PC, du plus récent au plus ancien, stations comme Discovery comprises : Apple Music n'en garde aucun historique. Chaque ligne ouvre le morceau dans Apple Music."
+            },
+            "de": {
+              "name": "Wiedergabeverlauf",
+              "description": "Alle Titel, die auf diesem PC liefen, die neuesten zuerst, auch aus Sendern wie Discovery, für die Apple Music keinen Verlauf zeigt. Jede Zeile öffnet den Titel in Apple Music."
+            },
+            "es": {
+              "name": "Historial de reproducción",
+              "description": "Todas las canciones que sonaron en este PC, de la más reciente a la más antigua, incluidas emisoras como Discovery, de las que Apple Music no muestra historial. Cada línea abre la canción en Apple Music."
+            },
+            "pt": {
+              "name": "Histórico de reprodução",
+              "description": "Todas as músicas tocadas neste PC, da mais recente à mais antiga, incluindo estações como Discovery, das quais o Apple Music não mostra histórico. Cada linha abre a música no Apple Music."
+            },
+            "ru": {
+              "name": "История прослушивания",
+              "description": "Все треки, сыгранные на этом ПК, от новых к старым, включая станции вроде Discovery, для которых Apple Music не показывает историю. Каждая строка открывает трек в Apple Music."
+            },
+            "ja": {
+              "name": "再生履歴",
+              "description": "この PC で再生したすべての曲を新しい順に表示します。Apple Music が履歴を残さない Discovery などのステーションも含みます。各行から曲を Apple Music で開けます。"
+            },
+            "zh": {
+              "name": "播放历史",
+              "description": "在这台电脑上播放过的所有歌曲，从新到旧，包括 Apple Music 不显示历史的 Discovery 等电台。点击任一行即可在 Apple Music 中打开该歌曲。"
+            },
+            "it": {
+              "name": "Cronologia di ascolto",
+              "description": "Tutti i brani ascoltati su questo PC, dal più recente, incluse le stazioni come Discovery, di cui Apple Music non mostra la cronologia. Ogni riga apre il brano in Apple Music."
+            },
+            "ko": {
+              "name": "재생 기록",
+              "description": "이 PC에서 재생한 모든 곡을 최신순으로 보여 줍니다. Apple Music이 기록을 남기지 않는 Discovery 같은 스테이션도 포함됩니다. 각 줄을 누르면 Apple Music에서 곡이 열립니다."
+            }
+          },
+          "tags": [
+            "history",
+            "stations"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/play-history-1.1.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/play-history-1.1.0.zip",
+          "sha256": "58c4b9df8f7346c456c4c0bdcbd4573dd42477ff4bc2dc76fd8340d4f2e8eab2",
+          "permissions": [
+            "player.read",
+            "player.control",
+            "storage",
+            "ui.page",
+            "ui.sidebar",
+            "network:music.apple.com",
+            "network:amp-api.music.apple.com",
+            "network:itunes.apple.com"
+          ],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -10181,6 +11476,63 @@
             "storage"
           ],
           "minAmpify": "1.6.0"
+        },
+        {
+          "id": "playback-speed",
+          "name": "Playback speed",
+          "version": "1.1.2",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "A button of the playback bar that plays songs from half to double speed, with a slider and presets. The speed holds across pauses and songs until it is set back to normal. The pitch stays as it is, or follows the speed as on a record.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Vitesse de lecture",
+              "description": "Un bouton de la barre de lecture qui joue les morceaux de la moitié au double de leur vitesse, avec un curseur et des préréglages. La vitesse reste d'un morceau à l'autre jusqu'au retour à la normale. La hauteur reste la même, ou suit la vitesse comme sur un disque."
+            },
+            "de": {
+              "name": "Wiedergabegeschwindigkeit",
+              "description": "Eine Taste der Wiedergabeleiste, die Titel mit halber bis doppelter Geschwindigkeit spielt, mit Schieberegler und Voreinstellungen. Die Geschwindigkeit bleibt über Pausen und Titel hinweg, bis sie wieder normal ist. Die Tonhöhe bleibt gleich oder folgt der Geschwindigkeit wie bei einer Schallplatte."
+            },
+            "es": {
+              "name": "Velocidad de reproducción",
+              "description": "Un botón de la barra de reproducción que reproduce las canciones de la mitad al doble de su velocidad, con un control deslizante y ajustes rápidos. La velocidad se mantiene entre canciones hasta volver a la normal. El tono se mantiene, o sigue la velocidad como en un disco."
+            },
+            "pt": {
+              "name": "Velocidade de reprodução",
+              "description": "Um botão da barra de reprodução que toca as músicas da metade ao dobro da velocidade, com um controle deslizante e predefinições. A velocidade se mantém entre músicas até voltar ao normal. O tom se mantém, ou acompanha a velocidade como num disco."
+            },
+            "ru": {
+              "name": "Скорость воспроизведения",
+              "description": "Кнопка панели воспроизведения, которая играет песни от половинной до двойной скорости, с ползунком и готовыми значениями. Скорость сохраняется между песнями, пока её не вернут к обычной. Высота тона сохраняется или меняется вместе со скоростью, как на пластинке."
+            },
+            "ja": {
+              "name": "再生速度",
+              "description": "スライダーとプリセットで、曲を半分から 2 倍の速度で再生する再生バーのボタンです。通常の速度に戻すまで、一時停止や曲が変わっても速度は保たれます。音程はそのままにも、レコードのように速度に合わせて変えることもできます。"
+            },
+            "zh": {
+              "name": "播放速度",
+              "description": "播放栏上的一个按钮，可用滑块和预设以一半到两倍的速度播放歌曲。在恢复正常速度之前，暂停或切换歌曲后速度保持不变。音调可以保持不变，也可以像唱片一样随速度变化。"
+            },
+            "it": {
+              "name": "Velocità di riproduzione",
+              "description": "Un pulsante della barra di riproduzione che suona i brani da metà al doppio della velocità, con un cursore e valori pronti. La velocità resta tra un brano e l'altro finché non torna normale. L'intonazione resta uguale, oppure segue la velocità come su un disco."
+            },
+            "ko": {
+              "name": "재생 속도",
+              "description": "슬라이더와 프리셋으로 곡을 절반에서 두 배 속도로 재생하는 재생 막대 버튼입니다. 보통 속도로 되돌릴 때까지 일시정지나 곡이 바뀌어도 속도가 유지됩니다. 음높이는 그대로 두거나 레코드처럼 속도를 따라가게 할 수 있습니다."
+            }
+          },
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/playback-speed-1.1.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/playback-speed-1.1.2.zip",
+          "sha256": "f2037f91355e350c4cab0ebbf0faad0e741d4a3b37fff0b9ced8207d0365dd8e",
+          "permissions": [
+            "player.control",
+            "ui.playbar",
+            "ui.popup",
+            "storage"
+          ],
+          "minAmpify": "1.6.0"
         }
       ]
     },
@@ -10297,6 +11649,63 @@
           "sha256": "77932d2dd9d2c4e891d44f7151bb4aa4bff5789cb17621176143946f948c8ae3",
           "permissions": [],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "progress-line",
+          "name": "Progress line",
+          "version": "1.2.2",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "The progress line of the display thinner or thicker, with round ends, and a little animated mascot that rides it at the song's position: a comet, a bobbing note, a beating heart or a running cat, with a rainbow trail if you like, like Spicetify's thin, thick and Nyan Cat bars.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Ligne de progression",
+              "description": "La ligne de progression plus fine ou plus épaisse, aux bouts arrondis, et une petite mascotte animée qui la suit : une comète, une note, un cœur ou un chat, avec une traînée arc-en-ciel au choix, comme les barres fines, épaisses et Nyan Cat de Spicetify."
+            },
+            "de": {
+              "name": "Fortschrittslinie",
+              "description": "Die Fortschrittslinie dünner oder dicker, mit runden Enden, und ein kleines animiertes Maskottchen, das mitfährt: Komet, Note, Herz oder Katze, auf Wunsch mit Regenbogenspur, wie die dünnen, dicken und Nyan-Cat-Leisten von Spicetify."
+            },
+            "es": {
+              "name": "Línea de progreso",
+              "description": "La línea de progreso más fina o más gruesa, con extremos redondeados, y una pequeña mascota animada que la recorre: un cometa, una nota, un corazón o un gato, con estela arcoíris si quieres, como las barras de Spicetify."
+            },
+            "pt": {
+              "name": "Linha de progresso",
+              "description": "A linha de progresso mais fina ou mais grossa, com pontas arredondadas, e um pequeno mascote animado que a percorre: um cometa, uma nota, um coração ou um gato, com rastro de arco-íris se quiser, como as barras do Spicetify."
+            },
+            "ru": {
+              "name": "Линия прогресса",
+              "description": "Линия прогресса на дисплее тоньше или толще, со скруглёнными концами, и маленький анимированный талисман, который едет по ней в точке песни: комета, прыгающая нота, бьющееся сердце или бегущий кот, по желанию с радужным следом, как тонкие, толстые полосы и Nyan Cat в Spicetify."
+            },
+            "ja": {
+              "name": "進行ライン",
+              "description": "ディスプレイの進行ラインを細く、または太くして端を丸くし、小さなアニメーションのマスコットが曲の位置でその上を進みます。彗星、跳ねる音符、鼓動するハート、走るネコから選べ、虹の軌跡も付けられます。Spicetify の細いバー、太いバー、Nyan Cat バーのように。"
+            },
+            "zh": {
+              "name": "进度线",
+              "description": "让显示屏中的进度线更细或更粗，两端圆润，还有一个小动画吉祥物随歌曲位置在线上前进：彗星、跳动的音符、跳动的心或奔跑的小猫，还可加上彩虹尾迹，就像 Spicetify 的细进度条、粗进度条和 Nyan Cat 进度条。"
+            },
+            "it": {
+              "name": "Linea di avanzamento",
+              "description": "La linea di avanzamento del display più sottile o più spessa, con le estremità arrotondate, e una piccola mascotte animata che la percorre alla posizione del brano: una cometa, una nota, un cuore o un gatto, con una scia arcobaleno se vuoi, come le barre sottili, spesse e Nyan Cat di Spicetify."
+            },
+            "ko": {
+              "name": "진행선",
+              "description": "디스플레이의 진행선을 더 가늘거나 굵게, 끝을 둥글게 바꾸고, 곡의 재생 위치를 따라 움직이는 작은 마스코트를 얹을 수 있습니다. 혜성, 흔들리는 음표, 뛰는 하트, 달리는 고양이 중에서 고르고 원하면 무지개 꼬리도 붙일 수 있으며, Spicetify의 가는 바, 굵은 바, Nyan Cat 바와 비슷합니다."
+            }
+          },
+          "tags": [
+            "progress",
+            "playback-bar",
+            "fun"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/progress-line-1.2.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/progress-line-1.2.2.zip",
+          "sha256": "dcfd3893d05831e2774db51783b95b5a2960e1ced0898ed10fcf32f6d2ae98f0",
+          "permissions": [],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -10738,6 +12147,62 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/round-corners-1.1.1.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/round-corners-1.1.1.zip",
           "sha256": "5642431f3ffa6a87e6796412ff87ab544adeff21fa9992063fbeadbce58843ff",
+          "permissions": [],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "round-corners",
+          "name": "Corners",
+          "version": "1.1.2",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "One radius for the covers, tiles, rows, the display and the menus, or square corners everywhere, the panels and Ampify's own included, on top of any theme, like Spicetify's Rounded Images and Be Square.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Coins",
+              "description": "Un même rayon pour les pochettes, les vignettes, les lignes, l'afficheur et les menus, ou des coins carrés partout, panneaux et panneaux d'Ampify compris, par-dessus n'importe quel thème, comme Rounded Images et Be Square sur Spicetify."
+            },
+            "de": {
+              "name": "Ecken",
+              "description": "Ein Radius für Cover, Kacheln, Zeilen, die Anzeige und die Menüs, oder überall eckige Ecken, auch bei den Bereichen und Ampifys eigenen, mit jedem Theme, wie Rounded Images und Be Square bei Spicetify."
+            },
+            "es": {
+              "name": "Esquinas",
+              "description": "Un mismo radio para las portadas, los mosaicos, las filas, el visor y los menús, o esquinas rectas en todo, paneles y los de Ampify incluidos, sobre cualquier tema, como Rounded Images y Be Square de Spicetify."
+            },
+            "pt": {
+              "name": "Cantos",
+              "description": "Um mesmo raio para as capas, os blocos, as linhas, o visor e os menus, ou cantos retos em tudo, painéis e os do Ampify incluídos, sobre qualquer tema, como o Rounded Images e o Be Square do Spicetify."
+            },
+            "ru": {
+              "name": "Углы",
+              "description": "Один радиус для обложек, плиток, строк, дисплея и меню или прямые углы везде, включая панели и панели Ampify, поверх любой темы, как Rounded Images и Be Square в Spicetify."
+            },
+            "ja": {
+              "name": "角",
+              "description": "アートワーク、タイル、行、ディスプレイ、メニューを同じ半径の角丸にするか、パネルや Ampify のパネルも含めてすべて四角にします。Spicetify の Rounded Images や Be Square のように、どのテーマにも重ねられます。"
+            },
+            "zh": {
+              "name": "圆角与直角",
+              "description": "为封面、卡片、列表行、显示屏和菜单使用同一圆角半径，或让所有地方（包括面板和 Ampify 自己的面板）都变成直角，可叠加在任何主题上，就像 Spicetify 的 Rounded Images 和 Be Square。"
+            },
+            "it": {
+              "name": "Angoli",
+              "description": "Un unico raggio per copertine, riquadri, righe, display e menu, oppure angoli squadrati ovunque, compresi i pannelli e quelli di Ampify, sopra qualsiasi tema, come Rounded Images e Be Square di Spicetify."
+            },
+            "ko": {
+              "name": "모서리",
+              "description": "커버, 타일, 행, 디스플레이, 메뉴에 같은 반경을 적용하거나, Ampify 자체 패널을 포함해 모든 곳을 각진 모서리로 바꿉니다. 어떤 테마 위에서도 사용할 수 있으며, Spicetify의 Rounded Images, Be Square와 비슷합니다."
+            }
+          },
+          "tags": [
+            "rounded",
+            "corners"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/round-corners-1.1.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/round-corners-1.1.2.zip",
+          "sha256": "49dee007bf291ed29d83284e774aa91a670ab4b9ee442a44681db574d5beaa2b",
           "permissions": [],
           "minAmpify": "1.3.0"
         }
@@ -11296,6 +12761,69 @@
             "network:itunes.apple.com"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "scrobbler",
+          "name": "Last.fm scrobbler",
+          "version": "1.0.9",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Sends the tracks you listen to to Last.fm (scrobbling). Turn it on, allow Ampify on the Last.fm page that opens, and you are done. Plays that could not be sent wait in storage.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Scrobbler Last.fm",
+              "description": "Envoie à Last.fm les morceaux que vous écoutez (scrobbling). Activez-le, autorisez Ampify sur la page Last.fm qui s'ouvre, et c'est tout. Les écoutes qui n'ont pas pu partir attendent dans le stockage."
+            },
+            "de": {
+              "name": "Last.fm-Scrobbler",
+              "description": "Sendet die Titel, die Sie hören, an Last.fm (Scrobbeln). Einschalten, Ampify auf der geöffneten Last.fm-Seite erlauben, fertig. Wiedergaben, die nicht gesendet werden konnten, warten im Speicher."
+            },
+            "es": {
+              "name": "Scrobbler de Last.fm",
+              "description": "Envía a Last.fm las canciones que escuchas (scrobbling). Actívala, permite Ampify en la página de Last.fm que se abre y listo. Las reproducciones que no se pudieron enviar esperan guardadas."
+            },
+            "pt": {
+              "name": "Scrobbler do Last.fm",
+              "description": "Envia ao Last.fm as músicas que você ouve (scrobbling). Ative, autorize o Ampify na página do Last.fm que se abre e pronto. As reproduções que não puderam ser enviadas ficam guardadas."
+            },
+            "ru": {
+              "name": "Скробблер Last.fm",
+              "description": "Отправляет в Last.fm треки, которые вы слушаете (скробблинг). Включите расширение, разрешите Ampify на открывшейся странице Last.fm, и всё. Прослушивания, которые не удалось отправить, ждут в хранилище."
+            },
+            "ja": {
+              "name": "Last.fm スクロブラー",
+              "description": "聴いた曲を Last.fm に送信します（スクロブル）。オンにして、開いた Last.fm のページで Ampify を許可すれば完了です。送信できなかった再生履歴は保存され、あとで送られます。"
+            },
+            "zh": {
+              "name": "Last.fm 播放记录同步",
+              "description": "把你听的歌曲发送到 Last.fm（Scrobble）。打开它，在弹出的 Last.fm 页面中允许 Ampify 即可。未能发送的播放记录会先保存起来。"
+            },
+            "it": {
+              "name": "Scrobbler Last.fm",
+              "description": "Invia a Last.fm i brani che ascolti (scrobbling). Attivalo, autorizza Ampify sulla pagina di Last.fm che si apre, e hai finito. Gli ascolti che non è stato possibile inviare restano in attesa nell'archivio."
+            },
+            "ko": {
+              "name": "Last.fm 스크로블러",
+              "description": "듣고 있는 곡을 Last.fm에 보냅니다(스크로블링). 켠 다음 열리는 Last.fm 페이지에서 Ampify를 허용하면 끝입니다. 보내지 못한 재생 기록은 저장소에서 기다립니다."
+            }
+          },
+          "tags": [
+            "lastfm",
+            "scrobble"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.9.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/scrobbler-1.0.9.zip",
+          "sha256": "807e52633bd0af0ed80f6312ba0a1956cd89fcc239c6642fc130815cb34d7c70",
+          "permissions": [
+            "player.read",
+            "storage",
+            "notifications",
+            "network:ws.audioscrobbler.com",
+            "network:www.last.fm",
+            "network:itunes.apple.com"
+          ],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -11410,6 +12938,63 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/sidebar-style-1.1.1.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/sidebar-style-1.1.1.zip",
           "sha256": "d29a88246910db724f4b40b9b10f7e7e02a845b52fd49d299dc9480867c7bb0c",
+          "permissions": [],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "sidebar-style",
+          "name": "Sidebar style",
+          "version": "1.1.2",
+          "kind": "snippet",
+          "author": "Shirowwww",
+          "description": "Tighter rows in the sidebar, so more of your playlists fit on screen, and one shape for every pinned item and playlist, round or square with softened corners, and a search box that shows under the pointer, on top of any theme, like Comfy's compact sidebar.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Style de la barre latérale",
+              "description": "Des lignes plus serrées dans la barre latérale, pour voir plus de playlists d'un coup, et la même forme pour tous les éléments épinglés et playlists, ronds ou carrés aux coins adoucis, par-dessus n'importe quel thème, comme la barre latérale compacte de Comfy sur Spicetify."
+            },
+            "de": {
+              "name": "Seitenleisten-Stil",
+              "description": "Engere Zeilen in der Seitenleiste, damit mehr Playlists auf den Bildschirm passen, und dieselbe Form für alle angehefteten Elemente und Playlists, rund oder quadratisch mit abgerundeten Ecken, mit jedem Theme, wie die kompakte Seitenleiste von Comfy bei Spicetify."
+            },
+            "es": {
+              "name": "Estilo de la barra lateral",
+              "description": "Filas más juntas en la barra lateral para ver más listas a la vez, y la misma forma para todos los elementos fijados y listas, redondos o cuadrados con esquinas suaves, sobre cualquier tema, como la barra lateral compacta de Comfy en Spicetify."
+            },
+            "pt": {
+              "name": "Estilo da barra lateral",
+              "description": "Linhas mais juntas na barra lateral para ver mais playlists de uma vez, e a mesma forma para todos os itens fixados e playlists, redondos ou quadrados com cantos suaves, sobre qualquer tema, como a barra lateral compacta do Comfy no Spicetify."
+            },
+            "ru": {
+              "name": "Стиль боковой панели",
+              "description": "Более плотные строки в боковой панели, чтобы помещалось больше плейлистов, и одна форма для всех закреплённых элементов и плейлистов, круглая или квадратная со скруглением, поверх любой темы, как компактная панель Comfy в Spicetify."
+            },
+            "ja": {
+              "name": "サイドバーのスタイル",
+              "description": "サイドバーの行を詰めてより多くのプレイリストを一度に表示し、ピン留め項目とプレイリストをすべて丸型か角丸の四角形にそろえます。Spicetify の Comfy のコンパクトサイドバーのように、どのテーマにも重ねられます。"
+            },
+            "zh": {
+              "name": "侧边栏样式",
+              "description": "收紧侧边栏的行距，一屏显示更多播放列表，并让所有固定项目和播放列表使用相同的形状（圆形或圆角方形），可叠加在任何主题上，就像 Spicetify 上 Comfy 的紧凑侧边栏。"
+            },
+            "it": {
+              "name": "Stile della barra laterale",
+              "description": "Righe più compatte nella barra laterale, così sullo schermo entrano più playlist, e un'unica forma per ogni elemento fissato e playlist, tonda o quadrata con gli angoli smussati, sopra qualsiasi tema, come la barra laterale compatta di Comfy su Spicetify."
+            },
+            "ko": {
+              "name": "사이드바 스타일",
+              "description": "사이드바의 행 간격을 좁혀 더 많은 플레이리스트가 화면에 들어오게 하고, 고정된 항목과 플레이리스트의 모양을 하나로 통일합니다. 원형 또는 모서리를 부드럽게 한 사각형을 고를 수 있으며, 어떤 테마 위에서도 쓸 수 있고 Spicetify의 Comfy 컴팩트 사이드바와 비슷합니다."
+            }
+          },
+          "tags": [
+            "sidebar",
+            "compact",
+            "layout"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/sidebar-style-1.1.2.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/sidebar-style-1.1.2.zip",
+          "sha256": "793639b8c4eb4e2eee00d9acafefcbc720b679bd96844691ad9a4abdce81f378",
           "permissions": [],
           "minAmpify": "1.3.0"
         }
@@ -12115,6 +13700,69 @@
             "ui.popup"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "skip-list",
+          "name": "Skip list",
+          "version": "1.1.4",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "Never hear a song, album or artist again, like Spicetify's Trash Bin and Auto Skip. Add from the context menu or the playback bar, manage the list from the main menu, optionally skip live versions, remixes and intros, and export or import the list as JSON.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Liste d'exclusion",
+              "description": "Ne plus jamais entendre un morceau, un album ou un artiste, comme Trash Bin et Auto Skip sur Spicetify. Ajoutez depuis le menu contextuel ou la barre de lecture, gérez la liste depuis le menu principal, passez au choix les versions live, remix et intros, et exportez ou importez la liste en JSON."
+            },
+            "de": {
+              "name": "Überspringliste",
+              "description": "Einen Titel, ein Album oder einen Künstler nie wieder hören, wie Trash Bin und Auto Skip in Spicetify. Hinzufügen per Kontextmenü oder Wiedergabeleiste, Liste im Hauptmenü verwalten, auf Wunsch Live-Versionen, Remixe und Intros überspringen und die Liste als JSON exportieren oder importieren."
+            },
+            "es": {
+              "name": "Lista de omitidos",
+              "description": "Nunca más escuchar una canción, un álbum o un artista, como Trash Bin y Auto Skip en Spicetify. Añade desde el menú contextual o la barra de reproducción, gestiona la lista en el menú principal, salta versiones en directo, remixes e intros, y exporta o importa la lista en JSON."
+            },
+            "pt": {
+              "name": "Lista de ignorados",
+              "description": "Nunca mais ouvir uma música, um álbum ou um artista, como Trash Bin e Auto Skip no Spicetify. Adicione pelo menu de contexto ou pela barra de reprodução, gerencie a lista pelo menu principal e, se quiser, pule versões ao vivo, remixes e intros, e exporte ou importe a lista em JSON."
+            },
+            "ru": {
+              "name": "Список пропуска",
+              "description": "Больше никогда не слушать трек, альбом или исполнителя, как Trash Bin и Auto Skip в Spicetify. Добавляйте через контекстное меню или панель воспроизведения, управляйте списком в главном меню, пропускайте концертные версии, ремиксы и интро, экспортируйте и импортируйте список в JSON."
+            },
+            "ja": {
+              "name": "スキップリスト",
+              "description": "Spicetify の Trash Bin と Auto Skip のように、曲・アルバム・アーティストを二度と再生しません。コンテキストメニューや再生バーから追加し、メインメニューでリストを管理できます。ライブ版、リミックス、イントロのスキップも選べ、リストは JSON でエクスポート／インポートできます。"
+            },
+            "zh": {
+              "name": "跳过列表",
+              "description": "像 Spicetify 的 Trash Bin 和 Auto Skip 一样，不再播放某首歌、某张专辑或某位艺术家。可从右键菜单或播放栏添加，在主菜单中管理列表，还可选择跳过现场版、混音版和前奏，并以 JSON 导出或导入列表。"
+            },
+            "it": {
+              "name": "Lista di esclusione",
+              "description": "Non sentire mai più un brano, un album o un artista, come Trash Bin e Auto Skip di Spicetify. Aggiungi dal menu contestuale o dalla barra di riproduzione, gestisci la lista dal menu principale, salta a scelta versioni live, remix e intro, ed esporta o importa la lista in JSON."
+            },
+            "ko": {
+              "name": "건너뛰기 목록",
+              "description": "Spicetify의 Trash Bin과 Auto Skip처럼 곡, 앨범, 아티스트를 다시는 듣지 않습니다. 컨텍스트 메뉴나 재생 바에서 추가하고, 메인 메뉴에서 목록을 관리하며, 원하면 라이브 버전, 리믹스, 인트로를 건너뛰고, 목록을 JSON으로 내보내거나 가져올 수 있습니다."
+            }
+          },
+          "tags": [
+            "skip",
+            "filter"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/skip-list-1.1.4.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/skip-list-1.1.4.zip",
+          "sha256": "c71994f799f2b998e31b0aea0700c68078728cd9a8294c511c97295a87f8fbd2",
+          "permissions": [
+            "player.read",
+            "player.control",
+            "storage",
+            "ui.menu",
+            "ui.playbar",
+            "ui.popup"
+          ],
+          "minAmpify": "1.3.0"
         }
       ]
     },
@@ -12226,6 +13874,68 @@
             "notifications"
           ],
           "minAmpify": "1.3.0"
+        },
+        {
+          "id": "sleep-timer",
+          "name": "Sleep timer",
+          "version": "1.1.0",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "A moon in the playback bar: pauses the music after 15 to 90 minutes or at the end of the song, with the volume fading out at the end.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Minuterie de veille",
+              "description": "Une lune dans la barre de lecture : met la musique en pause après 15 à 90 minutes ou à la fin du morceau, en baissant le son peu à peu."
+            },
+            "de": {
+              "name": "Einschlaf-Timer",
+              "description": "Ein Mond in der Wiedergabeleiste: pausiert die Musik nach 15 bis 90 Minuten oder am Ende des Titels und blendet sie dabei langsam aus."
+            },
+            "es": {
+              "name": "Temporizador de sueño",
+              "description": "Una luna en la barra de reproducción: pausa la música tras 15 a 90 minutos o al final de la canción, bajando el volumen poco a poco."
+            },
+            "pt": {
+              "name": "Timer para dormir",
+              "description": "Uma lua na barra de reprodução: pausa a música após 15 a 90 minutos ou no fim da música, baixando o volume aos poucos."
+            },
+            "ru": {
+              "name": "Таймер сна",
+              "description": "Луна на панели воспроизведения: ставит музыку на паузу через 15–90 минут или в конце песни, плавно убавляя громкость."
+            },
+            "ja": {
+              "name": "スリープタイマー",
+              "description": "再生バーの月のボタンで、15〜90 分後または曲の終わりに音楽を一時停止します。最後は音量が少しずつ下がります。"
+            },
+            "zh": {
+              "name": "睡眠定时器",
+              "description": "播放栏中的月亮按钮：在 15 到 90 分钟后或歌曲结束时暂停音乐，最后音量会逐渐降低。"
+            },
+            "it": {
+              "name": "Timer di spegnimento",
+              "description": "Una luna nella barra di riproduzione: mette in pausa la musica dopo 15-90 minuti o alla fine del brano, abbassando piano il volume."
+            },
+            "ko": {
+              "name": "취침 타이머",
+              "description": "재생 바의 달 버튼으로 15~90분 후나 곡이 끝날 때 음악을 일시정지합니다. 끝에는 소리가 서서히 줄어듭니다."
+            }
+          },
+          "tags": [
+            "timer",
+            "sleep"
+          ],
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/sleep-timer-1.1.0.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/sleep-timer-1.1.0.zip",
+          "sha256": "bae845b62a5db596057e88bf897d420e80375b5b00ae86e84695bd6e4f735bf2",
+          "permissions": [
+            "player.control",
+            "player.read",
+            "notifications",
+            "ui.playbar",
+            "ui.popup"
+          ],
+          "minAmpify": "2.0.0"
         }
       ]
     },
@@ -12638,6 +14348,66 @@
           "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.2.jpg",
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.2.zip",
           "sha256": "a7f85332c54f05f29422abe55cc3222298b457bb00a5ba15870c4c0056f85bb7",
+          "permissions": [
+            "ui.panel",
+            "ui.playbar",
+            "ui.window",
+            "player.read",
+            "player.control",
+            "library.read",
+            "storage"
+          ],
+          "minAmpify": "1.3.0"
+        },
+        {
+          "id": "song-panel",
+          "name": "Song panel",
+          "version": "1.5.3",
+          "kind": "extension",
+          "author": "Shirowwww",
+          "description": "A button of the playback bar that slides in a column about the song playing: a large cover, the lyrics lit word by word, its tempo, key and mood, the album with its year and genre, the artist, the credits and what comes next.",
+          "kitApi": "1.0",
+          "translations": {
+            "fr": {
+              "name": "Panneau du morceau",
+              "description": "Un bouton de la barre de lecture qui fait glisser une colonne sur le morceau en cours : une grande pochette, les paroles qui s'allument mot par mot, son tempo, sa tonalité et son humeur, l'album avec son année et son genre, l'artiste, les crédits et la suite de la file."
+            },
+            "de": {
+              "name": "Titelleiste",
+              "description": "Eine Taste in der Wiedergabeleiste, die eine Spalte zum laufenden Titel hereinschiebt: großes Cover, Songtext Wort für Wort, das Album mit Jahr und Genre, der Künstler, die Mitwirkenden und was als Nächstes kommt."
+            },
+            "es": {
+              "name": "Panel de la canción",
+              "description": "Un botón de la barra de reproducción que desliza una columna sobre la canción que suena: una portada grande, la letra iluminada palabra por palabra, el álbum con su año y género, el artista, los créditos y lo que viene después."
+            },
+            "pt": {
+              "name": "Painel da música",
+              "description": "Um botão da barra de reprodução que desliza uma coluna sobre a música que está tocando: capa grande, letra acesa palavra por palavra, o álbum com ano e gênero, o artista, os créditos e o que vem a seguir."
+            },
+            "ru": {
+              "name": "Панель песни",
+              "description": "Кнопка на панели воспроизведения выдвигает колонку о текущей песне: большая обложка, текст, подсвечиваемый по словам, альбом с годом и жанром, исполнитель, авторы и что будет дальше."
+            },
+            "ja": {
+              "name": "曲パネル",
+              "description": "再生バーのボタンで、再生中の曲の列がスライドして開きます。大きなアートワーク、単語ごとに光る歌詞、年とジャンル付きのアルバム、アーティスト、クレジット、次に再生される曲。"
+            },
+            "zh": {
+              "name": "歌曲面板",
+              "description": "播放栏上的一个按钮，滑出一列显示正在播放的歌曲：大封面、逐字点亮的歌词、带年份和流派的专辑、艺人、制作人员以及接下来播放的内容。"
+            },
+            "it": {
+              "name": "Pannello del brano",
+              "description": "Un pulsante della barra di riproduzione che fa scorrere una colonna sul brano in riproduzione: una grande copertina, i testi illuminati parola per parola, l'album con anno e genere, l'artista, i crediti e cosa viene dopo."
+            },
+            "ko": {
+              "name": "곡 패널",
+              "description": "재생 바의 버튼으로, 재생 중인 곡에 대한 열을 옆에서 밀어 넣습니다. 큰 커버, 단어별로 밝아지는 가사, 연도와 장르가 있는 앨범, 아티스트, 크레딧, 다음 곡이 나옵니다."
+            }
+          },
+          "preview": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.3.jpg",
+          "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/song-panel-1.5.3.zip",
+          "sha256": "5dc27ae55276b44f4c2a231141e07a5d892fa05e19d6ff0e9184544ae2d22a4c",
           "permissions": [
             "ui.panel",
             "ui.playbar",
