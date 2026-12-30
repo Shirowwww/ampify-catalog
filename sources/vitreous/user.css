@@ -1,0 +1,577 @@
+/* Vitreous / Green • native Ampify theme. Based on Hazy Glass by YikNYak.
+   All interactive controls stay Apple Music controls; no overlays catch input. */
+:root {
+    --gap: 12;
+    --panel-radius: 16;
+    --bar-radius: 20;
+    --lcd-radius: 8px;
+    --bar-height: 76;
+    --bar-room: calc(var(--bar-height) + var(--gap) * 2);
+    --artwork-size: 50;
+    --transport-lift: 14;
+    --window-background: #0B1517;
+    --row-selected: #FF2C4943;
+    --chalk: #F3F8F5;
+    --deck-secondary: #D5E5DD;
+    --fog: #D1DDD7;
+    --mint: #A8F2CD;
+    /* Ampify derives these on track/artwork changes. art-text is paired ONLY
+       with the matching dominant art-1. No palette in the host means the
+       fixed mint values above are used. */
+    --deck-edge: #66var(--art-2-hex, 647F78);
+    --play-fill: var(--art-1, #A8F2CD);
+    --play-ink: var(--art-text, #000000);
+    --row-selected: #FFvar(--art-3-hex, 2C4943);
+    /* Panel paint: #var(--panel-alpha)var(--panel-tint). --panel-alpha is a
+       two-digit hex alpha from Panel opacity (00 transparent, FF opaque);
+       the tint variables are RGB hex chosen by Panel color. */
+    --panel-alpha: A6;
+    --panel-tint: 1D3A3D;
+    --panel-tint-2: 11272A;
+}
+/* Panel color choices. Album artwork follows the song's toned-down surface
+   and dark vivid color; the fixed colors keep panels steady. */
+@setting panel-color = Album artwork {
+    :root {
+        --panel-tint: var(--art-surface-hex, 1B2B2D);
+        --panel-tint-2: var(--art-3-hex, 143034);
+    }
+}
+@setting panel-color = Deep teal {
+    :root { --panel-tint: 1D3A3D; --panel-tint-2: 11272A; }
+}
+@setting panel-color = Ocean blue {
+    :root { --panel-tint: 1B3350; --panel-tint-2: 0F1F33; }
+}
+@setting panel-color = Plum {
+    :root { --panel-tint: 34233F; --panel-tint-2: 1E1326; }
+}
+@setting panel-color = Charcoal {
+    :root { --panel-tint: 282C31; --panel-tint-2: 181B1F; }
+}
+@setting panel-color = Ink {
+    :root { --panel-tint: 12161A; --panel-tint-2: 080B0E; }
+}
+/* Panel opacity 0-100: every step maps to its exact 8-bit alpha
+   (00 = fully transparent, FF = fully opaque). */
+@setting panel-opacity = 0 { :root { --panel-alpha: 00; } }
+@setting panel-opacity = 1 { :root { --panel-alpha: 03; } }
+@setting panel-opacity = 2 { :root { --panel-alpha: 05; } }
+@setting panel-opacity = 3 { :root { --panel-alpha: 08; } }
+@setting panel-opacity = 4 { :root { --panel-alpha: 0A; } }
+@setting panel-opacity = 5 { :root { --panel-alpha: 0D; } }
+@setting panel-opacity = 6 { :root { --panel-alpha: 0F; } }
+@setting panel-opacity = 7 { :root { --panel-alpha: 12; } }
+@setting panel-opacity = 8 { :root { --panel-alpha: 14; } }
+@setting panel-opacity = 9 { :root { --panel-alpha: 17; } }
+@setting panel-opacity = 10 { :root { --panel-alpha: 1A; } }
+@setting panel-opacity = 11 { :root { --panel-alpha: 1C; } }
+@setting panel-opacity = 12 { :root { --panel-alpha: 1F; } }
+@setting panel-opacity = 13 { :root { --panel-alpha: 21; } }
+@setting panel-opacity = 14 { :root { --panel-alpha: 24; } }
+@setting panel-opacity = 15 { :root { --panel-alpha: 26; } }
+@setting panel-opacity = 16 { :root { --panel-alpha: 29; } }
+@setting panel-opacity = 17 { :root { --panel-alpha: 2B; } }
+@setting panel-opacity = 18 { :root { --panel-alpha: 2E; } }
+@setting panel-opacity = 19 { :root { --panel-alpha: 30; } }
+@setting panel-opacity = 20 { :root { --panel-alpha: 33; } }
+@setting panel-opacity = 21 { :root { --panel-alpha: 36; } }
+@setting panel-opacity = 22 { :root { --panel-alpha: 38; } }
+@setting panel-opacity = 23 { :root { --panel-alpha: 3B; } }
+@setting panel-opacity = 24 { :root { --panel-alpha: 3D; } }
+@setting panel-opacity = 25 { :root { --panel-alpha: 40; } }
+@setting panel-opacity = 26 { :root { --panel-alpha: 42; } }
+@setting panel-opacity = 27 { :root { --panel-alpha: 45; } }
+@setting panel-opacity = 28 { :root { --panel-alpha: 47; } }
+@setting panel-opacity = 29 { :root { --panel-alpha: 4A; } }
+@setting panel-opacity = 30 { :root { --panel-alpha: 4D; } }
+@setting panel-opacity = 31 { :root { --panel-alpha: 4F; } }
+@setting panel-opacity = 32 { :root { --panel-alpha: 52; } }
+@setting panel-opacity = 33 { :root { --panel-alpha: 54; } }
+@setting panel-opacity = 34 { :root { --panel-alpha: 57; } }
+@setting panel-opacity = 35 { :root { --panel-alpha: 59; } }
+@setting panel-opacity = 36 { :root { --panel-alpha: 5C; } }
+@setting panel-opacity = 37 { :root { --panel-alpha: 5E; } }
+@setting panel-opacity = 38 { :root { --panel-alpha: 61; } }
+@setting panel-opacity = 39 { :root { --panel-alpha: 63; } }
+@setting panel-opacity = 40 { :root { --panel-alpha: 66; } }
+@setting panel-opacity = 41 { :root { --panel-alpha: 69; } }
+@setting panel-opacity = 42 { :root { --panel-alpha: 6B; } }
+@setting panel-opacity = 43 { :root { --panel-alpha: 6E; } }
+@setting panel-opacity = 44 { :root { --panel-alpha: 70; } }
+@setting panel-opacity = 45 { :root { --panel-alpha: 73; } }
+@setting panel-opacity = 46 { :root { --panel-alpha: 75; } }
+@setting panel-opacity = 47 { :root { --panel-alpha: 78; } }
+@setting panel-opacity = 48 { :root { --panel-alpha: 7A; } }
+@setting panel-opacity = 49 { :root { --panel-alpha: 7D; } }
+@setting panel-opacity = 50 { :root { --panel-alpha: 80; } }
+@setting panel-opacity = 51 { :root { --panel-alpha: 82; } }
+@setting panel-opacity = 52 { :root { --panel-alpha: 85; } }
+@setting panel-opacity = 53 { :root { --panel-alpha: 87; } }
+@setting panel-opacity = 54 { :root { --panel-alpha: 8A; } }
+@setting panel-opacity = 55 { :root { --panel-alpha: 8C; } }
+@setting panel-opacity = 56 { :root { --panel-alpha: 8F; } }
+@setting panel-opacity = 57 { :root { --panel-alpha: 91; } }
+@setting panel-opacity = 58 { :root { --panel-alpha: 94; } }
+@setting panel-opacity = 59 { :root { --panel-alpha: 96; } }
+@setting panel-opacity = 60 { :root { --panel-alpha: 99; } }
+@setting panel-opacity = 61 { :root { --panel-alpha: 9C; } }
+@setting panel-opacity = 62 { :root { --panel-alpha: 9E; } }
+@setting panel-opacity = 63 { :root { --panel-alpha: A1; } }
+@setting panel-opacity = 64 { :root { --panel-alpha: A3; } }
+@setting panel-opacity = 65 { :root { --panel-alpha: A6; } }
+@setting panel-opacity = 66 { :root { --panel-alpha: A8; } }
+@setting panel-opacity = 67 { :root { --panel-alpha: AB; } }
+@setting panel-opacity = 68 { :root { --panel-alpha: AD; } }
+@setting panel-opacity = 69 { :root { --panel-alpha: B0; } }
+@setting panel-opacity = 70 { :root { --panel-alpha: B3; } }
+@setting panel-opacity = 71 { :root { --panel-alpha: B5; } }
+@setting panel-opacity = 72 { :root { --panel-alpha: B8; } }
+@setting panel-opacity = 73 { :root { --panel-alpha: BA; } }
+@setting panel-opacity = 74 { :root { --panel-alpha: BD; } }
+@setting panel-opacity = 75 { :root { --panel-alpha: BF; } }
+@setting panel-opacity = 76 { :root { --panel-alpha: C2; } }
+@setting panel-opacity = 77 { :root { --panel-alpha: C4; } }
+@setting panel-opacity = 78 { :root { --panel-alpha: C7; } }
+@setting panel-opacity = 79 { :root { --panel-alpha: C9; } }
+@setting panel-opacity = 80 { :root { --panel-alpha: CC; } }
+@setting panel-opacity = 81 { :root { --panel-alpha: CF; } }
+@setting panel-opacity = 82 { :root { --panel-alpha: D1; } }
+@setting panel-opacity = 83 { :root { --panel-alpha: D4; } }
+@setting panel-opacity = 84 { :root { --panel-alpha: D6; } }
+@setting panel-opacity = 85 { :root { --panel-alpha: D9; } }
+@setting panel-opacity = 86 { :root { --panel-alpha: DB; } }
+@setting panel-opacity = 87 { :root { --panel-alpha: DE; } }
+@setting panel-opacity = 88 { :root { --panel-alpha: E0; } }
+@setting panel-opacity = 89 { :root { --panel-alpha: E3; } }
+@setting panel-opacity = 90 { :root { --panel-alpha: E6; } }
+@setting panel-opacity = 91 { :root { --panel-alpha: E8; } }
+@setting panel-opacity = 92 { :root { --panel-alpha: EB; } }
+@setting panel-opacity = 93 { :root { --panel-alpha: ED; } }
+@setting panel-opacity = 94 { :root { --panel-alpha: F0; } }
+@setting panel-opacity = 95 { :root { --panel-alpha: F2; } }
+@setting panel-opacity = 96 { :root { --panel-alpha: F5; } }
+@setting panel-opacity = 97 { :root { --panel-alpha: F7; } }
+@setting panel-opacity = 98 { :root { --panel-alpha: FA; } }
+@setting panel-opacity = 99 { :root { --panel-alpha: FC; } }
+@setting panel-opacity = 100 { :root { --panel-alpha: FF; } }
+@import "ampify:floating-panels";
+
+@setting bar-position = Bottom {
+    :root { --sidebar-top: var(--gap); }
+    @import "ampify:bottom-bar";
+    .sidebar { margin: var(--sidebar-top) calc(var(--gap) * -1) var(--gap) var(--gap); }
+    .playbar { max-width: 1320; }
+}
+
+@setting bar-position = Centred {
+    :root {
+        --sidebar-top: var(--gap);
+        --song-width-centred: 304;
+        --song-width-centred-medium: 266;
+        --song-width-folded: 240;
+        --song-width-narrow: 210;
+        --song-width-small: 180;
+    }
+    @import "ampify:bottom-bar";
+    @import "ampify:centre-bar";
+    .sidebar { margin: var(--sidebar-top) calc(var(--gap) * -1) var(--gap) var(--gap); }
+    /* Fill the page column rather than collapsing from 1140 to 680 at one breakpoint.
+       The built-in centre layout couples the seek rail/time insets to the song width. */
+    .playbar {
+        horizontal-alignment: stretch;
+        vertical-alignment: bottom;
+        width: auto;
+        max-width: 1320;
+        height: var(--bar-height);
+        margin: 0 var(--gap) var(--gap) var(--gap);
+    }
+    .now-playing { margin: 0 0 0 10; }
+    .playbar-toggles { margin: 0 10 0 0; }
+    @media (max-width: 960px) {
+        .now-playing { margin: 0 0 0 6; }
+        .playbar-toggles { margin: 0 6 0 0; }
+    }
+}
+
+.frost, .caption-buttons-cover { visibility: collapsed; }
+.sidebar,
+SplitView#RootSplitView > Grid > Grid#PaneRoot > Border,
+SplitView#RootSplitView > Grid > Grid#ContentRoot,
+SplitView#RootSplitView > Grid > Grid#ContentRoot > Border,
+Grid#FixedListPageContent > ContentPresenter#PageBackground > Grid,
+.sidebar-column > Border, .sidebar-header,
+ContentControl#PaneHeaderContentBorder, Border#AMPIFY_TopbarVeil {
+    background: transparent;
+}
+
+/* One common window stage. Silk uses one defined original sheet; Contour
+   uses a second translucent current under the content. Both use native
+   playback-gated geometry motion and optional compiled album-color tint,
+   NOT a live shader. Background shapes remain behind input. */
+:root {
+    --ambient-base: #FF0B1517;
+    --ambient-mid: #FF14262A;
+    --ambient-end: #FF0C171A;
+}
+@setting background-mode != Solid ink {
+    :root {
+        --ambient-base: #FFvar(--art-3-hex, 203136);
+        --ambient-mid: #FF15272B;
+        --ambient-end: #FF0B1517;
+    }
+}
+.window { background: linear-gradient(155deg, var(--ambient-base) 0%, var(--ambient-mid) 48%, var(--ambient-end) 100%); }
+@setting background-mode = Satin Gradient {
+    .window { background: linear-gradient(132deg, #FFvar(--art-3-hex, 233B42) 0%, #FF172A31 32%, #FF0C171B 72%, #FF1A2C30 100%); }
+}
+@setting background-mode = Solid ink {
+    .window { background: var(--window-background); }
+}
+@setting background-opacity = 0 {
+    .window { background: var(--window-background); }
+}
+/* Rotation track marks the square-on-diagonal native cover layout. */
+@keyframes cover-square {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(0.001deg); }
+}
+/* Alternating transform tracks slide pre-authored curved sheets, rather than
+   turning low-resolution album art into a blur. "playing" is native and
+   Balanced/Eco removes infinite loops. No script polling for these modes. */
+@keyframes silk-current {
+    from { transform: translate(-34px,-16px) scale(1.26) rotate(-1.6deg); }
+    50% { transform: translate(8px,4px) scale(1.32) rotate(0.2deg); }
+    to { transform: translate(34px,16px) scale(1.28) rotate(1.6deg); }
+}
+@keyframes contour-field {
+    from { transform: translate(28px,-18px) scale(1.30) rotate(1.7deg); }
+    50% { transform: translate(-14px,6px) scale(1.36) rotate(0deg); }
+    to { transform: translate(-36px,18px) scale(1.30) rotate(-1.7deg); }
+}
+@keyframes contour-highlight {
+    from { transform: translate(-42px,13px) scale(1.32) rotate(-2.5deg); }
+    50% { transform: translate(13px,-6px) scale(1.34) rotate(0.8deg); }
+    to { transform: translate(46px,-18px) scale(1.32) rotate(2.5deg); }
+}
+/* Optional native beat pulses multiply the slow shape transforms.
+   Tiny positive scale only: no brightness/opacity flash and no mesh claim. */
+@keyframes silk-beat-accent {
+    from { transform: scale(1); }
+    18% { transform: scale(1.014); }
+    to { transform: scale(1); }
+}
+@keyframes contour-beat-accent {
+    from { transform: scale(1); }
+    18% { transform: scale(1.026); }
+    to { transform: scale(1); }
+}
+@setting background-opacity != 0 {
+    @setting background-mode = Silk Flow {
+        .window::before {
+            content: url("assets/silk-field.png") cover;
+            opacity: calc(var(--setting-background-opacity, 73) / 100);
+            filter: duotone(#08151A, #D9EDE6) tint(var(--art-2, #9DDCC9), 0.55);
+            transform-origin: center;
+        }
+        @setting reduce-motion = false {
+            @setting moving-artwork {
+                .window::before { animation: silk-current 24s ease-in-out infinite alternate playing, silk-beat-accent on-beat 650ms; }
+            }
+        }
+    }
+    @setting background-mode = Contour Flow {
+        .window::before {
+            content: url("assets/contour-field.png") cover;
+            opacity: calc(var(--setting-background-opacity, 73) / 100);
+            filter: duotone(#0C1320, #D8E5F1) tint(var(--art-2, #9DDCC9), 0.58);
+            transform-origin: center;
+        }
+        SplitView#RootSplitView > Grid::before {
+            content: url("assets/contour-current.png") cover;
+            opacity: calc(var(--setting-background-opacity, 73) / 230);
+            filter: duotone(#10141D, #E0F0E7) tint(var(--art-1, #B4DACD), 0.40);
+            transform-origin: center;
+        }
+        @setting reduce-motion = false {
+            @setting moving-artwork {
+                .window::before { animation: contour-field 28s ease-in-out infinite alternate playing; }
+                SplitView#RootSplitView > Grid::before { animation: contour-highlight 19s ease-in-out infinite alternate playing, contour-beat-accent on-beat 650ms; }
+            }
+        }
+    }
+    @setting background-mode = Aurora {
+        @setting reduce-motion = false {
+            @setting moving-artwork {
+                .window::before {
+                    content: immersion;
+                    opacity: calc(var(--setting-background-opacity, 73) / 110);
+                }
+            }
+        }
+    }
+    /* Native Ampify 2.0 fluid: all 18 official fullscreen-background fluid
+       controls are declared by this theme. The first rule is the Silk look;
+       preset blocks repeat the official snippet; every Custom fluid slider is
+       read by the Custom look. If Code text does not read, its rule is skipped
+       and Silk stays. */
+    @setting background-mode = Fluid {
+        @setting reduce-motion = false {
+            @setting moving-artwork {
+                .window::before {
+                    content: fluid(blur var(--setting-fluid-blur) light var(--setting-fluid-light) quality var(--setting-fluid-quality));
+                    opacity: calc(var(--setting-background-opacity, 73) / 100);
+                }
+                @setting fluid-style = Calm {
+                    .window::before {
+                        content: fluid(silk speed 55 viscosity 75 vortex 140 bass 40 mids 60 scale 140 relief 70
+                                       blur var(--setting-fluid-blur) light var(--setting-fluid-light) quality var(--setting-fluid-quality));
+                    }
+                }
+                @setting fluid-style = Lively {
+                    .window::before {
+                        content: fluid(silk speed 140 turbulence 15 viscosity 35 bass 150 mids 130 treble 40
+                                       blur var(--setting-fluid-blur) light var(--setting-fluid-light) quality var(--setting-fluid-quality));
+                    }
+                }
+                @setting fluid-style = Contour {
+                    .window::before {
+                        content: fluid(contour
+                                       blur var(--setting-fluid-blur) light var(--setting-fluid-light) quality var(--setting-fluid-quality));
+                    }
+                }
+                @setting fluid-style = Bloom {
+                    .window::before {
+                        content: fluid(bloom speed 80 vortex 140
+                                       blur var(--setting-fluid-blur) light var(--setting-fluid-light) quality var(--setting-fluid-quality));
+                    }
+                }
+                @setting fluid-style = Custom {
+                    .window::before {
+                        content: fluid(var(--setting-fluid-shape) speed var(--setting-fluid-speed) turbulence var(--setting-fluid-turbulence)
+                                       viscosity var(--setting-fluid-viscosity) vortex var(--setting-fluid-vortex) scale var(--setting-fluid-scale)
+                                       saturation var(--setting-fluid-saturation) relief var(--setting-fluid-relief)
+                                       bass var(--setting-fluid-bass) mids var(--setting-fluid-mids) treble var(--setting-fluid-treble)
+                                       dynamics var(--setting-fluid-dynamics) glide var(--setting-fluid-glide)
+                                       blur var(--setting-fluid-blur) light var(--setting-fluid-light) quality var(--setting-fluid-quality));
+                    }
+                }
+                @setting fluid-style = Code {
+                    .window::before {
+                        content: fluid(blur var(--setting-fluid-blur) light var(--setting-fluid-light) quality var(--setting-fluid-quality)
+                                       var(--setting-fluid-code));
+                    }
+                }
+            }
+        }
+    }
+    @setting background-mode = Liquid Pulse {
+        SplitView#RootSplitView > Grid::before {
+            content: artwork cover;
+            opacity: calc(var(--setting-background-opacity, 73) / 100);
+            filter: blur(0) brightness(0.78) saturate(0.98);
+        }
+        @setting reduce-motion = false {
+            @setting moving-artwork {
+                SplitView#RootSplitView > Grid::before {
+                    content: artwork contain;
+                    animation: cover-square 1ms linear;
+                    transform: scale(1.08);
+                }
+            }
+        }
+    }
+    @setting background-mode = Still artwork {
+        .window::before {
+            content: artwork cover;
+            opacity: calc(var(--setting-background-opacity, 73) / 100);
+            filter: blur(0) brightness(0.78) contrast(0.98);
+        }
+    }
+}
+
+/* Ink underneath text, artwork in the gutters. Readable text stays neutral on
+   bright as well as dark covers; only bounded surfaces use the native dark swatch. */
+.sidebar-column {
+    background: linear-gradient(145deg, #var(--panel-alpha)var(--panel-tint) 0%, #var(--panel-alpha)var(--panel-tint-2) 100%);
+    corner-radius: var(--panel-radius);
+    border-width: 1;
+    border-color: #245F8280;
+}
+.content, .lyrics-panel {
+    color-scheme: dark;
+    background: linear-gradient(145deg, #var(--panel-alpha)var(--panel-tint) 0%, #var(--panel-alpha)var(--panel-tint-2) 100%);
+    corner-radius: var(--panel-radius);
+    /* panel outline is not applied to the content presenter */
+}
+.lyrics-panel { background: linear-gradient(160deg, #var(--panel-alpha)var(--panel-tint) 0%, #var(--panel-alpha)var(--panel-tint-2) 100%); }
+/* Header and shelves share the page substrate; sticky headers alone need
+   a denser paint while scrolling over content. */
+.search-header, .list-header { background: transparent; }
+.search-top-result, .search-box, .filter-box {
+    background: #var(--panel-alpha)var(--panel-tint);
+    border-color: #405B7472;
+    corner-radius: 8px;
+}
+.search-box:focus-within, .filter-box:focus-within { border-color: var(--mint); }
+/* Nested navigation items each own a WinUI pointer state. Do not write a descendant
+   grid from its ancestor hover: that can leave the wrong row lit. The native buttons
+   and navigation items retain hover, press, capture handling and keyboard focus. */
+.sidebar-entry, .menu-item { corner-radius: 7px; }
+/* Native selection indicator reads NavigationViewSelectionIndicatorForeground. */
+.sidebar-separator { background: #245C7975; }
+/* A readable type ramp rather than increasing the weight of every label.
+   Use the native Windows title/subtitle roles for page landmarks; preserve
+   Apple's scrolling ticker, truncation, full accessible title and hit targets. */
+.page-title { font-role: title; }
+.shelf-title-text { font-role: subtitle; }
+.card-title { font-weight: 600; }
+.card-subtitle { color: var(--fog); font-weight: 400; }
+.track-title { color: var(--chalk); font-size: 14px; font-weight: 600; }
+.track-artist { color: var(--deck-secondary); font-size: 12px; font-weight: 400; }
+@media (max-width: 960px) {
+    .track-title { font-size: 13px; }
+}
+.card, .card-brick, .card-wide, .card-track, .card-poster, .artwork { corner-radius: 10px; }
+.card-poster-chin { corner-radius: 0 0 10 10; }
+/* Native leaf tile padding and artwork/play overlay stay as Apple lays them. */
+.track-row { border-width: 0; corner-radius: 6px; }
+/* Give the presenter state BRUSHES, not a new Background. WinUI can then
+   restore Normal when a row is recycled or a pointer is captured elsewhere. */
+/* The broad built-in track-list-item also reached recommendation shelves.
+   Scope to actual song presenters and their native children: the playlist
+   Grid, album UserControl, and library table row. */
+ListViewItemPresenter:has(> TracklistGrid),
+ListViewItemPresenter:has(> UserControl > HoverGrid#RootGrid),
+ListViewItemPresenter:has(> DataGridRowControl) {
+    hover-background: #EB293A3C;
+    active-background: #F0324547;
+    selected-background: var(--row-selected);
+    selected-hover-background: linear-gradient(90deg, var(--row-selected) 0%, #FF345548 100%);
+    selected-active-background: linear-gradient(90deg, var(--row-selected) 0%, #FF395A50 100%);
+}
+/* A gallery/recommendation album stays artwork-first. Native art hover,
+   play/options, selection and focus remain; the extra rectangular outer
+   pointer/press coating is transparent everywhere a square tile appears. */
+GridViewItem > ListViewItemPresenter:has(HoverGrid#SquareLockupContent),
+GridViewItem > ListViewItemPresenter:has(> HoverGrid#RootGrid > AspectRatioGrid) {
+    hover-background: transparent;
+    active-background: transparent;
+    selected-hover-background: #FF345548;
+    selected-active-background: #FF395A50;
+}
+Frame#SearchContentFrame TileControl > HoverGrid#RootGrid { border-width: 0; corner-radius: 8px; }
+
+/* The deck: a narrow bevel instead of a glowing pill; all three native
+   columns stay transparent. No additional panel overlays or custom controls. */
+.playbar {
+    color-scheme: dark;
+    background: linear-gradient(100deg, #var(--panel-alpha)var(--panel-tint) 0%, #var(--panel-alpha)var(--panel-tint-2) 100%);
+    border-width: 1;
+    border-color: var(--deck-edge);
+    box-shadow: 8px;
+    corner-radius: var(--bar-radius);
+}
+.lcd, .playbar-controls, .playbar-extras, .now-playing {
+    background: transparent;
+}
+.lcd { border-width: 0; corner-radius: var(--lcd-radius); }
+.lcd-artwork-image, .lcd-placeholder { corner-radius: var(--lcd-radius); }
+/* Apple Music exposes two identical native "Add to favorites" stars; the
+   built-in bar template moves both beside the title. Keep only one. */
+.lcd StackPanel#RightButtonsAreaGrid + StackPanel#RightButtonsAreaGrid {
+    visibility: collapsed;
+}
+.current-time, .duration { color: var(--deck-secondary); font-size: 12px; font-weight: 400; }
+/* Same rounded silhouette at the control and painted face. Remove the
+   independent pale stroke that exposed a rough halo. Preserve native focus. */
+.play-button { corner-radius: 14px; }
+.play-button > Grid#Root {
+    background: var(--play-fill);
+    corner-radius: 14px;
+    border-width: 0;
+    border-color: transparent;
+}
+.play-button FontIcon { foreground: var(--play-ink); }
+.play-button:disabled { opacity: 0.55; }
+.previous-button, .next-button, .lyrics-button, .queue-button { corner-radius: 8px; }
+/* Native shuffle/repeat markers keep their Ellipse fill and visibility. */
+.scrubber, .volume-slider {
+    color: var(--mint);
+    background: #65849188;
+}
+.scrubber { track-height: 4px; track-radius: 2px; }
+.scrubber Thumb, .volume-slider Thumb { background: var(--chalk); }
+.scrubber Rectangle#HorizontalDecreaseRect { transition: none; }
+
+/* Native interaction feedback remains in reduced motion. Secondary
+   transport presses have extra transforms; the primary chip never scales. */
+.menu, .flyout, .tooltip {
+    color-scheme: dark;
+    background: #FB19272A;
+    border-color: #466B817A;
+    corner-radius: 10px;
+}
+.settings-card, StackPanel#AMPIFY_SettingsPage StackPanel > Border:has(> StackPanel),
+.settings-page Expander ToggleButton#ExpanderHeader, .settings-page Expander Border#ExpanderContent {
+    background: linear-gradient(135deg, #var(--panel-alpha)var(--panel-tint) 0%, #var(--panel-alpha)var(--panel-tint-2) 100%);
+    border-width: 1;
+    border-color: #375C7770;
+}
+.settings-card, StackPanel#AMPIFY_SettingsPage StackPanel > Border:has(> StackPanel) {
+    corner-radius: var(--panel-radius);
+}
+@setting reduce-motion = false {
+    .previous-button, .next-button, .queue-button, .lyrics-button,
+    .shuffle-button, .repeat-button, .airplay-button, .volume-button {
+        transform-origin: center;
+        transition: transform 140ms;
+    }
+    .previous-button:active, .next-button:active,
+    .queue-button:active, .lyrics-button:active, .shuffle-button:active,
+    .repeat-button:active, .airplay-button:active, .volume-button:active {
+        transform: scale(0.97);
+    }
+}
+
+/* ---- Native Ampify Fluid background --------------------------------------
+   Fluid is drawn by Ampify on .window::before behind the pages, shelves and
+   player. Panels keep their chosen color and opacity, so lower Panel opacity
+   lets the folds show through them. */
+@setting background-mode = Fluid {
+    .navigation, .main-column { background: transparent; }
+}
+
+/* Native page wrappers: explicitly override the opaque "main-elevated"
+   album-rec band and built-in per-page fills. Keep a single continuous
+   substrate across Home, Search, gallery, library, details and extensions.
+   Only known panel types/hosts are changed; never artwork images, cards'
+   text/glyph overlays, artist video children, controls, or generic grids. */
+.page, .content-background, .content-frame,
+.stacked-page, .list-page, .grid-page, .side-by-side-page, .table-page,
+.section-page, .tracklist-page, .page-top-spacer, .page-header,
+.list-header, .search-header, .list-page-shelves, .section-shelf,
+.section-grid, .section-single, .shelf-title, .shelf-grid, .stacked-list, .page-scroll,
+.page-background > Grid,
+Grid#SideBySidePageContent > StackPanel#ShelfSectionContent,
+Frame#SearchContentFrame > SearchPage > StackPanel#ShelfSectionContent,
+Frame#ContentFrame > MainSettingsPage > Grid,
+Grid#FixedListPageContent > ContentPresenter#PageBackground > Grid,
+Grid#FixedGridPageContent > ContentPresenter#PageBackground > Grid,
+Grid#FixedGridWithoutHeaderBarPageContent > ContentPresenter#PageBackground > Grid,
+Grid#FixedListPageContent > ListView,
+Grid#FixedListPageContent > ListView > Border > ScrollViewer#ScrollViewer,
+Grid#StackedPageContent > ListView,
+Grid#StackedPageContent > ListView > Border > ScrollViewer#ScrollViewer,
+StackPanel#ShelfSectionContent ShelfView,
+StackPanel#ShelfSectionContent GridView#ContentGridView,
+Grid#FixedGridPageContent GridView#ContentGridView,
+Grid#FixedGridWithoutHeaderBarPageContent GridView#ContentGridView,
+SearchPage, ListView#DataGridListView, Grid#AMPIFY_PageHost {
+    background: transparent;
+}
+.list-page, .grid-page, .album-header, SearchPage {
+    color-scheme: dark;
+}
+.sticky-header-background { background: #var(--panel-alpha)var(--panel-tint-2); }
+
