@@ -4,7 +4,7 @@
    sung one. One snippet since Ampify 1.3, so these never fight.
 
    Apple sets a word-by-word line's text width when it builds the line, and Apple's own fading by state keeps the sung
-   line the brightest: only alignments, colours and corners change here. A margin, padding or border on
+   line the brightest: only alignments, colours, corners and that fading change here. A margin, padding or border on
    .lyrics-line-content would cut the end of its words. */
 
 /* Centred: each line, the static text and each row of a line that wraps, word-by-word lyrics included. */
@@ -33,6 +33,18 @@
 
     .lyrics-line-content:current {
         background: #38var(--art-2-hex, FFFFFF);
+    }
+}
+
+/* Apple draws the other lines at half strength, and the unsung words of a word-by-word line fainter still: about 1.7:1 on
+   a dark pane. The sung line keeps its full strength, so it still stands out. */
+@setting bright {
+    .lyrics-line-content {
+        opacity: 0.85;
+    }
+
+    .lyrics-line-content:current {
+        opacity: 1;
     }
 }
 

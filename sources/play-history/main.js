@@ -1,70 +1,90 @@
 // Every song played on this PC, newest first, stations included: Apple Music shows no history for a station such as
 // Discovery. A song joins the list once it has played for a few seconds; each play is its own line, so a song heard
-// twice shows twice. The list stays on the PC, in this element's storage. A line opens the song in Apple Music; its
-// cover and link come from Apple's public iTunes search, asked only for the lines shown.
-const { h, Fragment, useState, useEffect } = Ampify.React;
-const { Button, Card, Text } = Ampify.components;
+// twice shows twice. The list stays on the PC, in this element's storage, and has a search. A line opens the song in
+// Apple Music, and its button plays it next; its cover and link come from Apple's public iTunes search, asked only for the lines shown.
+const { h, useState, useEffect } = Ampify.React;
+const { Button, Card, Text, TextField } = Ampify.components;
 
 Ampify.i18n.define({
   en: {
+    next: "Play next", queued: "Plays next", refused: "Apple Music did not take this song",
+    search: "Search your history", noMatch: "No song here by that name.", now: "Playing", plays: "{count} plays",
     title: "Play history", empty: "Nothing yet: songs show here once they have played for a few seconds.",
     note: "Every song played on this device, stations included.", today: "Today", yesterday: "Yesterday",
     newer: "Newer", older: "Older", page: "{from}–{to} of {count}", clear: "Clear the history",
-    confirm: "Click again to clear", open: "Open in Apple Music",
+    undo: "Undo", confirm: "Click again to clear", open: "Open in Apple Music",
   },
   fr: {
+    next: "Lire ensuite", queued: "Sera lu ensuite", refused: "Apple Music n'a pas pris ce morceau",
+    search: "Chercher dans l'historique", noMatch: "Aucun morceau de ce nom ici.", now: "En cours", plays: "{count} écoutes",
     title: "Historique d'écoute", empty: "Rien pour l'instant : un morceau s'affiche ici après quelques secondes d'écoute.",
     note: "Tous les morceaux écoutés sur cet appareil, stations comprises.", today: "Aujourd'hui", yesterday: "Hier",
     newer: "Plus récents", older: "Plus anciens", page: "{from}–{to} sur {count}", clear: "Effacer l'historique",
-    confirm: "Cliquez encore pour effacer", open: "Ouvrir dans Apple Music",
+    undo: "Annuler", confirm: "Cliquez encore pour effacer", open: "Ouvrir dans Apple Music",
   },
   de: {
+    next: "Als Nächstes spielen", queued: "Läuft als Nächstes", refused: "Apple Music hat diesen Titel nicht angenommen",
+    search: "Verlauf durchsuchen", noMatch: "Kein Titel mit diesem Namen.", now: "Läuft gerade", plays: "{count} Wiedergaben",
     title: "Wiedergabeverlauf", empty: "Noch nichts: Titel erscheinen hier, sobald sie einige Sekunden gelaufen sind.",
     note: "Alle Titel, die auf diesem Gerät liefen, Sender eingeschlossen.", today: "Heute", yesterday: "Gestern",
     newer: "Neuere", older: "Ältere", page: "{from}–{to} von {count}", clear: "Verlauf löschen",
-    confirm: "Zum Löschen erneut klicken", open: "In Apple Music öffnen",
+    undo: "Rückgängig", confirm: "Zum Löschen erneut klicken", open: "In Apple Music öffnen",
   },
   es: {
+    next: "Reproducir a continuación", queued: "Sonará a continuación", refused: "Apple Music no aceptó esta canción",
+    search: "Buscar en el historial", noMatch: "Ninguna canción con ese nombre.", now: "Sonando", plays: "{count} reproducciones",
     title: "Historial de reproducción", empty: "Nada todavía: las canciones aparecen aquí tras sonar unos segundos.",
     note: "Todas las canciones que sonaron en este dispositivo, emisoras incluidas.", today: "Hoy", yesterday: "Ayer",
     newer: "Más recientes", older: "Más antiguas", page: "{from}–{to} de {count}", clear: "Borrar el historial",
-    confirm: "Haz clic otra vez para borrar", open: "Abrir en Apple Music",
+    undo: "Deshacer", confirm: "Haz clic otra vez para borrar", open: "Abrir en Apple Music",
   },
   pt: {
+    next: "Tocar a seguir", queued: "Tocará a seguir", refused: "O Apple Music não aceitou esta música",
+    search: "Buscar no histórico", noMatch: "Nenhuma música com esse nome.", now: "Tocando", plays: "{count} reproduções",
     title: "Histórico de reprodução", empty: "Nada ainda: as músicas aparecem aqui depois de tocar alguns segundos.",
     note: "Todas as músicas tocadas neste aparelho, estações incluídas.", today: "Hoje", yesterday: "Ontem",
     newer: "Mais recentes", older: "Mais antigas", page: "{from}–{to} de {count}", clear: "Limpar o histórico",
-    confirm: "Clique de novo para limpar", open: "Abrir no Apple Music",
+    undo: "Anular", confirm: "Clique de novo para limpar", open: "Abrir no Apple Music",
   },
   ru: {
+    next: "Воспроизвести следующей", queued: "Прозвучит следующей", refused: "Apple Music не приняла эту песню",
+    search: "Поиск в истории", noMatch: "Песен с таким названием нет.", now: "Играет", plays: "Прослушиваний: {count}",
     title: "История прослушивания", empty: "Пока пусто: трек появится здесь через несколько секунд воспроизведения.",
     note: "Все треки, сыгранные на этом устройстве, включая станции.", today: "Сегодня", yesterday: "Вчера",
     newer: "Новее", older: "Старее", page: "{from}–{to} из {count}", clear: "Очистить историю",
-    confirm: "Нажмите ещё раз, чтобы очистить", open: "Открыть в Apple Music",
+    undo: "Отменить", confirm: "Нажмите ещё раз, чтобы очистить", open: "Открыть в Apple Music",
   },
   ja: {
+    next: "次に再生", queued: "次に再生されます", refused: "Apple Music がこの曲を受け付けませんでした",
+    search: "履歴を検索", noMatch: "該当する曲はありません。", now: "再生中", plays: "{count}回",
     title: "再生履歴", empty: "まだありません。曲は数秒再生されるとここに表示されます。",
     note: "このデバイスで再生したすべての曲（ステーションを含む）。", today: "今日", yesterday: "昨日",
     newer: "新しい順へ", older: "古い順へ", page: "{count} 曲中 {from}–{to}", clear: "履歴を消去",
-    confirm: "もう一度クリックで消去", open: "Apple Music で開く",
+    undo: "元に戻す", confirm: "もう一度クリックで消去", open: "Apple Music で開く",
   },
   zh: {
+    next: "接下来播放", queued: "将接着播放", refused: "Apple Music 未接受这首歌曲",
+    search: "搜索播放记录", noMatch: "没有找到这个名称的歌曲。", now: "正在播放", plays: "{count} 次播放",
     title: "播放历史", empty: "暂无记录：歌曲播放几秒后会显示在这里。",
     note: "在此设备上播放的所有歌曲，包括电台。", today: "今天", yesterday: "昨天",
     newer: "较新", older: "较早", page: "第 {from}–{to} 首，共 {count} 首", clear: "清除历史",
-    confirm: "再次点击以清除", open: "在 Apple Music 中打开",
+    undo: "撤销", confirm: "再次点击以清除", open: "在 Apple Music 中打开",
   },
   it: {
+    next: "Riproduci dopo", queued: "Verrà riprodotto dopo", refused: "Apple Music non ha accettato questo brano",
+    search: "Cerca nella cronologia", noMatch: "Nessun brano con questo nome.", now: "In riproduzione", plays: "{count} riproduzioni",
     title: "Cronologia di ascolto", empty: "Ancora niente: i brani compaiono qui dopo qualche secondo di ascolto.",
     note: "Tutti i brani ascoltati su questo dispositivo, stazioni incluse.", today: "Oggi", yesterday: "Ieri",
     newer: "Più recenti", older: "Meno recenti", page: "{from}–{to} di {count}", clear: "Cancella la cronologia",
-    confirm: "Clicca di nuovo per cancellare", open: "Apri in Apple Music",
+    undo: "Annulla", confirm: "Clicca di nuovo per cancellare", open: "Apri in Apple Music",
   },
   ko: {
+    next: "다음에 재생", queued: "다음에 재생됩니다", refused: "Apple Music이 이 곡을 받지 않았습니다",
+    search: "기록 검색", noMatch: "해당 이름의 곡이 없습니다.", now: "재생 중", plays: "{count}회 재생",
     title: "재생 기록", empty: "아직 없습니다. 곡이 몇 초 재생되면 여기에 표시됩니다.",
     note: "이 기기에서 재생한 모든 곡(스테이션 포함).", today: "오늘", yesterday: "어제",
     newer: "최신", older: "이전", page: "{count}곡 중 {from}–{to}", clear: "기록 지우기",
-    confirm: "지우려면 다시 클릭", open: "Apple Music에서 열기",
+    undo: "실행 취소", confirm: "지우려면 다시 클릭", open: "Apple Music에서 열기",
   },
 });
 const t = (key, values) => Ampify.i18n.t(key, values);
@@ -73,9 +93,12 @@ const TICK_MS = 5000;
 const HEARD_MS = 10000;         // a song skipped at once is not a listen
 const RESTART_MS = 15000;       // a song back under this position, from further on, is played again
 const MAX_ENTRIES = 1000;
-const PAGE_SIZE = 30;           // a line takes 7 nodes, and a page 300 at most
+const PAGE_SIZE = 22;           // a line takes 9 nodes at most, its day 3 to 5, and a page 300
+const SAID_MS = 2000;
+const BUTTON_WIDTH = 40;        // of the button a line without an id lacks: the times stay in line
 const MAX_NAME = 200;
 const CONFIRM_MS = 4000;
+const TYPING_MS = 500;
 const COVER_SIZE = "120x120";   // shown at 48 pixels: sharp up to 250 %
 const ITUNES = "https://itunes.apple.com/";
 const APPLE_MUSIC = "https://music.apple.com/";
@@ -86,46 +109,63 @@ const CATALOG = "https://amp-api.music.apple.com/v1/catalog/";
 const TOKEN_KEPT_MS = 7 * 86400000;  // the token lasts a few months: read again weekly, or when refused
 const RETRY_MS = 600000;
 const CATALOG_ID = /^\d{1,19}$/;
-const COLOR = /^#[0-9A-Fa-f]{6}$/;
 
-const cut = (text) => String(text || "").trim().slice(0, MAX_NAME);
+// By characters: a cut in the middle of an emoji leaves half of it, which the storage and the interface refuse.
+const cut = (text) => Array.from(String(text || "").trim()).slice(0, MAX_NAME).join("");
 
-// Storage: entries = [{ title, artist, album, at, color?, catalogId?, cover?, link? }], newest first.
+// Storage: entries = [{ title, artist, album, at, catalogId?, libraryId?, cover?, link? }], newest first. libraryId: a file
+// of the user's own, which Apple's catalog does not have; its cover is a file of Apple Music's library.
 let entries = Ampify.storage.get("entries", []);
 const watchers = new Set();
 let current = null;  // { key, heardMs, positionMs, logged }
 
-function save(next) {
+function show(next) {
   entries = next.slice(0, MAX_ENTRIES);
-  Ampify.storage.set("entries", entries);
   watchers.forEach((watcher) => watcher());
 }
 
-// The playing song's catalog id from the queue's current item, which must be that song. "" when Apple gives none
-// (its queue stays empty until its Up Next panel has opened once).
+function save(next) {
+  show(next);
+  Ampify.storage.set("entries", entries);
+}
+
+// What the queue's current item, which must be that song, says of the song playing: { catalogId }, { libraryId } for a file
+// of the user's own, or {} when Apple gives neither.
 const plain = (text) => String(text || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
   .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-function playingCatalogId(track) {
+function playingIds(track) {
   try {
     const queue = Ampify.player.queue.list();
     const items = queue && Array.isArray(queue.items) ? queue.items : [];
     const playing = items.find((item) => item && item.section === "current");
-    if (!playing || plain(playing.title) !== plain(track.title)) return "";
-    return CATALOG_ID.test(String(playing.catalogId || "")) ? String(playing.catalogId) : "";
+    if (!playing || plain(playing.title) !== plain(track.title)) return {};
+    if (CATALOG_ID.test(String(playing.catalogId || ""))) return { catalogId: String(playing.catalogId) };
+    return playing.libraryId ? { libraryId: playing.libraryId } : {};
   } catch (error) {
-    Ampify.log("no catalog id: " + (error && error.message));
-    return "";
+    Ampify.log("no id: " + (error && error.message));
+    return {};
   }
 }
 
+const sameSong = (one, other) => one.title === other.title && one.artist === other.artist && one.album === other.album;
+
+// The cover of a file of one's own, for this play and those listed before.
+async function findOwnCover(entry) {
+  const cover = await Ampify.library.artwork(entry.libraryId);
+  // A file found before may be gone since (a new cover, a backup from another PC): the one just found takes its place.
+  const coverOf = (known) => (String(known.cover || "").startsWith("https://") ? known.cover : cover || known.cover);
+  save(entries.map((known) => (sameSong(known, entry) && !known.catalogId
+    ? { ...known, libraryId: entry.libraryId, ...(coverOf(known) ? { cover: coverOf(known) } : {}) } : known)));
+}
+
 function log(track) {
-  const catalogId = playingCatalogId(track);
   const cover = String(track.artwork || "").startsWith("https://") ? track.artwork : "";
-  const color = COLOR.test(String(track.artworkColor || "")) ? track.artworkColor : "";
-  save([{
+  const entry = {
     title: cut(track.title), artist: cut(track.artist), album: cut(track.album), at: Date.now(),
-    ...(color ? { color } : {}), ...(catalogId ? { catalogId } : {}), ...(cover ? { cover } : {}),
-  }, ...entries]);
+    ...playingIds(track), ...(cover ? { cover } : {}),
+  };
+  save([entry, ...entries]);
+  if (entry.libraryId) findOwnCover(entry).catch((error) => Ampify.log("no cover: " + (error && error.message)));
 }
 
 // The newest line is this very play, listed before the element started again (a setting changed): it was listed
@@ -156,7 +196,10 @@ function tick() {
 }
 
 // A new entry of the queue is a new listen, even of the same song.
-Ampify.player.on("trackchange", () => (current = null));
+Ampify.player.on("trackchange", () => {
+  current = null;
+  watchers.forEach((watcher) => watcher());  // the line that said "Playing"
+});
 
 // --- Covers and links ------------------------------------------------------------------------------------------------
 // Apple Music's own catalog, through the API of its web player with the public token its page carries, as the
@@ -251,6 +294,7 @@ const asked = new Set();
 async function resolve(shown) {
   const missing = shown.filter((entry) => !(entry.cover && entry.link) && !asked.has(entry.at));
   missing.forEach((entry) => asked.add(entry.at));
+  let isFound = false;
   const next = async () => {
     const entry = missing.shift();
     if (!entry) return;
@@ -260,12 +304,17 @@ async function resolve(shown) {
     if (hit) {
       const link = String(hit.link).startsWith(APPLE_MUSIC) ? hit.link : "";
       const cover = String(hit.cover).startsWith("https://") ? hit.cover : "";
-      save(entries.map((known) => (known.at === entry.at && known.title === entry.title
+      isFound = true;
+      show(entries.map((known) => (known.at === entry.at && known.title === entry.title
         ? { ...known, cover: known.cover || cover, link } : known)));
     }
     await next();
   };
-  await Promise.all([next(), next()]);
+  try {
+    await Promise.all([next(), next()]);
+  } finally {
+    if (isFound) save(entries);  // once for the page: the whole list is written each time
+  }
 }
 
 function open(entry) {
@@ -273,93 +322,173 @@ function open(entry) {
   else if (entry.catalogId) Ampify.http.open(Ampify.uri.build("song", entry.catalogId, { storefront: storefront() }));
 }
 
+// The id of the song, kept with the play or read in its link (".../album/x/123?i=456"); "" when neither has it.
+const songId = (entry) => entry.catalogId || entry.libraryId || (/[?&]i=(\d{1,19})(?:&|$)/.exec(entry.link || "") || [])[1] || "";
+
+async function playNext(entry) {
+  try {
+    const library = !entry.catalogId && Boolean(entry.libraryId);
+    return Boolean(await Ampify.player.queue.add(songId(entry), { position: "next", library }));
+  } catch (error) {
+    Ampify.log("not queued: " + (error && error.message));
+    return false;
+  }
+}
+
 // --- The page --------------------------------------------------------------------------------------------------------
 
-const two = (n) => String(n).padStart(2, "0");
-const timeOf = (at) => two(new Date(at).getHours()) + ":" + two(new Date(at).getMinutes());
+const timeOf = (at) => Ampify.i18n.time(at);
 const dayKey = (at) => new Date(at).toDateString();
 
-// A day in the interface's language, from numbers only: the script engine has no locale data.
-const DATE_ORDER = { en: "mdy", de: "dmy.", ja: "ymd/", zh: "ymd/", ko: "ymd." };
 function dayName(at) {
   if (dayKey(at) === dayKey(Date.now())) return t("today");
   const now = new Date(Date.now());
   // By the calendar: the day the clocks change has 23 or 25 hours.
   if (dayKey(at) === dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1))) return t("yesterday");
-  const date = new Date(at);
-  const parts = { d: two(date.getDate()), m: two(date.getMonth() + 1), y: String(date.getFullYear()) };
-  const order = DATE_ORDER[Ampify.i18n.language] || "dmy/";
-  return order.slice(0, 3).split("").map((part) => parts[part]).join(order[3] || "/");
+  return Ampify.i18n.date(at);
 }
 
-function Line({ entry }) {
-  const cover = entry.cover
-    ? h("image", { src: entry.cover, label: entry.album || entry.title, width: 48, height: 48, cornerRadius: 6, fit: "cover" })
-    : h("stack", { width: 48, height: 48, cornerRadius: 6, background: entry.color || "#22FFFFFF" });
+const FAINT = "#2B808080";  // over a light page as over a dark one
+const CLEAR = "#00000000";
+const NARROW = 360;  // under this, two columns become one
+
+// The newest line is the song playing.
+function playsNow(entry) {
+  const state = Ampify.player.state();
+  const track = state && state.track;
+  return Boolean(track) && entry === entries[0] && entry.title === cut(track.title) && entry.artist === cut(track.artist);
+}
+
+// A list with its first line about to play: a plus would say "add to the library", as in Apple Music.
+const NEXT_ICON = '<svg viewBox="0 0 24 24"><path d="M3 4.4v6.2a.6.6 0 0 0 .92.5l4.8-3.1a.6.6 0 0 0 0-1l-4.8-3.1a.6.6 0 0 0-.92.5z' +
+  'M12 6.6h8a.9.9 0 0 1 0 1.8h-8a.9.9 0 0 1 0-1.8zM4 13.1h16a.9.9 0 0 1 0 1.8H4a.9.9 0 0 1 0-1.8zM4 18.6h16a.9.9 0 0 1 0 1.8H4a.9.9 0 0 1 0-1.8z"/></svg>';
+const NEXT_LOOK = { next: NEXT_ICON, queued: "\uE73E", refused: "\uE783" };  // CheckMark, Error in Segoe Fluent Icons
+
+// Puts the song right after the one playing, and says for a moment whether Apple Music took it.
+function NextButton({ entry }) {
+  const [said, setSaid] = useState("next");
+  useEffect(() => {
+    if (said === "next") return undefined;
+    const timer = setTimeout(() => setSaid("next"), SAID_MS);
+    return () => clearTimeout(timer);
+  }, [said]);
+  return h(Button, { icon: NEXT_LOOK[said], tooltip: t(said), variant: "tertiary", onClick: () => playNext(entry).then((taken) => setSaid(taken ? "queued" : "refused")) });
+}
+
+function Line({ entry, order }) {
+  const look = { width: 48, height: 48, cornerRadius: 6 };
   const canOpen = Boolean(entry.link || entry.catalogId);
-  return h(Card, { padding: "8,6,8,6", onClick: canOpen ? () => open(entry) : undefined, tooltip: canOpen ? t("open") : undefined },
+  const now = playsNow(entry);
+  return h(Card, { padding: "7,10,7,8", background: CLEAR, onClick: canOpen ? () => open(entry) : undefined, tooltip: canOpen ? t("open") : undefined,
+                   enter: `rise 300ms ${Math.min(order, 12) * 25}ms` },
     h("row", { gap: 12 },
-      cover,
+      entry.cover ? h("image", { src: entry.cover, label: entry.album || entry.title, fit: "cover", ...look })
+        : h("layer", { background: FAINT, ...look }, h("icon", { icon: Ampify.icons.get("music"), size: 20, align: "center", valign: "center" })),
       h("stack", { grow: true, gap: 0, valign: "center" },
-        h(Text, { size: 15, weight: 600, maxLines: 1 }, entry.title),
+        h(Text, { size: 14, weight: 600, maxLines: 1 }, entry.title),
         h(Text, { variant: "caption", maxLines: 1 }, [entry.artist, entry.album].filter(Boolean).join(" · "))),
-      h(Text, { variant: "caption", valign: "center", wrap: false }, timeOf(entry.at))));
+      h(Text, { variant: "caption", valign: "center", wrap: false, ...(now ? { color: "accent", weight: 600 } : {}) }, now ? t("now") : timeOf(entry.at)),
+      songId(entry) ? h(NextButton, { entry }) : h("stack", { width: BUTTON_WIDTH })));
 }
 
-// The lines of a page under the name of their day.
-function Days({ shown }) {
-  const out = [];
-  let day = "";
-  for (const entry of shown) {
-    if (dayKey(entry.at) !== day) {
-      day = dayKey(entry.at);
-      out.push(h(Text, { key: "day:" + entry.at, variant: "subtitle" }, dayName(entry.at)));
-    }
-    out.push(h(Line, { key: entry.at + ":" + entry.title, entry }));
-  }
-  return h(Fragment, null, ...out);
+// The lines of a page under the name of their day, with how many songs that whole day has.
+function daysOf(found, shown) {
+  const counts = new Map();
+  for (const entry of found) counts.set(dayKey(entry.at), (counts.get(dayKey(entry.at)) || 0) + 1);
+  const days = [];
+  shown.forEach((entry, order) => {
+    const key = dayKey(entry.at);
+    if (!days.length || days[days.length - 1].key !== key) days.push({ key, at: entry.at, count: counts.get(key), lines: [] });
+    days[days.length - 1].lines.push(h(Line, { key: entry.at + ":" + entry.title, entry, order }));
+  });
+  return days;
 }
+
+function Day({ day }) {
+  const name = h(Text, { size: 20, weight: 700 }, dayName(day.at));
+  return h("stack", { gap: 6 },
+    day.count > 1 ? h("row", { gap: 10 }, name, h(Text, { variant: "caption", valign: "center", grow: true }, t("plays", { count: Ampify.i18n.number(day.count) }))) : name,
+    h("grid", { columns: 2, minColumn: NARROW, gap: 4 }, ...day.lines));
+}
+
+const searched = (words) => {
+  const wanted = plain(words).split(" ").filter(Boolean);
+  if (wanted.length === 0) return entries;
+  return entries.filter((entry) => {
+    const text = plain([entry.title, entry.artist, entry.album].join(" "));
+    return wanted.every((word) => text.includes(word));
+  });
+};
+
+// Where the page opens. Turning it opens it again, from its top: its state starts over, with this.
+const FIRST_VIEW = { start: 0, words: "" };
+let opensOn = FIRST_VIEW;
 
 function HistoryPage() {
   const [, setStamp] = useState(0);
-  const [start, setStart] = useState(0);
+  const [start, setStart] = useState(opensOn.start);
   const [confirming, setConfirming] = useState(false);
+  const [cleared, setCleared] = useState(null);  // what the last clearing took, for as long as the page stays
+  const [words, setWords] = useState(opensOn.words);
   useEffect(() => {
+    opensOn = FIRST_VIEW;
     const watcher = () => setStamp((n) => n + 1);
     watchers.add(watcher);
     return () => watchers.delete(watcher);
   }, []);
   // The last page when the list has shrunk under the one shown (cleared, or cut at MAX_ENTRIES).
-  const lastPage = Math.max(0, Math.floor((entries.length - 1) / PAGE_SIZE) * PAGE_SIZE);
+  const found = searched(words);
+  const lastPage = Math.max(0, Math.floor((found.length - 1) / PAGE_SIZE) * PAGE_SIZE);
   const first = Math.min(start, lastPage);
-  const shown = entries.slice(first, first + PAGE_SIZE);
+  const shown = found.slice(first, first + PAGE_SIZE);
   useEffect(() => {
-    resolve(shown).catch((error) => Ampify.log("covers not found: " + (error && error.message)));
-  }, [first, entries.length]);
+    const ask = () => resolve(shown).catch((error) => Ampify.log("covers not found: " + (error && error.message)));
+    if (!words) return void ask();
+    const timer = setTimeout(ask, TYPING_MS);  // not at every letter
+    return () => clearTimeout(timer);
+  }, [first, entries.length, entries.length ? entries[0].at : 0, words]);  // a full list keeps its length
   useEffect(() => {
     if (!confirming) return undefined;
     const timer = setTimeout(() => setConfirming(false), CONFIRM_MS);
     return () => clearTimeout(timer);
   }, [confirming]);
 
-  if (entries.length === 0) return h(Text, { size: 15, wrap: true }, t("empty"));
+  const undo = () => {
+    save(entries.concat(cleared).slice(0, MAX_ENTRIES));  // what was played since stays, the newest first
+    setCleared(null);
+  };
+  const undoButton = cleared ? h(Button, { key: "undo", label: t("undo"), variant: "secondary", onClick: undo }) : null;
+  if (entries.length === 0) {
+    return h("stack", { gap: 16 }, h(Text, { size: 15, wrap: true }, t("empty")), h("row", null, undoButton, h("stack", { grow: true })));
+  }
   const clear = () => {
     if (!confirming) return setConfirming(true);
     setConfirming(false);
     setStart(0);
+    setCleared(entries);
     save([]);
   };
-  return h("stack", { gap: 8, padding: "0,0,24,0" },
-    h("row", { gap: 8 },
-      h(Text, { variant: "caption", grow: true, valign: "center", wrap: true }, t("note")),
-      h(Button, { label: t(confirming ? "confirm" : "clear"), variant: "secondary", onClick: clear })),
-    h(Days, { shown }),
-    h("row", { gap: 8 },
-      h(Button, { label: t("newer"), variant: "secondary", disabled: first === 0, onClick: () => setStart(Math.max(0, first - PAGE_SIZE)) }),
+  const search = (value) => {
+    setWords(String(value || ""));
+    setStart(0);
+  };
+  // The buttons are under the lines: the next ones show from the first.
+  const turnTo = (next) => {
+    opensOn = { start: next, words };
+    Ampify.ui.navigate("/play-history");
+  };
+  return h("stack", { gap: 22, padding: "0,8,32,0" },
+    h("row", { gap: 16 },
+      h("stack", { width: 300 }, h(TextField, { placeholder: t("search"), value: words, onChange: search })),
+      h(Text, { variant: "caption", grow: true, valign: "center", maxLines: 2 }, t("note")),
+      undoButton || h(Button, { key: "clear", label: t(confirming ? "confirm" : "clear"), variant: "secondary", onClick: clear })),
+    ...(found.length === 0 ? [h(Text, { size: 15 }, t("noMatch"))] : daysOf(found, shown).map((day) => h(Day, { key: day.key, day }))),
+    found.length <= PAGE_SIZE ? null : h("row", { gap: 8 },
+      h(Button, { label: t("newer"), variant: "secondary", disabled: first === 0, onClick: () => turnTo(Math.max(0, first - PAGE_SIZE)) }),
       h(Text, { variant: "caption", grow: true, align: "center", valign: "center" },
-        t("page", { from: first + 1, to: first + shown.length, count: entries.length })),
-      h(Button, { label: t("older"), variant: "secondary", disabled: first + PAGE_SIZE >= entries.length,
-                  onClick: () => setStart(first + PAGE_SIZE) })));
+        t("page", { from: first + 1, to: first + shown.length, count: Ampify.i18n.number(found.length) })),
+      h(Button, { label: t("older"), variant: "secondary", disabled: first + PAGE_SIZE >= found.length,
+                  onClick: () => turnTo(first + PAGE_SIZE) })));
 }
 
 const timer = setInterval(tick, TICK_MS);

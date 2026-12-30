@@ -2,21 +2,25 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "sleep-timer",
   "name": "Sleep timer",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "kind": "extension",
   "author": "Shirowwww",
-  "description": "Pauses the music after a delay set in minutes, counted from when Apple Music opens, and says so at the start.",
-  "translations": {"fr": {"name": "Minuterie de veille", "description": "Met la musique en pause après un délai en minutes, compté depuis l'ouverture d'Apple Music, et le dit au départ.", "settings": {"minutes": "Minutes avant la pause"}}, "de": {"name": "Einschlaf-Timer", "description": "Pausiert die Musik nach einer in Minuten eingestellten Zeit, gezählt ab dem Öffnen von Apple Music, und weist beim Start darauf hin.", "settings": {"minutes": "Minuten bis zur Pause"}}, "es": {"name": "Temporizador de sueño", "description": "Pausa la música después de un tiempo en minutos, contado desde que se abre Apple Music, y lo avisa al empezar.", "settings": {"minutes": "Minutos antes de la pausa"}}, "pt": {"name": "Timer para dormir", "description": "Pausa a música depois de um tempo definido em minutos, contado desde a abertura do Apple Music, e avisa isso no início.", "settings": {"minutes": "Minutos antes da pausa"}}, "ru": {"name": "Таймер сна", "description": "Ставит музыку на паузу через заданное число минут после запуска Apple Music и сообщает об этом в начале.", "settings": {"minutes": "Минут до паузы"}}, "ja": {"name": "スリープタイマー", "description": "Apple Music を開いてから設定した分数が経つと音楽を一時停止し、開始時にもそのことをお知らせします。", "settings": {"minutes": "一時停止までの分数"}}, "zh": {"name": "睡眠定时器", "description": "在 Apple Music 打开后经过设定的分钟数，自动暂停音乐，并在开始时提示你。", "settings": {"minutes": "暂停前的分钟数"}}, "it": {"name": "Timer di spegnimento", "description": "Mette in pausa la musica dopo un ritardo impostato in minuti, contato dall'apertura di Apple Music, e lo segnala all'avvio.", "settings": {"minutes": "Minuti prima della pausa"}}, "ko": {"name": "취침 타이머", "description": "Apple Music을 연 시점부터 분 단위로 정한 시간이 지나면 음악을 일시정지하고, 시작할 때 그 사실을 알려 줍니다.", "settings": {"minutes": "일시정지까지의 시간(분)"}}},
+  "description": "A moon in the playback bar: pauses the music after 15 to 90 minutes or at the end of the song, with the volume fading out at the end.",
+  "translations": {"fr": {"name": "Minuterie de veille", "description": "Une lune dans la barre de lecture : met la musique en pause après 15 à 90 minutes ou à la fin du morceau, en baissant le son peu à peu.", "settings": {"minutes": "Durée habituelle, en minutes", "auto-start": "Démarrer toute seule à l'ouverture d'Apple Music"}}, "de": {"name": "Einschlaf-Timer", "description": "Ein Mond in der Wiedergabeleiste: pausiert die Musik nach 15 bis 90 Minuten oder am Ende des Titels und blendet sie dabei langsam aus.", "settings": {"minutes": "Übliche Dauer in Minuten", "auto-start": "Beim Öffnen von Apple Music von selbst starten"}}, "es": {"name": "Temporizador de sueño", "description": "Una luna en la barra de reproducción: pausa la música tras 15 a 90 minutos o al final de la canción, bajando el volumen poco a poco.", "settings": {"minutes": "Duración habitual, en minutos", "auto-start": "Empezar solo al abrir Apple Music"}}, "pt": {"name": "Timer para dormir", "description": "Uma lua na barra de reprodução: pausa a música após 15 a 90 minutos ou no fim da música, baixando o volume aos poucos.", "settings": {"minutes": "Duração habitual, em minutos", "auto-start": "Começar sozinho ao abrir o Apple Music"}}, "ru": {"name": "Таймер сна", "description": "Луна на панели воспроизведения: ставит музыку на паузу через 15–90 минут или в конце песни, плавно убавляя громкость.", "settings": {"minutes": "Обычное время, в минутах", "auto-start": "Запускать самостоятельно при открытии Apple Music"}}, "ja": {"name": "スリープタイマー", "description": "再生バーの月のボタンで、15〜90 分後または曲の終わりに音楽を一時停止します。最後は音量が少しずつ下がります。", "settings": {"minutes": "いつもの時間（分）", "auto-start": "Apple Music を開いたら自動で開始"}}, "zh": {"name": "睡眠定时器", "description": "播放栏中的月亮按钮：在 15 到 90 分钟后或歌曲结束时暂停音乐，最后音量会逐渐降低。", "settings": {"minutes": "常用时长（分钟）", "auto-start": "打开 Apple Music 时自动开始"}}, "it": {"name": "Timer di spegnimento", "description": "Una luna nella barra di riproduzione: mette in pausa la musica dopo 15-90 minuti o alla fine del brano, abbassando piano il volume.", "settings": {"minutes": "Durata abituale, in minuti", "auto-start": "Parti da solo all'apertura di Apple Music"}}, "ko": {"name": "취침 타이머", "description": "재생 바의 달 버튼으로 15~90분 후나 곡이 끝날 때 음악을 일시정지합니다. 끝에는 소리가 서서히 줄어듭니다.", "settings": {"minutes": "평소 시간(분)", "auto-start": "Apple Music을 열면 자동으로 시작"}}},
   "kitApi": "1.0",
-  "minAmpify": "1.3.0",
+  "minAmpify": "2.0.0",
   "preview": "preview.jpg",
   "main": "main.js",
   "permissions": [
     "player.control",
-    "notifications"
+    "player.read",
+    "notifications",
+    "ui.playbar",
+    "ui.popup"
   ],
   "settings": [
-    {"key": "minutes", "label": "Minutes before the pause", "type": "number", "min": 1, "max": 600, "default": 30}
+    {"key": "minutes", "label": "Usual duration, in minutes", "type": "number", "min": 1, "max": 600, "default": 30},
+    {"key": "auto-start", "label": "Start by itself when Apple Music opens", "type": "toggle", "default": false}
   ],
   "tags": ["timer", "sleep"]
 }

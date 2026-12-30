@@ -16,6 +16,8 @@
     --band-background: #181818;
     --bar-height: var(--setting-bar-height);
     --bar-room: calc(var(--setting-bar-height) + var(--gap) * 2);
+    --song-over-line: 200;  /* centred: no box around the song, so a long title runs on over the line's start */
+    --line-scale: 1;
 }
 
 @import "ampify:floating-panels";

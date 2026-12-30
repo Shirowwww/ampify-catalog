@@ -12,11 +12,13 @@
    repeat included, takes the cover's vibrant colour, until another accent is chosen in Ampify's settings. */
 :root {
     --tint: #0B0B10;
+    --popup-background: #0B0B10;
 }
 
 @setting art-tint {
     :root {
         --tint: var(--art-3, #0B0B10);
+        --popup-background: var(--art-surface, #0B0B10);
     }
 }
 
@@ -44,6 +46,19 @@
     .navigation {
         backdrop: liquid-glass(#FF000000, 0.1, var(--setting-blur)px, 1);
     }
+}
+
+/* Dialogs and the panels of extensions are panels too, solid so that nothing shows through their text. */
+.dialog {
+    background: var(--popup-background);
+}
+
+.dialog-body {
+    background: transparent;
+}
+
+.dialog-buttons {
+    background: #40000000;
 }
 
 /* Apple tints the sidebar and an album's page with the colour of its cover, over the glass: the panes take the song's
@@ -120,6 +135,8 @@
         --bar-height: 84;
         --bar-room: calc(84 + var(--gap) * 2);
         --transport-lift: 16;
+        --song-over-line: 200;  /* no box around the song: a long title runs on over the line's start */
+        --line-scale: 1;
     }
 
     @import "ampify:bottom-bar";

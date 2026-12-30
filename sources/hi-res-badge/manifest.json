@@ -2,7 +2,7 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "hi-res-badge",
   "name": "Hi-Res Lossless badge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "extension",
   "author": "Shirowwww",
   "description": "Apple Music for Windows calls every lossless song \"Lossless\", even at 24-bit 192 kHz. Above 48 kHz, its badge, its flyout and its screen reader name say \"Hi-Res Lossless\" again, with \"HR\" after Apple's Lossless mark.",

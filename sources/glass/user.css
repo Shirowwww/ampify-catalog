@@ -23,6 +23,8 @@
     --pane-glass: var(--glass);
     --bar-glass: var(--glass);
     --artist-foot: var(--art-3, #FF141822);
+    --pane-solid: var(--art-surface, #FF141822);
+    --popup-background: light-dark(none, var(--pane-solid));
     --rim-width: 1px;
     /* The light scheme's panes: white frost, never so clear that the text sinks. */
     --light-frost: calc(var(--setting-frost) * 0.3 + 0.65);
@@ -52,6 +54,8 @@
 @setting bar-position = Centred {
     :root {
         --transport-lift: 16;
+        --song-over-line: 200;  /* no box around the song: a long title runs on over the line's start */
+        --line-scale: 1;
     }
 
     @import "ampify:bottom-bar";
@@ -83,6 +87,7 @@
         --pane-glass: var(--glass);
         --bar-glass: var(--glass);
         --artist-foot: #FF14161C;
+        --pane-solid: #FF14161C;
     }
 }
 
@@ -108,6 +113,21 @@
         --light-glass: liquid-glass(#FFF4F8FF, var(--light-frost), 20px);
         --light-pane: liquid-glass(#FFF4F8FF, var(--light-frost), 20px, 1.8, var(--panel-radius));
         --light-bar: liquid-glass(#FFF4F8FF, var(--light-frost), 20px, 1.8, var(--bar-radius));
+    }
+}
+
+/* Dialogs and the panels of extensions are panes too, solid so that nothing shows through their text. */
+@media (prefers-color-scheme: dark) {
+    .dialog {
+        background: var(--pane-solid);
+    }
+
+    .dialog-body {
+        background: transparent;
+    }
+
+    .dialog-buttons {
+        background: #40000000;
     }
 }
 

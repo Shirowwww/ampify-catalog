@@ -2,20 +2,108 @@
   "$schema": "../../../schemas/manifest.schema.json",
   "id": "fullscreen-background",
   "name": "Full-screen background",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "kind": "snippet",
   "author": "Shirowwww",
-  "description": "Apple's full-screen player on a plain background instead of its moving artwork: pure black for OLED screens, dark grey, a dark colour of the song's artwork, or a colour of your own.",
-  "translations": {"fr": {"name": "Fond du plein écran", "description": "Le lecteur plein écran d'Apple sur un fond uni au lieu de sa pochette animée : noir pur pour les écrans OLED, gris foncé, une couleur sombre de la pochette du morceau, ou une couleur à vous.", "settings": {"background": "Fond", "colour": "Couleur personnalisée"}, "options": {"Black": "Noir", "Dark grey": "Gris foncé", "Song colour": "Couleur du morceau", "Custom": "Personnalisé"}}, "de": {"name": "Vollbild-Hintergrund", "description": "Apples Vollbild-Player auf einem einfarbigen Hintergrund statt des bewegten Covers: reines Schwarz für OLED-Bildschirme, Dunkelgrau, eine dunkle Farbe aus dem Cover des Titels oder eine eigene Farbe.", "settings": {"background": "Hintergrund", "colour": "Eigene Farbe"}, "options": {"Black": "Schwarz", "Dark grey": "Dunkelgrau", "Song colour": "Farbe des Titels", "Custom": "Eigene"}}, "es": {"name": "Fondo de pantalla completa", "description": "El reproductor a pantalla completa de Apple sobre un fondo liso en lugar de su portada animada: negro puro para pantallas OLED, gris oscuro, un color oscuro de la portada de la canción o un color propio.", "settings": {"background": "Fondo", "colour": "Color personalizado"}, "options": {"Black": "Negro", "Dark grey": "Gris oscuro", "Song colour": "Color de la canción", "Custom": "Personalizado"}}, "pt": {"name": "Fundo da tela cheia", "description": "O player em tela cheia da Apple sobre um fundo liso em vez da capa animada: preto puro para telas OLED, cinza-escuro, uma cor escura da capa da música ou uma cor sua.", "settings": {"background": "Fundo", "colour": "Cor personalizada"}, "options": {"Black": "Preto", "Dark grey": "Cinza-escuro", "Song colour": "Cor da música", "Custom": "Personalizada"}}, "ru": {"name": "Фон полноэкранного плеера", "description": "Полноэкранный плеер Apple на однотонном фоне вместо движущейся обложки: чистый чёрный для OLED-экранов, тёмно-серый, тёмный цвет обложки трека или свой цвет.", "settings": {"background": "Фон", "colour": "Свой цвет"}, "options": {"Black": "Чёрный", "Dark grey": "Тёмно-серый", "Song colour": "Цвет трека", "Custom": "Свой"}}, "ja": {"name": "フルスクリーンの背景", "description": "Apple のフルスクリーンプレーヤーの背景を、動くアートワークの代わりに単色にします。OLED 画面向けの純粋な黒、ダークグレー、曲のアートワークの暗い色、または好きな色を選べます。", "settings": {"background": "背景", "colour": "カスタムカラー"}, "options": {"Black": "黒", "Dark grey": "ダークグレー", "Song colour": "曲の色", "Custom": "カスタム"}}, "zh": {"name": "全屏背景", "description": "让 Apple 的全屏播放器使用纯色背景，而不是动态封面：适合 OLED 屏幕的纯黑、深灰、歌曲封面的深色，或自定义颜色。", "settings": {"background": "背景", "colour": "自定义颜色"}, "options": {"Black": "黑色", "Dark grey": "深灰", "Song colour": "歌曲颜色", "Custom": "自定义"}}, "it": {"name": "Sfondo a schermo intero", "description": "Il lettore a schermo intero di Apple su uno sfondo uniforme invece della copertina animata: nero puro per gli schermi OLED, grigio scuro, un colore scuro della copertina del brano o un colore a scelta.", "settings": {"background": "Sfondo", "colour": "Colore personalizzato"}, "options": {"Black": "Nero", "Dark grey": "Grigio scuro", "Song colour": "Colore del brano", "Custom": "Personalizzato"}}, "ko": {"name": "전체 화면 배경", "description": "Apple 전체 화면 플레이어의 배경을 움직이는 커버 대신 단색으로 바꿉니다. OLED 화면을 위한 완전한 검정, 진한 회색, 곡 커버의 어두운 색, 또는 원하는 색을 고를 수 있습니다.", "settings": {"background": "배경", "colour": "사용자 지정 색"}, "options": {"Black": "검정", "Dark grey": "진한 회색", "Song colour": "곡 색상", "Custom": "사용자 지정"}}},
+  "description": "Apple's full-screen player on a plain background instead of its moving artwork: pure black for OLED screens, dark grey, a dark colour of the song's artwork, or a colour of your own. Fluid moves with the music, in the artwork's colours.",
+  "translations": {
+    "fr": {
+      "name": "Fond du plein écran",
+      "description": "Le lecteur plein écran d'Apple sur un fond uni au lieu de sa pochette animée : noir pur pour les écrans OLED, gris foncé, une couleur sombre de la pochette du morceau, ou une couleur à vous. Fluide bouge avec la musique, aux couleurs de la pochette.",
+      "settings": {"background": "Fond", "colour": "Couleur personnalisée", "fluid-style": "Style", "fluid-blur": "Flou (%)", "fluid-light": "Luminosité (%)", "fluid-quality": "Qualité", "fluid-code": "Code", "fluid-shape": "Forme", "fluid-speed": "Vitesse (%)", "fluid-turbulence": "Turbulence (%)", "fluid-viscosity": "Viscosité (%)", "fluid-vortex": "Taille des tourbillons (%)", "fluid-scale": "Largeur des plis (%)", "fluid-saturation": "Force des couleurs (%)", "fluid-bass": "Effet des basses (%)", "fluid-treble": "Effet des aigus (%)", "fluid-relief": "Relief (%)", "fluid-mids": "Effet des voix et des guitares (%)", "fluid-dynamics": "Calme dans les passages doux (%)", "fluid-glide": "Changement de couleurs entre morceaux (secondes)"},
+      "options": {"Black": "Noir", "Dark grey": "Gris foncé", "Song colour": "Couleur du morceau", "Fluid": "Fluide", "Custom": "Personnalisé", "Silk": "Soie", "Calm": "Calme", "Lively": "Vif", "Contour": "Contour", "Bloom": "Éclosion", "Code": "Code", "Low": "Basse", "Medium": "Moyenne", "High": "Haute"},
+      "groups": {"Fluid background": "Fond fluide", "Custom fluid": "Fluide personnalisé"},
+      "settingDescriptions": {"fluid-style": "Personnalisé ouvre tous les curseurs plus bas. Code prend le texte d'un rendu.", "fluid-quality": "Haute dessine 60 images par seconde et demande plus à la carte graphique.", "fluid-code": "Avec Code : un rendu à garder ou à partager, comme bloom speed 60 colors #102040 #f0a060.", "background": "Le noir éteint les pixels d'un écran OLED.", "colour": "Avec Personnalisé : une couleur comme #101820."}
+    },
+    "de": {
+      "name": "Vollbild-Hintergrund",
+      "description": "Apples Vollbild-Player auf einem einfarbigen Hintergrund statt des bewegten Covers: reines Schwarz für OLED-Bildschirme, Dunkelgrau, eine dunkle Farbe aus dem Cover des Titels oder eine eigene Farbe. Fließend bewegt sich mit der Musik, in den Farben des Covers.",
+      "settings": {"background": "Hintergrund", "colour": "Eigene Farbe", "fluid-style": "Stil", "fluid-blur": "Unschärfe (%)", "fluid-light": "Helligkeit (%)", "fluid-quality": "Qualität", "fluid-code": "Code", "fluid-shape": "Form", "fluid-speed": "Tempo (%)", "fluid-turbulence": "Turbulenz (%)", "fluid-viscosity": "Zähigkeit (%)", "fluid-vortex": "Wirbelgröße (%)", "fluid-scale": "Faltenbreite (%)", "fluid-saturation": "Farbstärke (%)", "fluid-bass": "Wirkung der Bässe (%)", "fluid-treble": "Wirkung der Höhen (%)", "fluid-relief": "Relief (%)", "fluid-mids": "Wirkung von Stimmen und Gitarren (%)", "fluid-dynamics": "Ruhe in leisen Passagen (%)", "fluid-glide": "Farbwechsel zwischen Titeln (Sekunden)"},
+      "options": {"Black": "Schwarz", "Dark grey": "Dunkelgrau", "Song colour": "Farbe des Titels", "Fluid": "Fließend", "Custom": "Eigene", "Silk": "Seide", "Calm": "Ruhig", "Lively": "Lebhaft", "Contour": "Kontur", "Bloom": "Blüte", "Code": "Code", "Low": "Niedrig", "Medium": "Mittel", "High": "Hoch"},
+      "groups": {"Fluid background": "Flüssiger Hintergrund", "Custom fluid": "Eigene Flüssigkeit"},
+      "settingDescriptions": {"fluid-style": "Eigene öffnet alle Regler unten. Code nimmt den Text eines Aussehens.", "fluid-quality": "Hoch zeichnet 60 Bilder pro Sekunde und fordert die Grafikkarte mehr.", "fluid-code": "Mit Code: ein Aussehen zum Behalten oder Teilen, etwa bloom speed 60 colors #102040 #f0a060.", "background": "Schwarz schaltet die Pixel eines OLED-Bildschirms aus.", "colour": "Mit Eigene: eine Farbe wie #101820."}
+    },
+    "es": {
+      "name": "Fondo de pantalla completa",
+      "description": "El reproductor a pantalla completa de Apple sobre un fondo liso en lugar de su portada animada: negro puro para pantallas OLED, gris oscuro, un color oscuro de la portada de la canción o un color propio. Fluido se mueve con la música, en los colores de la portada.",
+      "settings": {"background": "Fondo", "colour": "Color personalizado", "fluid-style": "Estilo", "fluid-blur": "Desenfoque (%)", "fluid-light": "Luz (%)", "fluid-quality": "Calidad", "fluid-code": "Código", "fluid-shape": "Forma", "fluid-speed": "Velocidad (%)", "fluid-turbulence": "Turbulencia (%)", "fluid-viscosity": "Viscosidad (%)", "fluid-vortex": "Tamaño de los remolinos (%)", "fluid-scale": "Ancho de los pliegues (%)", "fluid-saturation": "Fuerza del color (%)", "fluid-bass": "Efecto de los graves (%)", "fluid-treble": "Efecto de los agudos (%)", "fluid-relief": "Relieve (%)", "fluid-mids": "Efecto de las voces y guitarras (%)", "fluid-dynamics": "Calma en las partes suaves (%)", "fluid-glide": "Cambio de color entre canciones (segundos)"},
+      "options": {"Black": "Negro", "Dark grey": "Gris oscuro", "Song colour": "Color de la canción", "Fluid": "Fluido", "Custom": "Personalizado", "Silk": "Seda", "Calm": "Tranquilo", "Lively": "Vivo", "Contour": "Contorno", "Bloom": "Floración", "Code": "Código", "Low": "Baja", "Medium": "Media", "High": "Alta"},
+      "groups": {"Fluid background": "Fondo fluido", "Custom fluid": "Fluido personalizado"},
+      "settingDescriptions": {"fluid-style": "Personalizado abre todos los controles de abajo. Código toma el texto de un aspecto.", "fluid-quality": "Alta dibuja 60 imágenes por segundo y exige más a la tarjeta gráfica.", "fluid-code": "Con Código: un aspecto para guardar o compartir, como bloom speed 60 colors #102040 #f0a060.", "background": "El negro apaga los píxeles de una pantalla OLED.", "colour": "Con Personalizado: un color como #101820."}
+    },
+    "pt": {
+      "name": "Fundo da tela cheia",
+      "description": "O player em tela cheia da Apple sobre um fundo liso em vez da capa animada: preto puro para telas OLED, cinza-escuro, uma cor escura da capa da música ou uma cor sua. Fluido se move com a música, nas cores da capa.",
+      "settings": {"background": "Fundo", "colour": "Cor personalizada", "fluid-style": "Estilo", "fluid-blur": "Desfoque (%)", "fluid-light": "Luz (%)", "fluid-quality": "Qualidade", "fluid-code": "Código", "fluid-shape": "Forma", "fluid-speed": "Velocidade (%)", "fluid-turbulence": "Turbulência (%)", "fluid-viscosity": "Viscosidade (%)", "fluid-vortex": "Tamanho dos redemoinhos (%)", "fluid-scale": "Largura das dobras (%)", "fluid-saturation": "Força das cores (%)", "fluid-bass": "Efeito dos graves (%)", "fluid-treble": "Efeito dos agudos (%)", "fluid-relief": "Relevo (%)", "fluid-mids": "Efeito das vozes e guitarras (%)", "fluid-dynamics": "Calma nas partes suaves (%)", "fluid-glide": "Troca de cores entre músicas (segundos)"},
+      "options": {"Black": "Preto", "Dark grey": "Cinza-escuro", "Song colour": "Cor da música", "Fluid": "Fluido", "Custom": "Personalizada", "Silk": "Seda", "Calm": "Calmo", "Lively": "Vivo", "Contour": "Contorno", "Bloom": "Florescer", "Code": "Código", "Low": "Baixa", "Medium": "Média", "High": "Alta"},
+      "groups": {"Fluid background": "Fundo fluido", "Custom fluid": "Fluido personalizado"},
+      "settingDescriptions": {"fluid-style": "Personalizado abre todos os controles abaixo. Código recebe o texto de um visual.", "fluid-quality": "Alta desenha 60 imagens por segundo e exige mais da placa de vídeo.", "fluid-code": "Com Código: um visual para guardar ou compartilhar, como bloom speed 60 colors #102040 #f0a060.", "background": "O preto apaga os pixels de uma tela OLED.", "colour": "Com Personalizado: uma cor como #101820."}
+    },
+    "ru": {
+      "name": "Фон полноэкранного плеера",
+      "description": "Полноэкранный плеер Apple на однотонном фоне вместо движущейся обложки: чистый чёрный для OLED-экранов, тёмно-серый, тёмный цвет обложки трека или свой цвет. Жидкий фон движется вместе с музыкой в цветах обложки.",
+      "settings": {"background": "Фон", "colour": "Свой цвет", "fluid-style": "Стиль", "fluid-blur": "Размытие (%)", "fluid-light": "Яркость (%)", "fluid-quality": "Качество", "fluid-code": "Код", "fluid-shape": "Форма", "fluid-speed": "Скорость (%)", "fluid-turbulence": "Турбулентность (%)", "fluid-viscosity": "Вязкость (%)", "fluid-vortex": "Размер вихрей (%)", "fluid-scale": "Ширина складок (%)", "fluid-saturation": "Насыщенность цветов (%)", "fluid-bass": "Влияние басов (%)", "fluid-treble": "Влияние высоких частот (%)", "fluid-relief": "Рельеф (%)", "fluid-mids": "Влияние голоса и гитар (%)", "fluid-dynamics": "Спокойствие в тихих местах (%)", "fluid-glide": "Смена цветов между песнями (секунды)"},
+      "options": {"Black": "Чёрный", "Dark grey": "Тёмно-серый", "Song colour": "Цвет трека", "Fluid": "Жидкий", "Custom": "Свой", "Silk": "Шёлк", "Calm": "Спокойный", "Lively": "Живой", "Contour": "Контур", "Bloom": "Цветение", "Code": "Код", "Low": "Низкое", "Medium": "Среднее", "High": "Высокое"},
+      "groups": {"Fluid background": "Жидкий фон", "Custom fluid": "Свой жидкий фон"},
+      "settingDescriptions": {"fluid-style": "Свой открывает все ползунки ниже. Код принимает текст вида.", "fluid-quality": "Высокое рисует 60 кадров в секунду и сильнее нагружает видеокарту.", "fluid-code": "С Кодом: вид, который можно сохранить или передать, например bloom speed 60 colors #102040 #f0a060.", "background": "Чёрный выключает пиксели OLED-экрана.", "colour": "Со своим цветом: например #101820."}
+    },
+    "ja": {
+      "name": "フルスクリーンの背景",
+      "description": "Apple のフルスクリーンプレーヤーの背景を、動くアートワークの代わりに単色にします。OLED 画面向けの純粋な黒、ダークグレー、曲のアートワークの暗い色、または好きな色を選べます。流体は、アートワークの色で音楽に合わせて動きます。",
+      "settings": {"background": "背景", "colour": "カスタムカラー", "fluid-style": "スタイル", "fluid-blur": "ぼかし (%)", "fluid-light": "明るさ (%)", "fluid-quality": "画質", "fluid-code": "コード", "fluid-shape": "形", "fluid-speed": "速さ (%)", "fluid-turbulence": "乱れ (%)", "fluid-viscosity": "粘り (%)", "fluid-vortex": "渦の大きさ (%)", "fluid-scale": "ひだの幅 (%)", "fluid-saturation": "色の強さ (%)", "fluid-bass": "低音の効果 (%)", "fluid-treble": "高音の効果 (%)", "fluid-relief": "立体感 (%)", "fluid-mids": "声とギターの効果 (%)", "fluid-dynamics": "静かな部分の穏やかさ (%)", "fluid-glide": "曲間の色の変化 (秒)"},
+      "options": {"Black": "黒", "Dark grey": "ダークグレー", "Song colour": "曲の色", "Fluid": "流体", "Custom": "カスタム", "Silk": "シルク", "Calm": "おだやか", "Lively": "活発", "Contour": "輪郭", "Bloom": "ブルーム", "Code": "コード", "Low": "低", "Medium": "中", "High": "高"},
+      "groups": {"Fluid background": "流体の背景", "Custom fluid": "カスタム流体"},
+      "settingDescriptions": {"fluid-style": "カスタムで下のすべてのスライダーが使えます。コードは見た目を表す文字列を受け取ります。", "fluid-quality": "高は毎秒60枚を描き、グラフィックカードの負荷が増えます。", "fluid-code": "コードのとき: 保存や共有ができる見た目。例: bloom speed 60 colors #102040 #f0a060", "background": "黒は有機ELの画素を消灯します。", "colour": "カスタムのとき: #101820 のような色。"}
+    },
+    "zh": {
+      "name": "全屏背景",
+      "description": "让 Apple 的全屏播放器使用纯色背景，而不是动态封面：适合 OLED 屏幕的纯黑、深灰、歌曲封面的深色，或自定义颜色。流体背景会以封面的颜色随音乐流动。",
+      "settings": {"background": "背景", "colour": "自定义颜色", "fluid-style": "样式", "fluid-blur": "模糊 (%)", "fluid-light": "亮度 (%)", "fluid-quality": "画质", "fluid-code": "代码", "fluid-shape": "形状", "fluid-speed": "速度 (%)", "fluid-turbulence": "湍流 (%)", "fluid-viscosity": "黏度 (%)", "fluid-vortex": "漩涡大小 (%)", "fluid-scale": "褶皱宽度 (%)", "fluid-saturation": "色彩强度 (%)", "fluid-bass": "低音效果 (%)", "fluid-treble": "高音效果 (%)", "fluid-relief": "立体感 (%)", "fluid-mids": "人声和吉他的效果 (%)", "fluid-dynamics": "安静段落的平缓程度 (%)", "fluid-glide": "歌曲间的颜色过渡（秒）"},
+      "options": {"Black": "黑色", "Dark grey": "深灰", "Song colour": "歌曲颜色", "Fluid": "流体", "Custom": "自定义", "Silk": "丝绸", "Calm": "平静", "Lively": "活跃", "Contour": "轮廓", "Bloom": "绽放", "Code": "代码", "Low": "低", "Medium": "中", "High": "高"},
+      "groups": {"Fluid background": "流体背景", "Custom fluid": "自定义流体"},
+      "settingDescriptions": {"fluid-style": "自定义会启用下方所有滑块。代码接受一段描述外观的文字。", "fluid-quality": "高画质每秒绘制 60 帧，对显卡要求更高。", "fluid-code": "选择代码时：可保存或分享的外观，例如 bloom speed 60 colors #102040 #f0a060。", "background": "黑色会关闭 OLED 屏幕的像素。", "colour": "选择自定义时：如 #101820 的颜色。"}
+    },
+    "it": {
+      "name": "Sfondo a schermo intero",
+      "description": "Il lettore a schermo intero di Apple su uno sfondo uniforme invece della copertina animata: nero puro per gli schermi OLED, grigio scuro, un colore scuro della copertina del brano o un colore a scelta. Fluido si muove con la musica, nei colori della copertina.",
+      "settings": {"background": "Sfondo", "colour": "Colore personalizzato", "fluid-style": "Stile", "fluid-blur": "Sfocatura (%)", "fluid-light": "Luce (%)", "fluid-quality": "Qualità", "fluid-code": "Codice", "fluid-shape": "Forma", "fluid-speed": "Velocità (%)", "fluid-turbulence": "Turbolenza (%)", "fluid-viscosity": "Viscosità (%)", "fluid-vortex": "Dimensione dei vortici (%)", "fluid-scale": "Larghezza delle pieghe (%)", "fluid-saturation": "Forza dei colori (%)", "fluid-bass": "Effetto dei bassi (%)", "fluid-treble": "Effetto degli alti (%)", "fluid-relief": "Rilievo (%)", "fluid-mids": "Effetto di voci e chitarre (%)", "fluid-dynamics": "Calma nelle parti tranquille (%)", "fluid-glide": "Cambio dei colori tra i brani (secondi)"},
+      "options": {"Black": "Nero", "Dark grey": "Grigio scuro", "Song colour": "Colore del brano", "Fluid": "Fluido", "Custom": "Personalizzato", "Silk": "Seta", "Calm": "Calmo", "Lively": "Vivace", "Contour": "Contorno", "Bloom": "Fioritura", "Code": "Codice", "Low": "Bassa", "Medium": "Media", "High": "Alta"},
+      "groups": {"Fluid background": "Sfondo fluido", "Custom fluid": "Fluido personalizzato"},
+      "settingDescriptions": {"fluid-style": "Personalizzato apre tutti i cursori qui sotto. Codice prende il testo di un aspetto.", "fluid-quality": "Alta disegna 60 immagini al secondo e chiede di più alla scheda grafica.", "fluid-code": "Con Codice: un aspetto da conservare o condividere, come bloom speed 60 colors #102040 #f0a060.", "background": "Il nero spegne i pixel di uno schermo OLED.", "colour": "Con Personalizzato: un colore come #101820."}
+    },
+    "ko": {
+      "name": "전체 화면 배경",
+      "description": "Apple 전체 화면 플레이어의 배경을 움직이는 커버 대신 단색으로 바꿉니다. OLED 화면을 위한 완전한 검정, 진한 회색, 곡 커버의 어두운 색, 또는 원하는 색을 고를 수 있습니다. 유체는 앨범 아트의 색으로 음악에 맞춰 움직입니다.",
+      "settings": {"background": "배경", "colour": "사용자 지정 색", "fluid-style": "스타일", "fluid-blur": "흐림 (%)", "fluid-light": "밝기 (%)", "fluid-quality": "품질", "fluid-code": "코드", "fluid-shape": "모양", "fluid-speed": "속도 (%)", "fluid-turbulence": "난류 (%)", "fluid-viscosity": "점도 (%)", "fluid-vortex": "소용돌이 크기 (%)", "fluid-scale": "주름 너비 (%)", "fluid-saturation": "색 강도 (%)", "fluid-bass": "저음 효과 (%)", "fluid-treble": "고음 효과 (%)", "fluid-relief": "입체감 (%)", "fluid-mids": "목소리와 기타 효과 (%)", "fluid-dynamics": "조용한 부분의 차분함 (%)", "fluid-glide": "곡 사이 색 변화 (초)"},
+      "options": {"Black": "검정", "Dark grey": "진한 회색", "Song colour": "곡 색상", "Fluid": "유체", "Custom": "사용자 지정", "Silk": "실크", "Calm": "차분함", "Lively": "활발함", "Contour": "윤곽", "Bloom": "블룸", "Code": "코드", "Low": "낮음", "Medium": "중간", "High": "높음"},
+      "groups": {"Fluid background": "유체 배경", "Custom fluid": "사용자 지정 유체"},
+      "settingDescriptions": {"fluid-style": "사용자 지정은 아래의 모든 슬라이더를 엽니다. 코드는 모습을 적은 글을 받습니다.", "fluid-quality": "높음은 초당 60장을 그리며 그래픽 카드를 더 씁니다.", "fluid-code": "코드일 때: 저장하거나 공유할 수 있는 모습. 예: bloom speed 60 colors #102040 #f0a060", "background": "검은색은 OLED 화면의 픽셀을 끕니다.", "colour": "사용자 지정일 때: #101820 같은 색."}
+    }
+  },
   "kitApi": "1.0",
-  "minAmpify": "1.6.2",
+  "minAmpify": "2.0.0",
   "preview": "preview.jpg",
-  "tags": [
-    "fullscreen",
-    "oled"
-  ],
+  "tags": ["fullscreen", "oled"],
   "settings": [
-    {"key": "background", "label": "Background", "type": "choice", "options": ["Black", "Dark grey", "Song colour", "Custom"], "default": "Black", "description": "Black turns the pixels of an OLED screen off."},
-    {"key": "colour", "label": "Custom colour", "type": "text", "default": "#000000", "description": "With Custom: a colour such as #101820."}
+    {"key": "background", "label": "Background", "type": "choice", "options": ["Black", "Dark grey", "Song colour", "Fluid", "Custom"], "default": "Black", "description": "Black turns the pixels of an OLED screen off."},
+    {"key": "colour", "label": "Custom colour", "type": "text", "default": "#000000", "description": "With Custom: a colour such as #101820."},
+    {"key": "fluid-style", "label": "Style", "type": "choice", "options": ["Silk", "Calm", "Lively", "Contour", "Bloom", "Custom", "Code"], "default": "Silk", "group": "Fluid background", "description": "Custom opens every slider below. Code takes the text of a look."},
+    {"key": "fluid-blur", "label": "Blur (%)", "type": "number", "min": 0, "max": 100, "default": 0, "group": "Fluid background"},
+    {"key": "fluid-light", "label": "Light (%)", "type": "number", "min": 10, "max": 100, "default": 100, "group": "Fluid background"},
+    {"key": "fluid-quality", "label": "Quality", "type": "choice", "options": ["Low", "Medium", "High"], "default": "Medium", "group": "Fluid background", "description": "High draws 60 pictures a second and asks more of the graphics card."},
+    {"key": "fluid-code", "label": "Code", "type": "text", "default": "contour speed 60 turbulence 20 scale 60", "group": "Fluid background", "description": "With Code: a look to keep or to share, such as bloom speed 60 colors #102040 #f0a060."},
+    {"key": "fluid-shape", "label": "Shape", "type": "choice", "options": ["Silk", "Contour", "Bloom"], "default": "Silk", "group": "Custom fluid"},
+    {"key": "fluid-speed", "label": "Speed (%)", "type": "number", "min": 0, "max": 300, "default": 100, "group": "Custom fluid"},
+    {"key": "fluid-turbulence", "label": "Turbulence (%)", "type": "number", "min": 0, "max": 100, "default": 0, "group": "Custom fluid"},
+    {"key": "fluid-viscosity", "label": "Viscosity (%)", "type": "number", "min": 0, "max": 100, "default": 50, "group": "Custom fluid"},
+    {"key": "fluid-vortex", "label": "Vortex size (%)", "type": "number", "min": 40, "max": 200, "default": 100, "group": "Custom fluid"},
+    {"key": "fluid-scale", "label": "Width of the folds (%)", "type": "number", "min": 40, "max": 250, "default": 100, "group": "Custom fluid"},
+    {"key": "fluid-relief", "label": "Relief (%)", "type": "number", "min": 0, "max": 200, "default": 100, "group": "Custom fluid"},
+    {"key": "fluid-saturation", "label": "Colour strength (%)", "type": "number", "min": 0, "max": 200, "default": 100, "group": "Custom fluid"},
+    {"key": "fluid-bass", "label": "Effect of the bass (%)", "type": "number", "min": 0, "max": 200, "default": 100, "group": "Custom fluid"},
+    {"key": "fluid-mids", "label": "Effect of the voices and guitars (%)", "type": "number", "min": 0, "max": 200, "default": 100, "group": "Custom fluid"},
+    {"key": "fluid-treble", "label": "Effect of the treble (%)", "type": "number", "min": 0, "max": 200, "default": 0, "group": "Custom fluid"},
+    {"key": "fluid-dynamics", "label": "Calm in quiet parts (%)", "type": "number", "min": 0, "max": 200, "default": 100, "group": "Custom fluid"},
+    {"key": "fluid-glide", "label": "Colour change between songs (seconds)", "type": "number", "min": 0, "max": 10, "default": 2, "group": "Custom fluid"}
   ]
 }

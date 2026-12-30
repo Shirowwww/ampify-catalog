@@ -184,6 +184,8 @@
         --song-width-folded: 330;
         --song-width-narrow: 330;
         --song-width-small: 210;
+        --line-inset: 250;  /* centred: the line starts under the song's names, in a bar narrower than the window */
+        --song-over-line: 200;
     }
 
     /* The song, clear of the capsule's round left end, as high as the capsule lets it: the artwork keeps its square

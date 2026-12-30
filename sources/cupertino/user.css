@@ -47,6 +47,7 @@
         /* The line runs on under the ends of the song's words and of the toggles, in the free row at the capsule's foot:
            kept between them, it was a stub in a middling window. */
         --line-inset: 200;
+        --song-over-line: 120;
     }
 
     @import "ampify:bottom-bar";
@@ -595,16 +596,6 @@ ContentControl#PaneHeaderContentBorder Button {
         margin: 0 8 0 12;
     }
 
-    /* The quality badge and the star hang from the display's top, 2 down, as the title did: they keep their place too,
-       centred on the title's line. 3 lower, they stood under it and over the times shown under the pointer. */
-    .audio-badge {
-        margin: -1 36 2 1;
-    }
-
-    .lcd > StackPanel#RightButtonsAreaGrid {
-        margin: -1 1 2 1;
-    }
-
     /* The times shown under the pointer end where the line and the star do, not 4 past them. */
     .current-time {
         margin: 0 52 0 0;
@@ -612,13 +603,6 @@ ContentControl#PaneHeaderContentBorder Button {
 
     .duration {
         margin: 0 8 0 0;
-    }
-
-    /* The artist's line stops 118 short of the display's end already, the 64 of both lines and Apple's own 54-pixel
-       column beside it, clear of the times bottom-bar puts at that end: its 32 more left a 520-pixel song 308 for the
-       artist, and a hard edge cut the last letter of a 309-pixel one. */
-    .track-artist {
-        margin: 0;
     }
 }
 
@@ -628,16 +612,6 @@ ContentControl#PaneHeaderContentBorder Button {
     .playbar {
         horizontal-alignment: stretch;
         margin: 0 var(--gap) var(--gap) calc(var(--gap) * 2);
-    }
-
-    /* The quality badge under the star, at the end of the artist's line, which stops short of it already: beside the
-       star, it took 64 from the title. The times stand on the line, out of its way. */
-    .track-line:nth-child(1) {
-        margin: 0;
-    }
-
-    .audio-badge {
-        margin: 20 0 2 1;
     }
 }
 

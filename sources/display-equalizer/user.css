@@ -38,11 +38,82 @@
     opacity: calc(0.85 * var(--setting-opacity, 100) / 100);
 }
 
+/* With the bar at the bottom the names start at the left and take the whole display, the star after them: the equalizer
+   gets its own end of it, and they stop before it. */
+@setting bar-position != Top {
+    @setting position = "Display, right" {
+        .lcd::before {
+            margin: 0 4 0 0;
+        }
+
+        .track-line:nth-child(1) {
+            margin: 0 56 0 -12;
+        }
+
+        .track-line:nth-child(2) {
+            margin: 0 56 0 0;
+        }
+    }
+}
+
+/* With the progress line under the names, a theme or Progress line can show the times at the end of the artist's line:
+   the equalizer stands beside the title only, and the artist keeps its own room. */
+@setting bar-position = Bottom {
+    @setting position = "Display, right" {
+        .lcd::before {
+            height: 18px;
+            margin: 0 4 26 0;
+        }
+
+        .track-line:nth-child(2) {
+            margin: 0 var(--times-room, 0) 0 0;
+        }
+    }
+}
+
+/* At the top, in the 54 Apple keeps free beside the artist: higher and further in, it ran behind the More button and
+   the end of a long artist. A theme that gives that room to the artist (floating-panels) gives it back. */
+@setting bar-position = Top {
+    @setting position = "Display, right" {
+        .lcd::before {
+            height: 18px;
+            vertical-alignment: bottom;
+            margin: 0 5 9 0;
+        }
+
+        .track-artist {
+            grid-column: 1;
+            grid-column-span: 1;
+            margin: 0;
+        }
+    }
+}
+
 /* A ring needs a square. */
 @setting shape = Circle {
     .lcd::before {
         width: 34px;
         height: 34px;
+    }
+
+    @setting bar-position = Top {
+        @setting position = "Display, right" {
+            .lcd::before {
+                width: 26px;
+                height: 26px;
+                margin: 0 12 5 0;
+            }
+        }
+    }
+
+    @setting bar-position = Bottom {
+        @setting position = "Display, right" {
+            .lcd::before {
+                width: 24px;
+                height: 24px;
+                margin: 0 14 22 0;
+            }
+        }
     }
 }
 
@@ -51,6 +122,13 @@
     .lcd::before {
         horizontal-alignment: left;
         margin: 0 0 0 64;
+    }
+
+    /* The names start there too with the bar at the bottom: they start after it. */
+    @setting bar-position != Top {
+        .track-lines {
+            margin: 0 0 0 6;
+        }
     }
 }
 

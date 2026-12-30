@@ -92,6 +92,14 @@
     .duration {
         visibility: visible;
     }
+
+    /* At the bottom they stand at the end of the artist's line, which stops before them. */
+    @setting bar-position = Bottom {
+        .track-line:nth-child(2),
+        .lcd:hover .track-line:nth-child(2) {
+            margin: 0 84 0 0;
+        }
+    }
 }
 
 @setting times = "Under the pointer" {

@@ -1,19 +1,30 @@
 {
   "$schema": "../../schemas/manifest.schema.json",
   "id": "keyboard-skip",
-  "name": "Skip tracks from the keyboard",
-  "version": "1.0.2",
+  "name": "Keyboard shortcuts",
+  "version": "1.1.0",
   "kind": "extension",
   "author": "Shirowwww",
-  "description": "Global shortcuts: Ctrl+Alt+Right for the next track, Ctrl+Alt+Left for the previous one.",
-  "translations": {"fr": {"name": "Changer de morceau au clavier", "description": "Raccourcis globaux : Ctrl+Alt+Droite pour le morceau suivant, Ctrl+Alt+Gauche pour le précédent."}, "de": {"name": "Titel per Tastatur wechseln", "description": "Globale Tastenkürzel: Strg+Alt+Rechts für den nächsten Titel, Strg+Alt+Links für den vorherigen."}, "es": {"name": "Cambiar de canción con el teclado", "description": "Atajos globales: Ctrl+Alt+Derecha para la canción siguiente, Ctrl+Alt+Izquierda para la anterior."}, "pt": {"name": "Trocar de faixa pelo teclado", "description": "Atalhos globais: Ctrl+Alt+Direita para a próxima faixa, Ctrl+Alt+Esquerda para a anterior."}, "ru": {"name": "Переключение треков с клавиатуры", "description": "Глобальные сочетания клавиш: Ctrl+Alt+Вправо — следующий трек, Ctrl+Alt+Влево — предыдущий."}, "ja": {"name": "キーボードで曲をスキップ", "description": "グローバルショートカット：Ctrl+Alt+→ で次の曲、Ctrl+Alt+← で前の曲。"}, "zh": {"name": "用键盘切换歌曲", "description": "全局快捷键：Ctrl+Alt+向右键切换到下一首，Ctrl+Alt+向左键切换到上一首。"}, "it": {"name": "Cambia brano con la tastiera", "description": "Scorciatoie globali: Ctrl+Alt+Destra per il brano successivo, Ctrl+Alt+Sinistra per il precedente."}, "ko": {"name": "키보드로 곡 넘기기", "description": "전역 단축키입니다. Ctrl+Alt+오른쪽은 다음 곡, Ctrl+Alt+왼쪽은 이전 곡입니다."}},
+  "description": "Control the music from any program with the keys you choose: next and previous track, play and pause, volume, mute, mini player.",
+  "translations": {"fr": {"name": "Raccourcis clavier", "description": "Commandez la musique depuis n'importe quel programme avec les touches de votre choix : morceau suivant ou précédent, lecture et pause, volume, muet, mini-lecteur.", "settings": {"next": "Morceau suivant", "previous": "Morceau précédent", "play-pause": "Lecture ou pause", "volume-up": "Monter le volume", "volume-down": "Baisser le volume", "mute": "Couper le son", "mini-player": "Mini-lecteur"}}, "de": {"name": "Tastenkürzel", "description": "Steuern Sie die Musik aus jedem Programm mit Tasten Ihrer Wahl: nächster und vorheriger Titel, Wiedergabe und Pause, Lautstärke, Stummschalten, Mini-Player.", "settings": {"next": "Nächster Titel", "previous": "Vorheriger Titel", "play-pause": "Wiedergabe oder Pause", "volume-up": "Lauter", "volume-down": "Leiser", "mute": "Stummschalten", "mini-player": "Mini-Player"}}, "es": {"name": "Atajos de teclado", "description": "Controla la música desde cualquier programa con las teclas que elijas: canción siguiente y anterior, reproducir y pausar, volumen, silencio, minirreproductor.", "settings": {"next": "Canción siguiente", "previous": "Canción anterior", "play-pause": "Reproducir o pausar", "volume-up": "Subir el volumen", "volume-down": "Bajar el volumen", "mute": "Silenciar", "mini-player": "Minirreproductor"}}, "pt": {"name": "Atalhos de teclado", "description": "Controle a música a partir de qualquer programa com as teclas que escolher: faixa seguinte e anterior, reproduzir e pausar, volume, sem som, mini leitor.", "settings": {"next": "Próxima faixa", "previous": "Faixa anterior", "play-pause": "Reproduzir ou pausar", "volume-up": "Aumentar o volume", "volume-down": "Baixar o volume", "mute": "Tirar o som", "mini-player": "Mini leitor"}}, "ru": {"name": "Сочетания клавиш", "description": "Управляйте музыкой из любой программы выбранными клавишами: следующий и предыдущий трек, воспроизведение и пауза, громкость, звук, мини-плеер.", "settings": {"next": "Следующий трек", "previous": "Предыдущий трек", "play-pause": "Воспроизведение или пауза", "volume-up": "Громче", "volume-down": "Тише", "mute": "Выключить звук", "mini-player": "Мини-плеер"}}, "ja": {"name": "キーボードショートカット", "description": "好きなキーで、どのアプリからでも音楽を操作できます。次の曲と前の曲、再生と一時停止、音量、消音、ミニプレーヤー。", "settings": {"next": "次の曲", "previous": "前の曲", "play-pause": "再生または一時停止", "volume-up": "音量を上げる", "volume-down": "音量を下げる", "mute": "消音", "mini-player": "ミニプレーヤー"}}, "zh": {"name": "键盘快捷键", "description": "用你选择的按键在任何程序中控制音乐：下一首、上一首、播放和暂停、音量、静音、迷你播放器。", "settings": {"next": "下一首", "previous": "上一首", "play-pause": "播放或暂停", "volume-up": "调高音量", "volume-down": "调低音量", "mute": "静音", "mini-player": "迷你播放器"}}, "it": {"name": "Scorciatoie da tastiera", "description": "Controlla la musica da qualsiasi programma con i tasti che scegli: brano successivo e precedente, riproduzione e pausa, volume, muto, mini player.", "settings": {"next": "Brano successivo", "previous": "Brano precedente", "play-pause": "Riproduci o metti in pausa", "volume-up": "Alza il volume", "volume-down": "Abbassa il volume", "mute": "Disattiva l'audio", "mini-player": "Mini player"}}, "ko": {"name": "키보드 단축키", "description": "원하는 키로 어떤 프로그램에서든 음악을 조작하세요. 다음 곡과 이전 곡, 재생과 일시정지, 음량, 음소거, 미니 플레이어.", "settings": {"next": "다음 곡", "previous": "이전 곡", "play-pause": "재생 또는 일시정지", "volume-up": "음량 높이기", "volume-down": "음량 낮추기", "mute": "음소거", "mini-player": "미니 플레이어"}}},
   "kitApi": "1.0",
-  "minAmpify": "1.3.0",
+  "minAmpify": "2.0.0",
   "preview": "preview.jpg",
   "main": "main.js",
   "permissions": [
     "player.control",
-    "ui.keyboard"
+    "player.read",
+    "ui.keyboard",
+    "ui.fullscreen"
+  ],
+  "settings": [
+    {"key": "next", "label": "Next track", "type": "shortcut", "default": "Ctrl+Alt+Right"},
+    {"key": "previous", "label": "Previous track", "type": "shortcut", "default": "Ctrl+Alt+Left"},
+    {"key": "play-pause", "label": "Play or pause", "type": "shortcut", "default": ""},
+    {"key": "volume-up", "label": "Volume up", "type": "shortcut", "default": ""},
+    {"key": "volume-down", "label": "Volume down", "type": "shortcut", "default": ""},
+    {"key": "mute", "label": "Mute", "type": "shortcut", "default": ""},
+    {"key": "mini-player", "label": "Mini player", "type": "shortcut", "default": ""}
   ],
   "tags": ["keyboard", "shortcuts"]
 }

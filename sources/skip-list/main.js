@@ -158,13 +158,16 @@ function save() {
   watchers.forEach((watcher) => watcher());
 }
 
-const sameEntry = (a, b) => plain(a.name) === plain(b.name) && plain(a.artist) === plain(b.artist)
-  && (a.kind || "") === (b.kind || "") && (a.id || "") === (b.id || "");
+// The same text for two entries that are the same one.
+const identity = (entry) => JSON.stringify([plain(entry.name), plain(entry.artist), entry.kind || "", entry.id || ""]);
+
+// By characters: a cut in the middle of an emoji leaves half of it, which the storage and the interface refuse.
+const cut = (text) => Array.from(text.trim()).slice(0, MAX_NAME).join("");
 
 // A clean entry, or null: the name must be a text, an artist a text if given; an unknown kind or a bad id is dropped.
 function makeEntry(name, artist, kind, id) {
   if (typeof name !== "string" || (artist !== undefined && typeof artist !== "string")) return null;
-  const entry = { name: name.trim().slice(0, MAX_NAME), artist: (artist || "").trim().slice(0, MAX_NAME) };
+  const entry = { name: cut(name), artist: cut(artist || "") };
   if (!plain(entry.name)) return null;
   const catalogId = typeof id === "number" ? String(id) : id;
   return {
@@ -176,7 +179,9 @@ function makeEntry(name, artist, kind, id) {
 
 function add(name, artist = "", item = null) {
   const entry = makeEntry(String(name || ""), String(artist || ""), item && item.kind, item && item.id);
-  if (!entry || entries.some((known) => sameEntry(known, entry))) return false;
+  if (!entry) return false;
+  const added = identity(entry);
+  if (entries.some((known) => identity(known) === added)) return false;
   entries = [...entries, entry].slice(-MAX_ENTRIES);
   save();
   return true;
@@ -197,11 +202,14 @@ function parseList(text) {
 function mergeImport(text) {
   const parsed = parseList(String(text || ""));
   if (parsed.error) return parsed;
+  // Read once each: compared two by two, 500 entries took longer than Ampify lets a click last.
+  const known = new Set(entries.map(identity));
   let merged = entries;
   let added = 0;
   for (const raw of parsed.list) {
     const entry = raw && typeof raw === "object" && !Array.isArray(raw) ? makeEntry(raw.name, raw.artist, raw.kind, raw.id) : null;
-    if (!entry || merged.length >= MAX_ENTRIES || merged.some((known) => sameEntry(known, entry))) continue;
+    if (!entry || merged.length >= MAX_ENTRIES || known.has(identity(entry))) continue;
+    known.add(identity(entry));
     merged = [...merged, entry];
     added += 1;
   }

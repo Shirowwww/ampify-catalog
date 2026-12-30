@@ -97,8 +97,14 @@
     }
 }
 @setting bar-position = Centred {
+    :root {
+        --song-over-line: 200;  /* no box around the song: a long title runs on over the line's start */
+        --line-scale: 1;
+    }
+
     .lcd {
         background: transparent;
+        border-width: 0;
     }
 }
 

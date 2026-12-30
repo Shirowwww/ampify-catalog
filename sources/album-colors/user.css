@@ -222,10 +222,12 @@
    slow, blurred, moving wash), faint behind the pages and the playback bar, which turn see-through for it. The window's
    own colour (the theme's, or Apple Music's dark or light background) shows through it, so the text above stays
    readable. It is the window's ::before, the one layer under everything: a ::after would lie over the whole window and
-   veil it. An Ampify without `content: immersion` keeps the line before: the song's artwork, still. */
+   veil it. An Ampify without `content: immersion` keeps the line before: the song's artwork, still. A see-through window
+   (Fluent's, on Windows' material) gives its solid colour as --window-base: over nothing, the pages' glass kept the grey
+   of the theme before. */
 @setting moving-background {
     .window {
-        background: var(--window-background, $SolidBackgroundFillColorBaseBrush);
+        background: var(--window-base, var(--window-background, $SolidBackgroundFillColorBaseBrush));
     }
 
     .window::before {
@@ -280,6 +282,30 @@
             .playbar {
                 backdrop: var(--light-pane, var(--glass-light, var(--glass, acrylic(#FFF3F3F5, 0.6))));
             }
+        }
+    }
+
+    :root {
+        --popup-background: light-dark(none, var(--art-surface, none));
+        /* A theme's solid cards were blocks of another colour on the artwork: a light veil takes its tint. */
+        --card-background: light-dark(#80FFFFFF, #14FFFFFF);
+    }
+
+    /* What opens over the moving artwork, in the artwork's own dark colour: in the theme's flat one, it was a grey block
+       on a coloured page. A light scheme keeps the theme's light surfaces, for its dark text. */
+    @media (prefers-color-scheme: dark) {
+        .dialog,
+        .menu,
+        .flyout {
+            background: var(--art-surface, $CardBackgroundFillColorDefaultBrush);
+        }
+
+        .dialog-body {
+            background: transparent;
+        }
+
+        .dialog-buttons {
+            background: #40000000;
         }
     }
 

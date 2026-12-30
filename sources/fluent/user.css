@@ -18,6 +18,7 @@
     --font-body: "Segoe UI Variable Text";
     --window-material: mica;
     --window-background: transparent;
+    --window-base: $SolidBackgroundFillColorBaseBrush;
     --panel-background: var(--spice-layer);
     --artist-foot: $SolidBackgroundFillColorBaseBrush;
     --band-background: var(--spice-band);
@@ -30,17 +31,9 @@
     /* The floating bar: as high as Windows' player keeps its own, and the room the cards leave under them for it. */
     --bar-height: 84;
     --bar-room: calc(84 + 10 * 2);
-    /* The song's room on the bar, at each width step: wide enough for long titles, and what keeps the progress line
-       short, centred under the buttons (bottom-bar and centre-bar read these). */
-    --song-width: 470;
-    --song-width-medium: 410;
-    --song-width-folded: 350;
-    --song-width-narrow: 300;
-    --song-width-small: 240;
-    /* Centred: the song gets more of a wide bar than centre-bar's 400, and the line under the buttons stays a
-       Windows player's short one rather than spanning most of the window. */
-    --song-width-centred: 540;
-    --song-width-centred-medium: 440;
+    /* Centred: the display has no box, so a long title runs on over the line's start, up to the buttons. */
+    --song-over-line: 200;
+    --line-scale: 1;
     /* Windows' timings: a fade or a press settles in well under a fifth of a second. */
     --fade: 120ms;
     /* The play button, the progress and the volume: Windows' accent, or the artwork's colour (the setting). */

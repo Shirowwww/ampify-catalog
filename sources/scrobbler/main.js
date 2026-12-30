@@ -313,9 +313,9 @@ function flush() {
         Ampify.log("Last.fm did not accept the play (code " + answer.status + "), trying again in 5 minutes");
         return;
       }
-      const rest = Ampify.storage.get("pending", []);
-      rest.shift();
-      Ampify.storage.set("pending", rest);
+      // Not the first of the list: with the list full, a play counted meanwhile took this one out already.
+      const isSent = (waiting) => waiting.timestamp === play.timestamp && waiting.track === play.track;
+      Ampify.storage.set("pending", Ampify.storage.get("pending", []).filter((waiting) => !isSent(waiting)));
       flush();
     },
     // A request Ampify refused (too many at once, a refused address) must not stop the later sends.

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/manifest.schema.json",
   "id": "artist-backdrop",
   "name": "Artist backdrop",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "kind": "snippet",
   "author": "Shirowwww",
   "description": "Blurs and darkens the large picture behind an artist's page so the text on it reads clearly, with a blur of its own for ordinary pages (a photo and a round portrait) and for featured ones made full screen (Eminem, The Weeknd).",

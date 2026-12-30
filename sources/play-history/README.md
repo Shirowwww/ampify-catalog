@@ -7,8 +7,10 @@ one.
 
 - Every song played on this PC, newest first and grouped by day, whatever started it: an album, a playlist or a
   station.
-- Its cover, title, artist, album and the time it started. A click opens the song in Apple Music.
-- Thirty songs per page; the list keeps the last 1,000 plays. "Clear the history" empties it (click twice).
+- Its cover, title, artist, album and the time it started. A click opens the song in Apple Music, and "+" plays it right
+  after the current one.
+- A search through the whole list, by title, artist or album.
+- The list keeps the last 1,000 plays. "Clear the history" empties it (click twice).
 
 ## How it counts
 

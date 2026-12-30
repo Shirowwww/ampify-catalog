@@ -60,7 +60,7 @@ function SpeedPopup() {
       key: String(value), label: shown(value), variant: value === rate ? "primary" : "secondary",
       onClick: () => choose(value) }))),
     canChoosePitch && h(Toggle, { label: t("pitch"), value: keepPitch, onChange: choosePitch }),
-    h(Button, { label: t("normal"), variant: "tertiary", disabled: rate === 1, onClick: () => choose(1) }));
+    h(Button, { label: t("normal"), disabled: rate === 1, onClick: () => choose(1) }));
 }
 
 const root = Ampify.ReactDOM.createRoot("popup:" + POPUP);

@@ -2,52 +2,64 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "bookmarks",
   "name": "Bookmarks",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "kind": "extension",
   "author": "Shirowwww",
   "description": "Save songs, albums, artists and playlists from the context menu, or the exact moment of the song playing from the playback bar, like Spicetify's bookmark.js. Come back to them from the main menu.",
   "translations": {
     "fr": {
       "name": "Signets",
-      "description": "Gardez des morceaux, albums, artistes et playlists depuis le menu contextuel, ou l'instant exact du morceau en cours depuis la barre de lecture, comme bookmark.js sur Spicetify. Retrouvez-les depuis le menu principal."
+      "description": "Gardez des morceaux, albums, artistes et playlists depuis le menu contextuel, ou l'instant exact du morceau en cours depuis la barre de lecture, comme bookmark.js sur Spicetify. Retrouvez-les depuis le menu principal.",
+      "settings": { "sidebar": "Afficher les signets dans la barre latérale" }
     },
     "de": {
       "name": "Lesezeichen",
-      "description": "Titel, Alben, Künstler und Playlists über das Kontextmenü merken oder per Wiedergabeleiste die genaue Stelle des laufenden Titels, wie bookmark.js in Spicetify. Im Hauptmenü wieder aufrufen."
+      "description": "Titel, Alben, Künstler und Playlists über das Kontextmenü merken oder per Wiedergabeleiste die genaue Stelle des laufenden Titels, wie bookmark.js in Spicetify. Im Hauptmenü wieder aufrufen.",
+      "settings": { "sidebar": "Lesezeichen in der Seitenleiste anzeigen" }
     },
     "es": {
       "name": "Marcadores",
-      "description": "Guarda canciones, álbumes, artistas y listas desde el menú contextual, o el momento exacto de la canción que suena desde la barra de reproducción, como bookmark.js en Spicetify. Vuelve a ellos desde el menú principal."
+      "description": "Guarda canciones, álbumes, artistas y listas desde el menú contextual, o el momento exacto de la canción que suena desde la barra de reproducción, como bookmark.js en Spicetify. Vuelve a ellos desde el menú principal.",
+      "settings": { "sidebar": "Mostrar los marcadores en la barra lateral" }
     },
     "pt": {
       "name": "Marcadores",
-      "description": "Guarde músicas, álbuns, artistas e playlists pelo menu de contexto, ou o momento exato da música que toca pela barra de reprodução, como o bookmark.js no Spicetify. Volte a eles pelo menu principal."
+      "description": "Guarde músicas, álbuns, artistas e playlists pelo menu de contexto, ou o momento exato da música que toca pela barra de reprodução, como o bookmark.js no Spicetify. Volte a eles pelo menu principal.",
+      "settings": { "sidebar": "Mostrar os marcadores na barra lateral" }
     },
     "ru": {
       "name": "Закладки",
-      "description": "Сохраняйте треки, альбомы, исполнителей и плейлисты из контекстного меню, а точный момент играющего трека — с панели воспроизведения, как bookmark.js в Spicetify. Возвращайтесь к ним из главного меню."
+      "description": "Сохраняйте треки, альбомы, исполнителей и плейлисты из контекстного меню, а точный момент играющего трека — с панели воспроизведения, как bookmark.js в Spicetify. Возвращайтесь к ним из главного меню.",
+      "settings": { "sidebar": "Показывать закладки на боковой панели" }
     },
     "ja": {
       "name": "ブックマーク",
-      "description": "Spicetify の bookmark.js のように、曲・アルバム・アーティスト・プレイリストをコンテキストメニューから、再生中の曲の正確な位置を再生バーから保存できます。メインメニューからいつでも開けます。"
+      "description": "Spicetify の bookmark.js のように、曲・アルバム・アーティスト・プレイリストをコンテキストメニューから、再生中の曲の正確な位置を再生バーから保存できます。メインメニューからいつでも開けます。",
+      "settings": { "sidebar": "サイドバーにブックマークを表示" }
     },
     "zh": {
       "name": "书签",
-      "description": "像 Spicetify 的 bookmark.js 一样，可从右键菜单收藏歌曲、专辑、艺术家和播放列表，也可从播放栏记下当前歌曲的确切时刻。之后在主菜单中回到它们。"
+      "description": "像 Spicetify 的 bookmark.js 一样，可从右键菜单收藏歌曲、专辑、艺术家和播放列表，也可从播放栏记下当前歌曲的确切时刻。之后在主菜单中回到它们。",
+      "settings": { "sidebar": "在侧边栏显示书签" }
     },
     "it": {
       "name": "Segnalibri",
-      "description": "Salva brani, album, artisti e playlist dal menu contestuale, o l'istante esatto del brano in riproduzione dalla barra di riproduzione, come bookmark.js di Spicetify. Ritrovali dal menu principale."
+      "description": "Salva brani, album, artisti e playlist dal menu contestuale, o l'istante esatto del brano in riproduzione dalla barra di riproduzione, come bookmark.js di Spicetify. Ritrovali dal menu principale.",
+      "settings": { "sidebar": "Mostra i segnalibri nella barra laterale" }
     },
     "ko": {
       "name": "북마크",
-      "description": "Spicetify의 bookmark.js처럼 컨텍스트 메뉴에서 곡, 앨범, 아티스트, 플레이리스트를 저장하거나, 재생 바에서 재생 중인 곡의 정확한 시점을 저장합니다. 저장한 항목은 메인 메뉴에서 다시 열 수 있습니다."
+      "description": "Spicetify의 bookmark.js처럼 컨텍스트 메뉴에서 곡, 앨범, 아티스트, 플레이리스트를 저장하거나, 재생 바에서 재생 중인 곡의 정확한 시점을 저장합니다. 저장한 항목은 메인 메뉴에서 다시 열 수 있습니다.",
+      "settings": { "sidebar": "사이드바에 북마크 표시" }
     }
   },
   "tags": ["bookmark", "library"],
   "preview": "preview.jpg",
   "kitApi": "1.0",
-  "minAmpify": "1.3.0",
+  "minAmpify": "2.0.0",
   "main": "main.js",
-  "permissions": ["player.read", "player.control", "storage", "ui.menu", "ui.playbar", "ui.popup", "network:music.apple.com"]
+  "settings": [
+    { "key": "sidebar", "label": "Show the bookmarks in the sidebar", "type": "toggle", "default": true }
+  ],
+  "permissions": ["player.read", "player.control", "storage", "ui.menu", "ui.playbar", "ui.popup", "ui.sidebar", "network:music.apple.com"]
 }

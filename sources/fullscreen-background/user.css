@@ -1,5 +1,6 @@
 /* Full-screen background: Apple's full-screen player on a background of one's own instead of its moving artwork.
    Black turns the pixels of an OLED screen off; Song colour takes a dark colour of the artwork and follows each song;
+   Fluid draws folds of its colours that move with the music, in the style of one's choice;
    Custom takes the colour typed in the settings. The artwork, lyrics and buttons stay as they are. */
 
 /* Apple paints the moving artwork in its own layer over the grey root grid of the page: fade the one, paint the other. */
@@ -23,6 +24,79 @@
     .fullscreen-player > Grid {
         background: var(--art-3, #1C1C1E);
         transition: background 400ms;
+    }
+}
+
+/* Folds in the artwork's own colours, bent by the bass and the mids; plain black where Ampify cannot draw them. They are
+   as light as the artwork: a soft shade behind the text and the buttons keeps them readable. */
+@setting background = Fluid {
+    .fullscreen-player > Grid {
+        background: #000000;
+    }
+    .fullscreen-player > Grid::before {
+        content: fluid(blur var(--setting-fluid-blur) light var(--setting-fluid-light) quality var(--setting-fluid-quality));
+    }
+    @setting fluid-style = Calm {
+        .fullscreen-player > Grid::before {
+            content: fluid(silk speed 55 viscosity 75 vortex 140 bass 40 mids 60 scale 140 relief 70
+                           blur var(--setting-fluid-blur) light var(--setting-fluid-light) quality var(--setting-fluid-quality));
+        }
+    }
+    @setting fluid-style = Lively {
+        .fullscreen-player > Grid::before {
+            content: fluid(silk speed 140 turbulence 15 viscosity 35 bass 150 mids 130 treble 40
+                           blur var(--setting-fluid-blur) light var(--setting-fluid-light) quality var(--setting-fluid-quality));
+        }
+    }
+    @setting fluid-style = Contour {
+        .fullscreen-player > Grid::before {
+            content: fluid(contour
+                           blur var(--setting-fluid-blur) light var(--setting-fluid-light) quality var(--setting-fluid-quality));
+        }
+    }
+    @setting fluid-style = Bloom {
+        .fullscreen-player > Grid::before {
+            content: fluid(bloom speed 80 vortex 140
+                           blur var(--setting-fluid-blur) light var(--setting-fluid-light) quality var(--setting-fluid-quality));
+        }
+    }
+    @setting fluid-style = Custom {
+        .fullscreen-player > Grid::before {
+            content: fluid(var(--setting-fluid-shape) speed var(--setting-fluid-speed) turbulence var(--setting-fluid-turbulence)
+                           viscosity var(--setting-fluid-viscosity) vortex var(--setting-fluid-vortex) scale var(--setting-fluid-scale)
+                           saturation var(--setting-fluid-saturation) relief var(--setting-fluid-relief)
+                           bass var(--setting-fluid-bass) mids var(--setting-fluid-mids) treble var(--setting-fluid-treble)
+                           dynamics var(--setting-fluid-dynamics) glide var(--setting-fluid-glide)
+                           blur var(--setting-fluid-blur) light var(--setting-fluid-light) quality var(--setting-fluid-quality));
+        }
+    }
+    /* A text that does not read leaves the usual look. What it says of the light or the blur wins over the settings. */
+    @setting fluid-style = Code {
+        .fullscreen-player > Grid::before {
+            content: fluid(blur var(--setting-fluid-blur) light var(--setting-fluid-light) quality var(--setting-fluid-quality)
+                           var(--setting-fluid-code));
+        }
+    }
+    /* Behind the title, the progress and the buttons. */
+    FullScreenPlayerView Grid#MainContent::before {
+        content: url("images/shade.png") fill;
+        height: 380px;
+        vertical-alignment: bottom;
+        margin: 0 -170 -110 -170;
+    }
+    /* Behind the buttons of the corner. */
+    FullScreenPlayerView Grid#MainGrid::before {
+        content: url("images/shade.png") fill;
+        width: 250px;
+        height: 150px;
+        horizontal-alignment: right;
+        vertical-alignment: top;
+        margin: -45 -65 0 0;
+    }
+    /* Behind the lyrics. */
+    FullScreenPlayerView KaraokeLyricsView > Grid::before {
+        content: url("images/shade.png") fill;
+        margin: -60 -120 -60 -210;
     }
 }
 
