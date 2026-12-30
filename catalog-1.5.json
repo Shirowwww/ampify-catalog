@@ -14818,7 +14818,8 @@
         "player.read",
         "audio.analyze"
       ],
-      "minAmpify": "2.0.0"
+      "minAmpify": "2.0.0",
+      "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/vitreous-1.7.0/vitreous-1.7.0.zip"
     },
     {
       "id": "volume-percentage",
