@@ -174,7 +174,8 @@
             "player.control",
             "ui.playbar"
           ],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/ab-loop-1.1.1/ab-loop-1.1.1.zip"
         }
       ]
     },
@@ -232,7 +233,8 @@
         "ui.panel",
         "ui.playbar"
       ],
-      "minAmpify": "1.6.8"
+      "minAmpify": "1.6.8",
+      "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/airplay-remote-0.1.0/airplay-remote-0.1.0.zip"
     },
     {
       "id": "album-colors",
@@ -895,7 +897,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/album-colors-1.2.10.zip",
           "sha256": "723ffdb9c009f57c517e828da723bcac1fd6f23c7a117c5cfb5b63e954f92ac5",
           "permissions": [],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/album-colors-1.2.10/album-colors-1.2.10.zip"
         }
       ]
     },
@@ -1217,7 +1220,8 @@
             "network:amp-api.music.apple.com",
             "network:mvod.itunes.apple.com"
           ],
-          "minAmpify": "1.6.2"
+          "minAmpify": "1.6.2",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/animated-cover-1.2.1/animated-cover-1.2.1.zip"
         }
       ]
     },
@@ -1387,7 +1391,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artist-backdrop-1.1.1.zip",
           "sha256": "8a9bbc6cfedacc743991eb6859d9903d0b7fc8cd12bcee1b38796418805d3608",
           "permissions": [],
-          "minAmpify": "1.4.0"
+          "minAmpify": "1.4.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/artist-backdrop-1.1.1/artist-backdrop-1.1.1.zip"
         }
       ]
     },
@@ -1902,7 +1907,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artwork-1.5.2.zip",
           "sha256": "fc1d1785d54e0344453d1bce244cb8d4c621a27447c35d4f075d9946aad4c85d",
           "permissions": [],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/artwork-1.5.2/artwork-1.5.2.zip"
         }
       ]
     },
@@ -2016,7 +2022,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artwork-beat-1.1.0.zip",
           "sha256": "675a218f8c1e88a9c4662fa0ba631cc2692bc7901fcc906524ad2a3a861480b0",
           "permissions": [],
-          "minAmpify": "1.8.8"
+          "minAmpify": "1.8.8",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/artwork-beat-1.1.0/artwork-beat-1.1.0.zip"
         }
       ]
     },
@@ -2242,7 +2249,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/artwork-filters-1.0.3.zip",
           "sha256": "afd8d019b2f0833bd0a6fd12f9047f46d8292400bb9ea00716b6948a58bd7b54",
           "permissions": [],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/artwork-filters-1.0.3/artwork-filters-1.0.3.zip"
         }
       ]
     },
@@ -2320,7 +2328,8 @@
           "permissions": [
             "audio.analyze"
           ],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/audio-meter-1.0.1/audio-meter-1.0.1.zip"
         }
       ]
     },
@@ -3291,7 +3300,8 @@
             "network:amp-api.music.apple.com",
             "network:music.apple.com"
           ],
-          "minAmpify": "1.9.3"
+          "minAmpify": "1.9.3",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/automix-1.6.3/automix-1.6.3.zip"
         }
       ]
     },
@@ -3605,7 +3615,8 @@
             "ui.sidebar",
             "network:music.apple.com"
           ],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/bookmarks-1.1.0/bookmarks-1.1.0.zip"
         }
       ]
     },
@@ -4188,7 +4199,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cinema-1.4.4.zip",
           "sha256": "63a68b86f07d959635557abc70c31655a0c4754b55d4836308c3f16dae78ef7d",
           "permissions": [],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/cinema-1.4.4/cinema-1.4.4.zip"
         }
       ]
     },
@@ -4314,7 +4326,8 @@
             "ui.keyboard",
             "ui.menu"
           ],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/copy-link-1.0.2/copy-link-1.0.2.zip"
         }
       ]
     },
@@ -4664,7 +4677,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cosy-1.3.1.zip",
           "sha256": "9ed8f8ad6a6c82c585bfbc02d9cdde172fd7c88d2595ee6558e58308bfaccae5",
           "permissions": [],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/cosy-1.3.1/cosy-1.3.1.zip"
         }
       ]
     },
@@ -5197,7 +5211,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/cupertino-1.3.4.zip",
           "sha256": "eb51909633b5b58f2898c3375ddc5df482265a1348dc5d704ef1546a1b934b2e",
           "permissions": [],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/cupertino-1.3.4/cupertino-1.3.4.zip"
         }
       ]
     },
@@ -5470,7 +5485,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/declutter-1.3.3.zip",
           "sha256": "58b65217cadc6c67760d41ace8da4df697155902053a9003eccef4e88d1d1b49",
           "permissions": [],
-          "minAmpify": "1.3.2"
+          "minAmpify": "1.3.2",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/declutter-1.3.3/declutter-1.3.3.zip"
         }
       ]
     },
@@ -6289,7 +6305,8 @@
             "network:x0.at",
             "network:litterbox.catbox.moe"
           ],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/discord-presence-1.2.6/discord-presence-1.2.6.zip"
         }
       ]
     },
@@ -6618,7 +6635,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/display-equalizer-1.2.4.zip",
           "sha256": "3823a169c86c47fd47c15345de71082bced6a579e567eced679cae4039231e1c",
           "permissions": [],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/display-equalizer-1.2.4/display-equalizer-1.2.4.zip"
         }
       ]
     },
@@ -6731,7 +6749,8 @@
             "player.read",
             "player.control"
           ],
-          "minAmpify": "1.8.8"
+          "minAmpify": "1.8.8",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/explicit-filter-1.1.0/explicit-filter-1.1.0.zip"
         }
       ]
     },
@@ -7432,7 +7451,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fluent-2.2.4.zip",
           "sha256": "4932bbcb8abf66ee2e541c4679e4bb57998a0aaf84192c8ab929f9662011baea",
           "permissions": [],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/fluent-2.2.4/fluent-2.2.4.zip"
         }
       ]
     },
@@ -7602,7 +7622,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/fullscreen-background-1.1.0.zip",
           "sha256": "1eefc9acaa0175062f24cdcbe1f410e4670a97517dd7e8df672f52d66c005d6b",
           "permissions": [],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/fullscreen-background-1.1.0/fullscreen-background-1.1.0.zip"
         }
       ]
     },
@@ -8126,7 +8147,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/glass-1.7.2.zip",
           "sha256": "e33b51684f4e2dde9c620b9c2de4bff13aa129b35e62c57be231b257e98ae43c",
           "permissions": [],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/glass-1.7.2/glass-1.7.2.zip"
         }
       ]
     },
@@ -8525,7 +8547,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/greenroom-1.5.1.zip",
           "sha256": "e5cc69ea700a0ff3e54cecc13a376104689093dabec5f53bf394bf6b57cfb2cb",
           "permissions": [],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/greenroom-1.5.1/greenroom-1.5.1.zip"
         }
       ]
     },
@@ -8544,7 +8567,8 @@
         "player.read",
         "audio.analyze"
       ],
-      "minAmpify": "1.8.8"
+      "minAmpify": "1.8.8",
+      "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/hazy-glass-native-1.7.2/hazy-glass-native-1.7.2.zip"
     },
     {
       "id": "hello-extension",
@@ -8651,7 +8675,8 @@
           "permissions": [
             "storage"
           ],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/hello-extension-1.0.1/hello-extension-1.0.1.zip"
         }
       ]
     },
@@ -8763,7 +8788,8 @@
             "player.read",
             "ui.playbar"
           ],
-          "minAmpify": "1.5.9"
+          "minAmpify": "1.5.9",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/hi-res-badge-1.0.1/hi-res-badge-1.0.1.zip"
         }
       ]
     },
@@ -8820,7 +8846,8 @@
         "player.read",
         "ui.playbar"
       ],
-      "minAmpify": "1.3.0"
+      "minAmpify": "1.3.0",
+      "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/hover-time-1.0.1/hover-time-1.0.1.zip"
     },
     {
       "id": "keyboard-skip",
@@ -9049,7 +9076,8 @@
             "ui.keyboard",
             "ui.fullscreen"
           ],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/keyboard-skip-1.1.0/keyboard-skip-1.1.0.zip"
         }
       ]
     },
@@ -9265,7 +9293,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/large-album-artwork-1.1.2.zip",
           "sha256": "4a5a0161acf616f1bf0e4085bbd97822f5275eabb54ef713daa945758eaac95e",
           "permissions": [],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/large-album-artwork-1.1.2/large-album-artwork-1.1.2.zip"
         }
       ]
     },
@@ -9645,7 +9674,8 @@
             "network:itunes.apple.com",
             "network:music.apple.com"
           ],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/listening-stats-1.2.0/listening-stats-1.2.0.zip"
         }
       ]
     },
@@ -9932,7 +9962,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/lyrics-style-1.2.0.zip",
           "sha256": "fc324e1c49dd676bf20002c95a4fc984c82ec77d7ce5f994b766be9b217e3352",
           "permissions": [],
-          "minAmpify": "1.3.4"
+          "minAmpify": "1.3.4",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/lyrics-style-1.2.0/lyrics-style-1.2.0.zip"
         }
       ]
     },
@@ -10055,7 +10086,8 @@
             "ui.fullscreen",
             "ui.keyboard"
           ],
-          "minAmpify": "1.6.2"
+          "minAmpify": "1.6.2",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/mini-player-1.1.0/mini-player-1.1.0.zip"
         }
       ]
     },
@@ -10225,7 +10257,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/minimal-fullscreen-1.0.4.zip",
           "sha256": "a265f81522936388894a65fe4863025bda1493e6062bc7daa5180b727fd6fca4",
           "permissions": [],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/minimal-fullscreen-1.0.4/minimal-fullscreen-1.0.4.zip"
         }
       ]
     },
@@ -10283,7 +10316,8 @@
       "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/minimal-mini-player-1.0.0.zip",
       "sha256": "e8d21ef39291a1e0f7f494e4eafba4d20e07a1652f1de18283bb5b4c96b2a057",
       "permissions": [],
-      "minAmpify": "1.6.0"
+      "minAmpify": "1.6.0",
+      "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/minimal-mini-player-1.0.0/minimal-mini-player-1.0.0.zip"
     },
     {
       "id": "new-releases",
@@ -10589,7 +10623,8 @@
             "network:itunes.apple.com",
             "network:music.apple.com"
           ],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/new-releases-1.1.0/new-releases-1.1.0.zip"
         }
       ]
     },
@@ -10646,7 +10681,8 @@
         "ui.fullscreen",
         "ui.playbar"
       ],
-      "minAmpify": "1.3.0"
+      "minAmpify": "1.3.0",
+      "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/now-playing-1.0.2/now-playing-1.0.2.zip"
     },
     {
       "id": "palettes",
@@ -11043,7 +11079,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/palettes-1.4.1.zip",
           "sha256": "b0c14fecc637d906bcf69b7becd8b13978d1633ad6187270b5573d12659f6e3e",
           "permissions": [],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/palettes-1.4.1/palettes-1.4.1.zip"
         }
       ]
     },
@@ -11302,7 +11339,8 @@
             "network:amp-api.music.apple.com",
             "network:itunes.apple.com"
           ],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/play-history-1.1.0/play-history-1.1.0.zip"
         }
       ]
     },
@@ -11532,7 +11570,8 @@
             "ui.popup",
             "storage"
           ],
-          "minAmpify": "1.6.0"
+          "minAmpify": "1.6.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/playback-speed-1.1.2/playback-speed-1.1.2.zip"
         }
       ]
     },
@@ -11705,7 +11744,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/progress-line-1.2.2.zip",
           "sha256": "dcfd3893d05831e2774db51783b95b5a2960e1ced0898ed10fcf32f6d2ae98f0",
           "permissions": [],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/progress-line-1.2.2/progress-line-1.2.2.zip"
         }
       ]
     },
@@ -11878,7 +11918,8 @@
             "ui.playbar",
             "notifications"
           ],
-          "minAmpify": "1.6.0"
+          "minAmpify": "1.6.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/queue-flow-1.0.2/queue-flow-1.0.2.zip"
         }
       ]
     },
@@ -11987,7 +12028,8 @@
           "permissions": [
             "ui.panel"
           ],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/react-panel-1.0.1/react-panel-1.0.1.zip"
         }
       ]
     },
@@ -12204,7 +12246,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/round-corners-1.1.2.zip",
           "sha256": "49dee007bf291ed29d83284e774aa91a670ab4b9ee442a44681db574d5beaa2b",
           "permissions": [],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/round-corners-1.1.2/round-corners-1.1.2.zip"
         }
       ]
     },
@@ -12823,7 +12866,8 @@
             "network:www.last.fm",
             "network:itunes.apple.com"
           ],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/scrobbler-1.0.9/scrobbler-1.0.9.zip"
         }
       ]
     },
@@ -12996,7 +13040,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/sidebar-style-1.1.2.zip",
           "sha256": "793639b8c4eb4e2eee00d9acafefcbc720b679bd96844691ad9a4abdce81f378",
           "permissions": [],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/sidebar-style-1.1.2/sidebar-style-1.1.2.zip"
         }
       ]
     },
@@ -13454,7 +13499,8 @@
             "ui.playbar",
             "ui.popup"
           ],
-          "minAmpify": "1.8.8"
+          "minAmpify": "1.8.8",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/sing-1.2.1/sing-1.2.1.zip"
         }
       ]
     },
@@ -13762,7 +13808,8 @@
             "ui.playbar",
             "ui.popup"
           ],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/skip-list-1.1.4/skip-list-1.1.4.zip"
         }
       ]
     },
@@ -13935,7 +13982,8 @@
             "ui.playbar",
             "ui.popup"
           ],
-          "minAmpify": "2.0.0"
+          "minAmpify": "2.0.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/sleep-timer-1.1.0/sleep-timer-1.1.0.zip"
         }
       ]
     },
@@ -14417,7 +14465,8 @@
             "library.read",
             "storage"
           ],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/song-panel-1.5.3/song-panel-1.5.3.zip"
         }
       ]
     },
@@ -14634,7 +14683,8 @@
           "url": "https://raw.githubusercontent.com/Shirowwww/ampify-catalog/main/packages/spinning-artwork-1.3.0.zip",
           "sha256": "1293618bc15933e0446ec225998e3421c2c668d8f3c4b6d64204a424c340bb27",
           "permissions": [],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/spinning-artwork-1.3.0/spinning-artwork-1.3.0.zip"
         }
       ]
     },
@@ -14742,7 +14792,8 @@
           "permissions": [
             "ui.panel"
           ],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/ui-palette-1.1.0/ui-palette-1.1.0.zip"
         }
       ]
     },
@@ -14888,7 +14939,8 @@
             "player.read",
             "ui.playbar"
           ],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/volume-percentage-1.0.2/volume-percentage-1.0.2.zip"
         }
       ]
     }
