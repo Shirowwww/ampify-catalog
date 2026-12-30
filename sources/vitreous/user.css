@@ -477,6 +477,11 @@ Frame#SearchContentFrame TileControl > HoverGrid#RootGrid { border-width: 0; cor
 }
 .lcd { border-width: 0; corner-radius: var(--lcd-radius); }
 .lcd-artwork-image, .lcd-placeholder { corner-radius: var(--lcd-radius); }
+/* Apple Music exposes two identical native "Add to favorites" stars; the
+   built-in bar template moves both beside the title. Keep only one. */
+.lcd StackPanel#RightButtonsAreaGrid + StackPanel#RightButtonsAreaGrid {
+    visibility: collapsed;
+}
 .current-time, .duration { color: var(--deck-secondary); font-size: 12px; font-weight: 400; }
 /* Same rounded silhouette at the control and painted face. Remove the
    independent pale stroke that exposed a rough halo. Preserve native focus. */
