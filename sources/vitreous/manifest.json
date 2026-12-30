@@ -1,0 +1,342 @@
+{
+  "id": "vitreous",
+  "name": "Vitreous",
+  "version": "1.7.0",
+  "kind": "theme",
+  "author": "YikNYak",
+  "description": "Vitreous: unified glass pages, all Ampify Fluid controls, original Silk and Contour textures, album-responsive atmosphere, color- and opacity-controlled panels, and optional audio-reactive artwork. Credit: YikNYak, Hazy and Cinema.",
+  "kitApi": "1.0",
+  "minAmpify": "2.0.0",
+  "colors": "colors.ini",
+  "defaultScheme": "Green",
+  "playbar": "centred",
+  "preview": "preview.jpg",
+  "main": "main.js",
+  "permissions": [
+    "player.read",
+    "audio.analyze"
+  ],
+  "settings": [
+    {
+      "key": "background-mode",
+      "label": "Background style",
+      "type": "choice",
+      "options": [
+        "Silk Flow",
+        "Contour Flow",
+        "Satin Gradient",
+        "Aurora",
+        "Fluid",
+        "Liquid Pulse",
+        "Still artwork",
+        "Solid ink"
+      ],
+      "default": "Fluid",
+      "group": "Background",
+      "description": "Silk Flow, Contour Flow: ribbons. Satin Gradient: still colors. Aurora: native wash. Fluid: native folds across the window. Liquid Pulse: moving cover. Still artwork, Solid ink: static."
+    },
+    {
+      "key": "moving-artwork",
+      "label": "Background motion",
+      "type": "toggle",
+      "default": true,
+      "group": "Background",
+      "description": "Animates the selected background. Turning it off freezes ribbons and covers, and hides Aurora and Fluid."
+    },
+    {
+      "key": "background-opacity",
+      "label": "Background visibility (%)",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "default": 73,
+      "group": "Background",
+      "description": "Visibility of ribbons, artwork and Fluid, 0 to 100%. At 0 the background turns neutral; Satin Gradient still shows above 0."
+    },
+    {
+      "key": "reduce-motion",
+      "label": "Reduce motion",
+      "type": "toggle",
+      "default": false,
+      "group": "Background",
+      "description": "Stops background animation and hides Aurora and Fluid. Silk Flow, Contour Flow and covers stay still. Native controls keep working."
+    },
+    {
+      "key": "fluid-style",
+      "label": "Style",
+      "type": "choice",
+      "options": [
+        "Silk",
+        "Calm",
+        "Lively",
+        "Contour",
+        "Bloom",
+        "Custom",
+        "Code"
+      ],
+      "default": "Custom",
+      "group": "Fluid background",
+      "description": "Custom opens every slider below. Code takes the text of a look."
+    },
+    {
+      "key": "fluid-blur",
+      "label": "Blur (%)",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "group": "Fluid background"
+    },
+    {
+      "key": "fluid-light",
+      "label": "Light (%)",
+      "type": "number",
+      "min": 10,
+      "max": 100,
+      "default": 64,
+      "group": "Fluid background"
+    },
+    {
+      "key": "fluid-quality",
+      "label": "Quality",
+      "type": "choice",
+      "options": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "default": "High",
+      "group": "Fluid background",
+      "description": "High draws 60 pictures a second and asks more of the graphics card."
+    },
+    {
+      "key": "fluid-code",
+      "label": "Code",
+      "type": "text",
+      "default": "contour speed 60 turbulence 20 scale 60",
+      "group": "Fluid background",
+      "description": "With Code: a look to keep or to share, such as bloom speed 60 colors #102040 #f0a060."
+    },
+    {
+      "key": "fluid-shape",
+      "label": "Shape",
+      "type": "choice",
+      "options": [
+        "Silk",
+        "Contour",
+        "Bloom"
+      ],
+      "default": "Silk",
+      "group": "Custom fluid"
+    },
+    {
+      "key": "fluid-speed",
+      "label": "Speed (%)",
+      "type": "number",
+      "min": 0,
+      "max": 300,
+      "default": 175,
+      "group": "Custom fluid"
+    },
+    {
+      "key": "fluid-turbulence",
+      "label": "Turbulence (%)",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "default": 59,
+      "group": "Custom fluid"
+    },
+    {
+      "key": "fluid-viscosity",
+      "label": "Viscosity (%)",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "default": 84,
+      "group": "Custom fluid"
+    },
+    {
+      "key": "fluid-vortex",
+      "label": "Vortex size (%)",
+      "type": "number",
+      "min": 40,
+      "max": 200,
+      "default": 180,
+      "group": "Custom fluid"
+    },
+    {
+      "key": "fluid-scale",
+      "label": "Width of the folds (%)",
+      "type": "number",
+      "min": 40,
+      "max": 250,
+      "default": 213,
+      "group": "Custom fluid"
+    },
+    {
+      "key": "fluid-relief",
+      "label": "Relief (%)",
+      "type": "number",
+      "min": 0,
+      "max": 200,
+      "default": 158,
+      "group": "Custom fluid"
+    },
+    {
+      "key": "fluid-saturation",
+      "label": "Colour strength (%)",
+      "type": "number",
+      "min": 0,
+      "max": 200,
+      "default": 200,
+      "group": "Custom fluid"
+    },
+    {
+      "key": "fluid-bass",
+      "label": "Effect of the bass (%)",
+      "type": "number",
+      "min": 0,
+      "max": 200,
+      "default": 200,
+      "group": "Custom fluid"
+    },
+    {
+      "key": "fluid-mids",
+      "label": "Effect of the voices and guitars (%)",
+      "type": "number",
+      "min": 0,
+      "max": 200,
+      "default": 200,
+      "group": "Custom fluid"
+    },
+    {
+      "key": "fluid-treble",
+      "label": "Effect of the treble (%)",
+      "type": "number",
+      "min": 0,
+      "max": 200,
+      "default": 200,
+      "group": "Custom fluid"
+    },
+    {
+      "key": "fluid-dynamics",
+      "label": "Calm in quiet parts (%)",
+      "type": "number",
+      "min": 0,
+      "max": 200,
+      "default": 4,
+      "group": "Custom fluid"
+    },
+    {
+      "key": "fluid-glide",
+      "label": "Colour change between songs (seconds)",
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "default": 1,
+      "group": "Custom fluid"
+    },
+    {
+      "key": "panel-color",
+      "label": "Panel color",
+      "type": "choice",
+      "options": [
+        "Album artwork",
+        "Deep teal",
+        "Ocean blue",
+        "Plum",
+        "Charcoal",
+        "Ink"
+      ],
+      "default": "Album artwork",
+      "group": "Panels",
+      "description": "Album artwork follows the cover; the fixed colors keep panels steady. Text stays readable in every color."
+    },
+    {
+      "key": "panel-opacity",
+      "label": "Panel opacity (%)",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "default": 65,
+      "group": "Panels",
+      "description": "0 is fully transparent: the background shows through the panels. 100 is fully opaque."
+    }
+  ],
+  "translations": {
+    "fr": {
+      "name": "Vitreous",
+      "description": "Vitreous : verre unifié, tous les réglages du fond fluide d’Ampify, rubans originaux Soie et Contours, panneaux par couleur et opacité et mouvement audio facultatif.",
+      "settings": {
+        "background-mode": "Style de fond",
+        "moving-artwork": "Animation du fond",
+        "background-opacity": "Visibilité du fond (%)",
+        "reduce-motion": "Réduire les animations",
+        "fluid-style": "Style",
+        "fluid-blur": "Flou (%)",
+        "fluid-light": "Luminosité (%)",
+        "fluid-quality": "Qualité",
+        "fluid-code": "Code",
+        "fluid-shape": "Forme",
+        "fluid-speed": "Vitesse (%)",
+        "fluid-turbulence": "Turbulence (%)",
+        "fluid-viscosity": "Viscosité (%)",
+        "fluid-vortex": "Taille des tourbillons (%)",
+        "fluid-scale": "Largeur des plis (%)",
+        "fluid-relief": "Relief (%)",
+        "fluid-saturation": "Force des couleurs (%)",
+        "fluid-bass": "Effet des basses (%)",
+        "fluid-mids": "Effet des voix et des guitares (%)",
+        "fluid-treble": "Effet des aigus (%)",
+        "fluid-dynamics": "Calme dans les passages doux (%)",
+        "fluid-glide": "Changement de couleurs entre morceaux (secondes)",
+        "panel-color": "Couleur des panneaux",
+        "panel-opacity": "Opacité des panneaux (%)"
+      },
+      "groups": {
+        "Background": "Fond",
+        "Fluid background": "Fond fluide",
+        "Custom fluid": "Fluide personnalisé",
+        "Panels": "Panneaux"
+      },
+      "options": {
+        "Silk Flow": "Soie fluide",
+        "Contour Flow": "Contours fluides",
+        "Satin Gradient": "Dégradé satin",
+        "Aurora": "Aurore",
+        "Fluid": "Fluide",
+        "Liquid Pulse": "Pulsations liquides",
+        "Still artwork": "Pochette fixe",
+        "Solid ink": "Encre unie",
+        "Silk": "Soie",
+        "Calm": "Calme",
+        "Lively": "Vif",
+        "Contour": "Contour",
+        "Bloom": "Éclosion",
+        "Custom": "Personnalisé",
+        "Code": "Code",
+        "Low": "Basse",
+        "Medium": "Moyenne",
+        "High": "Haute",
+        "Album artwork": "Pochette de l’album",
+        "Deep teal": "Bleu sarcelle",
+        "Ocean blue": "Bleu océan",
+        "Plum": "Prune",
+        "Charcoal": "Charbon",
+        "Ink": "Encre"
+      },
+      "settingDescriptions": {
+        "background-mode": "Soie, Contours : rubans. Satin : couleurs fixes. Aurore : fondu natif. Fluide : plis natifs sur toute la fenêtre. Pulsations liquides : pochette animée. Pochette fixe, Encre unie : statiques.",
+        "moving-artwork": "Anime le fond choisi. Désactivé : rubans et pochettes restent fixes, et Aurore et Fluide sont masqués.",
+        "background-opacity": "Visibilité des rubans, pochettes et du fluide, de 0 à 100 %. À 0, le fond devient neutre ; Dégradé satin reste visible au-dessus de 0.",
+        "reduce-motion": "Arrête les animations et masque Aurore et Fluide. Soie, Contours et pochettes restent fixes. Les commandes natives restent actives.",
+        "fluid-style": "Personnalisé ouvre tous les curseurs plus bas. Code prend le texte d’un rendu.",
+        "fluid-quality": "Haute dessine 60 images par seconde et demande plus à la carte graphique.",
+        "fluid-code": "Avec Code : un rendu à garder ou à partager, comme bloom speed 60 colors #102040 #f0a060.",
+        "panel-color": "Pochette de l’album suit la couverture ; les couleurs fixes gardent les panneaux stables. Le texte reste lisible dans chaque couleur.",
+        "panel-opacity": "0 est entièrement transparent : le fond apparaît à travers les panneaux. 100 est entièrement opaque."
+      }
+    }
+  }
+}
