@@ -657,12 +657,13 @@ function videoOf(motion) {
 const isTooHeavy = (error) => /\bover \d+ MB\b/.test(String(error)) && !isVideoTooBig(error);
 const isVideoTooBig = (error) => /\bthe video is over\b/.test(String(error));
 
-// The image of the video, made lighter while it is too big; any other failure is not tried again.
+// The image of the video, made lighter while it is too big; any other failure is not tried again. When a lighter one
+// fails, the heavy one stays: another host may take it.
 function loopOf(video, index = 0) {
   const make = MAKES_WEBP ? Ampify.http.webpFromVideo : Ampify.http.gifFromVideo;
   const isLast = index + 1 === LOOPS.length;
   return make(video, LOOPS[index]).then(
-    (image) => (isLast || bytesOf(image) <= ENVS_MAX ? image : loopOf(video, index + 1)),
+    (image) => (isLast || bytesOf(image) <= ENVS_MAX ? image : loopOf(video, index + 1).catch(() => image)),
     (error) => {
       if (!isLast && isTooHeavy(error)) return loopOf(video, index + 1);
       throw error;
