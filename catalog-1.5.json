@@ -6447,7 +6447,8 @@
             "network:x0.at",
             "network:litterbox.catbox.moe"
           ],
-          "minAmpify": "1.3.0"
+          "minAmpify": "1.3.0",
+          "counted": "https://github.com/Shirowwww/ampify-catalog/releases/download/discord-presence-1.2.8/discord-presence-1.2.8.zip"
         }
       ]
     },
