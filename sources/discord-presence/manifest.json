@@ -2,10 +2,10 @@
   "$schema": "../../schemas/manifest.schema.json",
   "id": "discord-presence",
   "name": "Discord presence",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "kind": "extension",
   "author": "Shirowwww",
-  "description": "Your Discord status shows what you listen to: cover, artist, album, progress bar, links and buttons. Turn it on with Discord open. Covers and links come from Apple Music's catalog; your own covers (files, or changed by you) go to a free host that deletes them after a few months (can be turned off).",
+  "description": "Your Discord status shows what you listen to: cover, artist, album, progress bar, links and buttons. Turn it on with Discord open. Covers and links come from Apple Music's catalog; your own covers (files, or changed by you) go to a free host that deletes them later (can be turned off).",
   "translations": {
     "fr": {
       "name": "Présence Discord",

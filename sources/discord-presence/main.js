@@ -13,7 +13,7 @@
 // (read again every few weeks), since Apple's public iTunes Search API leaves out explicit songs. Without that token,
 // the iTunes search; a song Apple's search misses is looked up on Deezer's public API: its cover, and a song.link
 // page for the other platforms. A cover of the user's own (in a file, or set for a song of the catalog) is read from
-// Windows and, if "Put your own covers online" is on, sent to a free host that deletes it later (envs.sh, 70 days; else
+// Windows and, if "Put your own covers online" is on, sent to a free host that deletes it later (envs.sh, 14 days; else
 // x0.at, about 100 days for a cover; else litterbox.catbox.moe, 3 days): Discord only shows an image that is on the web.
 // With "Animated covers" on, an album's motion artwork (a video on Apple's host) is made a WebP on the PC
 // (Ampify.http.webpFromVideo, a GIF on an Ampify that lacks it) and goes to the same hosts, once per album, or to
@@ -41,17 +41,20 @@ const DAY_MS = 24 * HOUR_MS;
 const RETRY_MS = 10 * 60 * 1000;  // after a failed search or upload
 const TOKEN_KEPT_MS = 7 * DAY_MS;  // the web player's token lasts a few months: read again weekly, or when refused
 const MAX_LINK = 512;  // bytes of a button link, for Discord
-// Free hosts for a cover, tried in turn. keepsMs: a little less than the host keeps it, so it is sent again in time.
+// Free hosts for a cover, tried in turn. keepsMs, of the bytes sent: a little less than the host keeps it, so it is sent
+// again in time.
 // domain: the link must be on it or on one of its subdomains (litterbox.catbox.moe gives links on litter.catbox.moe).
-// envs.sh comes first: it takes 10 MB, where x0.at refuses most animated covers (over 1 MB, seen 12/2026).
+// envs.sh comes first: it takes 2 MB, where x0.at refuses most animated covers (over 1 MB, seen 12/2026).
 // checked: its links are asked for before Discord gets them (the manifest declares the host they are on).
+const ENVS_MAX = 2 * 1024 * 1024;
 const HOSTS = [
   {
     url: "https://envs.sh/",
-    fields: (file) => ({ file, secret: "", expires: "1680" }),  // a link nobody can guess, for 70 days (in hours)
+    fields: (file) => ({ file, secret: "" }),  // a link nobody can guess
     link: (text) => text.trim(),
     domain: "envs.sh",
-    keepsMs: 60 * DAY_MS,
+    maxBytes: ENVS_MAX,
+    keepsMs: (bytes) => (3.5 + 10 * (1 - bytes / ENVS_MAX) ** 3) * DAY_MS,  // its page: 14 days, 4 for the biggest file
     checked: true,
   },
   {
@@ -59,7 +62,7 @@ const HOSTS = [
     fields: (file) => ({ "files[]": file }),
     link: (text) => JSON.parse(text).files[0].url,
     domain: "pomf2.lain.la",
-    keepsMs: 60 * DAY_MS,
+    keepsMs: () => 60 * DAY_MS,
     checked: true,
     keepsForGood: true,  // for Apple's own artwork, never for the covers of your files
   },
@@ -69,7 +72,7 @@ const HOSTS = [
     link: (text) => text.trim(),
     domain: "x0.at",
     maxBytes: 1024 * 1024,
-    keepsMs: 60 * DAY_MS,
+    keepsMs: () => 60 * DAY_MS,
     checked: true,
   },
   {
@@ -77,11 +80,12 @@ const HOSTS = [
     fields: (file) => ({ reqtype: "fileupload", time: "72h", fileToUpload: file }),
     link: (text) => text.trim(),
     domain: "catbox.moe",
-    keepsMs: 24 * HOUR_MS,  // asked to keep it 72 hours, it dropped some before 56
+    keepsMs: () => 24 * HOUR_MS,  // asked to keep it 72 hours, it dropped some before 56
   },
 ];
 // Animated covers: the album's motion artwork, a video Discord cannot show, made an image by Ampify on this PC and put
-// on the same free hosts. As a WebP, the whole loop at the video's own pace is 0.6 to 2.5 MB.
+// on the same free hosts. As a WebP, the whole loop at the video's own pace is 0.6 to 2.5 MB: past what the first host
+// takes, it is made lighter, as the others refuse some people (seen 12/2026).
 const MOTION_HOST = "mvod.itunes.apple.com";
 // A busy video makes a heavy image, past what Ampify makes (3 MB, seen with Currents): lighter ones are tried in turn.
 // Discord asks for 160 pixels: the size goes before the quality, whose loss leaves blocks behind in still areas.
@@ -160,10 +164,9 @@ const options = {
 // "lookups.1" held covers of another edition of the album: dropped, they are looked up again.
 // "lookups.2" held links to the US store, and another song's cover for files of one's own: the same.
 // "lookups.3" held another version of the album, the clean one for the explicit one: the same.
-const LOOKUPS_KEY = "lookups.4";
-Ampify.storage.remove("lookups.3");
-Ampify.storage.remove("lookups.2");
-Ampify.storage.remove("lookups.1");
+// "lookups.4" held links to the user's own covers kept past their end at the host: the same.
+const LOOKUPS_KEY = "lookups.5";
+for (const key of ["lookups.1", "lookups.2", "lookups.3", "lookups.4"]) Ampify.storage.remove(key);
 Ampify.storage.remove("lookups");
 const lookups = new Map(Object.entries(Ampify.storage.get(LOOKUPS_KEY, {})));
 const asking = new Set();
@@ -495,7 +498,7 @@ function sendTo([host, ...others], file) {
       return sendTo(others, file);
     }
     return answers(url).then((ok) => {
-      if (ok) return { cover: url, keptUntil: Date.now() + host.keepsMs };
+      if (ok) return { cover: url, keptUntil: Date.now() + host.keepsMs(bytesOf(file)) };
       Ampify.log("cover: " + host.domain + " took the cover but does not show it");
       return sendTo(others, file);
     });
@@ -590,10 +593,11 @@ function compareCover(track, found) {
 
 // The animated covers made, by motion artwork: { cover, keptUntil }, cover "" when none could be made (asked again
 // after keptUntil). The songs of an album share theirs.
-// "animations" held links to litterbox kept past their end, "animations.1" holds GIFs: dropped, they are made again.
-const ANIMATIONS_KEY = MAKES_WEBP ? "animations.2" : "animations.1";
-Ampify.storage.remove("animations");
-if (MAKES_WEBP) Ampify.storage.remove("animations.1");
+// The keys of before held links kept past their end at the host: dropped, the covers are made again. "animations.3" holds
+// GIFs, made again as WebP where Ampify can.
+const ANIMATIONS_KEY = MAKES_WEBP ? "animations.4" : "animations.3";
+for (const key of ["animations", "animations.1", "animations.2"]) Ampify.storage.remove(key);
+if (MAKES_WEBP) Ampify.storage.remove("animations.3");
 const animations = new Map(Object.entries(Ampify.storage.get(ANIMATIONS_KEY, {})));
 const animating = new Set();
 
@@ -653,13 +657,16 @@ function videoOf(motion) {
 const isTooHeavy = (error) => /\bover \d+ MB\b/.test(String(error)) && !isVideoTooBig(error);
 const isVideoTooBig = (error) => /\bthe video is over\b/.test(String(error));
 
-// The image of the video, made lighter while it would be too big; any other failure is not tried again.
+// The image of the video, made lighter while it is too big; any other failure is not tried again.
 function loopOf(video, index = 0) {
   const make = MAKES_WEBP ? Ampify.http.webpFromVideo : Ampify.http.gifFromVideo;
-  return make(video, LOOPS[index]).catch((error) => {
-    if (index + 1 < LOOPS.length && isTooHeavy(error)) return loopOf(video, index + 1);
-    throw error;
-  });
+  const isLast = index + 1 === LOOPS.length;
+  return make(video, LOOPS[index]).then(
+    (image) => (isLast || bytesOf(image) <= ENVS_MAX ? image : loopOf(video, index + 1)),
+    (error) => {
+      if (!isLast && isTooHeavy(error)) return loopOf(video, index + 1);
+      throw error;
+    });
 }
 
 function animate(motion) {
