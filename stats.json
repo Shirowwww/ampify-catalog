@@ -2,42 +2,42 @@
   "statsFormat": 1,
   "elements": {
     "ab-loop": {
-      "downloads": 1,
+      "downloads": 3,
       "added": "2026-11-07",
       "updated": "2026-11-11"
     },
     "airplay-remote": {
-      "downloads": 5,
+      "downloads": 6,
       "added": "2026-12-05",
       "updated": "2026-12-05"
     },
     "album-colors": {
-      "downloads": 14,
+      "downloads": 33,
       "added": "2026-11-07",
       "updated": "2026-12-30"
     },
     "animated-cover": {
-      "downloads": 24,
+      "downloads": 54,
       "added": "2026-11-26",
       "updated": "2026-12-28"
     },
     "artist-backdrop": {
-      "downloads": 11,
+      "downloads": 19,
       "added": "2026-11-13",
       "updated": "2026-12-30"
     },
     "artwork": {
-      "downloads": 25,
+      "downloads": 51,
       "added": "2026-10-31",
       "updated": "2026-12-30"
     },
     "artwork-beat": {
-      "downloads": 19,
+      "downloads": 41,
       "added": "2026-12-22",
       "updated": "2026-12-23"
     },
     "artwork-filters": {
-      "downloads": 4,
+      "downloads": 11,
       "added": "2026-11-10",
       "updated": "2026-12-30"
     },
@@ -47,77 +47,77 @@
       "updated": "2026-11-10"
     },
     "automix": {
-      "downloads": 19,
+      "downloads": 57,
       "added": "2026-11-13",
       "updated": "2026-12-28"
     },
     "bookmarks": {
-      "downloads": 1,
+      "downloads": 4,
       "added": "2026-11-07",
       "updated": "2026-12-30"
     },
     "cinema": {
-      "downloads": 19,
+      "downloads": 42,
       "added": "2026-11-04",
       "updated": "2026-12-30"
     },
     "copy-link": {
-      "downloads": 2,
+      "downloads": 5,
       "added": "2026-11-10",
       "updated": "2026-12-28"
     },
     "cosy": {
-      "downloads": 13,
+      "downloads": 23,
       "added": "2026-11-10",
       "updated": "2026-12-30"
     },
     "cupertino": {
-      "downloads": 20,
+      "downloads": 57,
       "added": "2026-12-15",
       "updated": "2026-12-30"
     },
     "declutter": {
-      "downloads": 7,
+      "downloads": 13,
       "added": "2026-11-03",
       "updated": "2026-12-30"
     },
     "discord-presence": {
-      "downloads": 27,
+      "downloads": 58,
       "added": "2026-11-02",
       "updated": "2026-12-31"
     },
     "display-equalizer": {
-      "downloads": 8,
+      "downloads": 17,
       "added": "2026-11-02",
       "updated": "2026-12-30"
     },
     "explicit-filter": {
-      "downloads": 2,
+      "downloads": 7,
       "added": "2026-11-24",
       "updated": "2026-12-23"
     },
     "fluent": {
-      "downloads": 17,
+      "downloads": 32,
       "added": "2026-11-07",
       "updated": "2026-12-30"
     },
     "fullscreen-background": {
-      "downloads": 17,
+      "downloads": 26,
       "added": "2026-11-29",
       "updated": "2026-12-30"
     },
     "glass": {
-      "downloads": 46,
+      "downloads": 101,
       "added": "2026-10-31",
       "updated": "2026-12-30"
     },
     "greenroom": {
-      "downloads": 24,
+      "downloads": 39,
       "added": "2026-10-31",
       "updated": "2026-12-30"
     },
     "hazy-glass-native": {
-      "downloads": 15,
+      "downloads": 28,
       "added": "2026-12-23",
       "updated": "2026-12-23"
     },
@@ -127,7 +127,7 @@
       "updated": "2026-11-10"
     },
     "hi-res-badge": {
-      "downloads": 11,
+      "downloads": 27,
       "added": "2026-11-24",
       "updated": "2026-12-30"
     },
@@ -137,42 +137,42 @@
       "updated": "2026-11-13"
     },
     "keyboard-skip": {
-      "downloads": 5,
+      "downloads": 6,
       "added": "2026-10-31",
       "updated": "2026-12-30"
     },
     "large-album-artwork": {
-      "downloads": 7,
+      "downloads": 12,
       "added": "2026-11-07",
       "updated": "2026-12-30"
     },
     "listening-stats": {
-      "downloads": 22,
+      "downloads": 55,
       "added": "2026-11-03",
       "updated": "2026-12-30"
     },
     "lyrics-style": {
-      "downloads": 10,
+      "downloads": 22,
       "added": "2026-11-10",
       "updated": "2026-12-30"
     },
     "mini-player": {
-      "downloads": 6,
+      "downloads": 14,
       "added": "2026-11-24",
       "updated": "2026-11-26"
     },
     "minimal-fullscreen": {
-      "downloads": 7,
+      "downloads": 13,
       "added": "2026-11-10",
       "updated": "2026-12-28"
     },
     "minimal-mini-player": {
-      "downloads": 5,
+      "downloads": 10,
       "added": "2026-11-24",
       "updated": "2026-11-24"
     },
     "new-releases": {
-      "downloads": 16,
+      "downloads": 34,
       "added": "2026-11-03",
       "updated": "2026-12-30"
     },
@@ -182,27 +182,27 @@
       "updated": "2026-11-13"
     },
     "palettes": {
-      "downloads": 8,
+      "downloads": 14,
       "added": "2026-11-03",
       "updated": "2026-12-30"
     },
     "play-history": {
-      "downloads": 12,
+      "downloads": 30,
       "added": "2026-11-24",
       "updated": "2026-12-30"
     },
     "playback-speed": {
-      "downloads": 4,
+      "downloads": 10,
       "added": "2026-11-24",
       "updated": "2026-12-30"
     },
     "progress-line": {
-      "downloads": 7,
+      "downloads": 16,
       "added": "2026-11-10",
       "updated": "2026-12-30"
     },
     "queue-flow": {
-      "downloads": 10,
+      "downloads": 23,
       "added": "2026-11-24",
       "updated": "2026-12-28"
     },
@@ -212,37 +212,37 @@
       "updated": "2026-11-10"
     },
     "round-corners": {
-      "downloads": 6,
+      "downloads": 13,
       "added": "2026-11-07",
       "updated": "2026-12-30"
     },
     "scrobbler": {
-      "downloads": 4,
+      "downloads": 9,
       "added": "2026-11-02",
       "updated": "2026-12-30"
     },
     "sidebar-style": {
-      "downloads": 7,
+      "downloads": 13,
       "added": "2026-11-10",
       "updated": "2026-12-30"
     },
     "sing": {
-      "downloads": 15,
+      "downloads": 35,
       "added": "2026-11-16",
       "updated": "2026-12-28"
     },
     "skip-list": {
-      "downloads": 2,
+      "downloads": 4,
       "added": "2026-11-03",
       "updated": "2026-12-30"
     },
     "sleep-timer": {
-      "downloads": 2,
+      "downloads": 3,
       "added": "2026-10-31",
       "updated": "2026-12-30"
     },
     "song-panel": {
-      "downloads": 16,
+      "downloads": 41,
       "added": "2026-11-13",
       "updated": "2026-12-30"
     },
@@ -257,12 +257,12 @@
       "updated": "2026-11-10"
     },
     "vitreous": {
-      "downloads": 27,
+      "downloads": 54,
       "added": "2026-12-30",
       "updated": "2026-12-30"
     },
     "volume-percentage": {
-      "downloads": 7,
+      "downloads": 12,
       "added": "2026-11-03",
       "updated": "2026-11-11"
     }
